@@ -30,6 +30,8 @@ const UNITS=[];{let n=0;for(const [g,name,id,pages,tag,gist,extra] of DATA)UNITS
 const unitOf=file=>UNITS.find(u=>u.file===file),numOf=id=>UNITS.find(u=>u.id===id)?.no||'';
 /* 한 줄의 자리: "u15.html#q=칸%20›%20줄" → {file, unit, line, path, href} */
 const place=href=>{const [file,q='']=String(href||'').split('#q=');if(!/^u\w+\.html$/.test(file))return null;let path=q;try{path=decodeURIComponent(q);}catch{}const u=unitOf(file),steps=path.split(' › ');return {file,unit:u?.name||'',line:steps.at(-1).split(' — ')[0]||u?.name||'',path,href:file+(q?'#q='+encodeURIComponent(path):'')};};
+/* AI가 적은 한 장 목차 줄 이름 "수동태 › 동사 나무 › …"(맨 앞 = 단원 이름, 단원만도 됨) → 자리. 모르는 단원이면 null */
+const placeOf=t=>{const p=String(t||'').split(' › ').map(x=>x.trim()).filter(Boolean),u=UNITS.find(u=>u.name===p[0]&&/^u\d/.test(u.file));return u?place(u.file+(p.length>1?'#q='+encodeURIComponent(p.slice(1).join(' › ')):'')):null;};
 const ROUNDS='mokcha-rounds',rounds=()=>store.get(ROUNDS,{})||{};
 
 /* ---- 받은 기록에서 셈 ---- */
@@ -121,6 +123,20 @@ function overview(){
   recent();if(M.time)time();
 }
 const GI={see:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 11 4.189 C 8.289 2.842 4.793 2.662 1.725 3.539 C 1.296 3.661 1 4.054 1 4.5 V 18.5 C 1 18.814 1.147 19.11 1.398 19.299 C 1.648 19.488 1.973 19.548 2.275 19.462 C 5.549 18.526 9.191 19.033 11.375 20.781 C 11.741 21.073 12.259 21.073 12.625 20.781 C 14.809 19.033 18.451 18.526 21.725 19.462 C 22.027 19.548 22.352 19.488 22.602 19.299 C 22.853 19.11 23 18.814 23 18.5 V 4.5 C 23 4.054 22.704 3.661 22.275 3.539 C 19.207 2.662 15.711 2.842 13 4.189 V 15 C 13 15.552 12.552 16 12 16 C 11.448 16 11 15.552 11 15 L 11 4.189 Z" fill="currentColor"/></g></svg>`,solve:`<svg viewBox="0 0 24 24" fill="none"><g><g><path d="M 14.224 2.974 C 14.91 2.288 16.002 1.953 17.008 2.41 C 18.963 3.3 20.431 4.81 21.439 6.857 C 21.943 7.881 21.642 9.04 20.909 9.774 L 18.735 11.95 L 11.999 5.195 L 14.224 2.974 Z" fill="currentColor"/><path d="M 10.583 6.608 L 2.991 14.188 C 2.485 14.694 2.2 15.38 2.2 16.096 V 20.842 C 2.2 21.337 2.601 21.738 3.096 21.738 H 7.838 C 8.553 21.738 9.239 21.454 9.745 20.948 L 17.322 13.364 L 10.583 6.608 Z" fill="currentColor"/></g></g></svg>`,again:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 12.146 1.55 C 6.309 1.55 1.55 6.208 1.55 12 C 1.55 17.791 6.309 22.45 12.146 22.45 C 17.076 22.45 21.229 19.136 22.411 14.618 C 22.579 13.977 22.195 13.321 21.554 13.154 C 20.913 12.986 20.257 13.37 20.089 14.011 C 19.183 17.475 15.982 20.05 12.146 20.05 C 7.599 20.05 3.95 16.431 3.95 12 C 3.95 7.569 7.599 3.95 12.146 3.95 C 14.942 3.95 17.397 5.316 18.878 7.4 H 16.4 C 15.737 7.4 15.2 7.938 15.2 8.6 C 15.2 9.263 15.737 9.8 16.4 9.8 H 21.4 C 22.063 9.8 22.6 9.263 22.6 8.6 V 3.6 C 22.6 2.938 22.063 2.4 21.4 2.4 C 20.737 2.4 20.2 2.938 20.2 3.6 V 5.204 C 18.255 2.965 15.37 1.55 12.146 1.55 Z" fill="currentColor"/></g></svg>`,go:`<svg viewBox="0 0 24 24" fill="none"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M 8.276 2.761 C 7.895 3.16 7.91 3.793 8.31 4.174 L 16.55 12.022 L 8.31 19.869 C 7.91 20.25 7.895 20.883 8.276 21.283 C 8.657 21.683 9.29 21.698 9.69 21.317 L 18.69 12.746 C 18.888 12.558 19 12.296 19 12.022 C 19 11.749 18.888 11.487 18.69 11.298 L 9.69 2.726 C 9.29 2.345 8.657 2.361 8.276 2.761 Z" fill="currentColor"/></g></svg>`,ok:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 22.552 3.164 C 21.814 2.583 20.745 2.711 20.164 3.448 L 9.563 16.912 L 3.727 10.823 C 3.078 10.146 2.001 10.123 1.324 10.773 C 0.646 11.422 0.623 12.498 1.273 13.176 L 8.462 20.676 C 8.803 21.032 9.28 21.222 9.772 21.198 C 10.263 21.174 10.72 20.938 11.025 20.552 L 22.836 5.552 C 23.416 4.814 23.289 3.745 22.552 3.164 Z" fill="currentColor"/></g></svg>`};
+/* 길라잡이 글(AI): 자정마다 Claude가, 또는 사용자가 지피티 · 클로드에 부탁했을 때 새로 씀. 오늘 쓴 글만 보이고, 없으면 아래 guide()가 스스로 고름.
+   글은 AI 것 · 문제 수와 끝남 표시는 지금 기록으로 다시 셈 */
+function aiGuide(left,wrong,syn){
+  const a=D?.a;if(!a||typeof a.title!=='string'||typeof a.why!=='string'||!Array.isArray(a.steps)||!a.steps.length||dayNo(Date.parse(a.at))!==M.t)return false;
+  let first=null;
+  const rows=a.steps.slice(0,4).filter(x=>x&&typeof x.text==='string').map(x=>{const k=x.kind,to=k==='toc'?placeOf(x.toc):null,s=typeof x.note==='string'?x.note:'';if(to)first||=to;
+    if(k==='toc')return to?['see',`<a href="${esc(to.href)}"`,x.text,s||`${to.unit} 한장목차`,'','a']:['see','<div',x.text,s,'','div'];
+    if(k==='quiz')return left?['solve','<div',x.text,s||'부스터에서',left+'문제','div']:['solve done','<div',x.text,'오늘 몫을 다 풀었어요','','div'];
+    if(k==='wrong')return wrong?['again','<button data-bad="grammar"',x.text,s||'오답노트에서',wrong+'문제','button']:['again done','<div',x.text,'다 고쳤어요','','div'];
+    if(k==='syntax')return syn?['again','<button data-bad="syntax"',x.text,s||'애매 · 모름',syn+'문장','button']:['again done','<div',x.text,'다 고쳤어요','','div'];
+    return [k==='word'?'solve word':'solve etc','<div',x.text,s||(k==='word'?'부스터에서':''),'','div'];});
+  const k=new Date(Date.parse(a.at)+KST).toISOString();
+  return {title:a.title,why:esc(a.why),to:first,rows,by:`${a.by==='chatgpt'?'지피티':'클로드'} · ${k.slice(11,16)}`};
+}
 /* 길라잡이: 최근 7일에 가장 많이 틀린 단원 → 그 안에서 가장 많이 막힌 줄 → 오늘 몫 → 다시 볼 것 */
 function guide(min){
   const g=D?.g||{},top=m=>[...m].sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)||a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
@@ -133,12 +149,16 @@ function guide(min){
   rows.push(left?['solve','<div','기출 문법',late?`오늘 ${Math.max(0,left-late)} + 밀림 ${late} · 부스터에서`:'오늘 몫 · 부스터에서',left+'문제','div']:['solve done','<div','기출 문법','오늘 몫을 다 풀었어요','','div']);
   if(wrong)rows.push(['again','<button data-bad="grammar"','틀린 기출 다시',syn?`구문 예문 ${syn}문장도 있어요`:'아직 안 고친 것',wrong+'문제','button']);
   else if(syn)rows.push(['again','<button data-bad="syntax"','구문 예문 다시','애매 · 모름',syn+'문장','button']);
-  $('gdTitle').textContent=to?`${to.unit}부터 잡고 가요`:left?'오늘 몫부터 풀어 봐요':'오늘 할 건 다 했어요';
-  $('gdWhy').innerHTML=to?`${pool===week?'최근 7일 동안':'최근에'} <b>${esc(to.unit)} ${u[1].n}문제 중 ${miss}문제</b>를 틀렸어요. ${to.line===to.unit?'한장목차를':`<b>「${esc(name)}」</b> 줄을`} 먼저 보고 풀면 훨씬 쉬워요.`:'푼 기록이 쌓이면 약한 곳부터 골라 드릴게요.';
+  const ai=aiGuide(left,wrong,syn);$('gdBy').textContent=ai?ai.by:'';if(ai)return drawGuide(ai);
+  drawGuide({to,rows,title:to?`${to.unit}부터 잡고 가요`:left?'오늘 몫부터 풀어 봐요':'오늘 할 건 다 했어요',
+    why:to?`${pool===week?'최근 7일 동안':'최근에'} <b>${esc(to.unit)} ${u[1].n}문제 중 ${miss}문제</b>를 틀렸어요. ${to.line===to.unit?'한장목차를':`<b>「${esc(name)}」</b> 줄을`} 먼저 보고 풀면 훨씬 쉬워요.`:'푼 기록이 쌓이면 약한 곳부터 골라 드릴게요.'});
+}
+function drawGuide({title,why,to,rows}){
+  $('gdTitle').textContent=title;$('gdWhy').innerHTML=why;
   const last=to?M.g.filter(x=>x.to?.unit===to.unit).slice(-7):[];$('gdDots').innerHTML=last.length>1?`<span>${esc(to.unit)} 최근 ${last.length}문제</span><div>${last.map(x=>`<i class="${x.ok?'o':'x'}" title="${ago(x.day)} · ${x.ok?'맞음':'틀림'}">${x.ok?GI.ok:'✕'}</i>`).join('')}</div>`:'';
   const go=$('gdGo');go.hidden=!to;if(to){go.href=to.href;go.firstElementChild.textContent='지금 보러 가기';}
   const at=blocks(M.t).find(b=>b.study&&/문법/.test(b.name)&&b.end>Math.floor((now()+KST)%DAY/6e4));$('gdWhen').textContent=at?`문법 시간 ${clock(at.start)}`:'';
-  $('gdSteps').innerHTML=rows.map(([k,tag,b,s,n,end])=>`${tag} class="guide-step ${k}"><i>${k==='solve done'?GI.ok:GI[k]}</i><span><b>${esc(b)}</b><small>${esc(s)}</small></span><em>${n}</em>${end==='div'?'<span></span>':GI.go}</${end}>`).join('');
+  $('gdSteps').innerHTML=rows.map(([k,tag,b,s,n,end])=>`${tag} class="guide-step ${k}"><i>${/done/.test(k)?GI.ok:/word/.test(k)?GI.see:/etc/.test(k)?GI.go:GI[k]}</i><span><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</span><em>${n}</em>${end==='div'?'<span></span>':GI.go}</${end}>`).join('');
 }
 function recent(){
   const m=new Map();for(const x of [...M.g,...M.s]){const k=x.day+x.kind,r=m.get(k)||{day:x.day,kind:x.kind,l:[]};r.l.push(x);m.set(k,r);}

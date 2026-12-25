@@ -70,6 +70,8 @@
     addEventListener('message',function(e){
       if(e.source!==up||!/^(null|file:\/\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(e.origin)) return;
       var d=e.data; if(!d||d.sup!=='data'||!d.data||d.data.v!==1) return;
+      /* a = AI가 쓴 길라잡이 글. 부스터가 아직 안 읽었으면(undefined) 받아 둔 것을 그대로 */
+      try{ if(d.data.a===undefined) d.data.a=(JSON.parse(localStorage.getItem('sup-data')||'null')||{}).a||null; }catch(x){}
       try{ localStorage.setItem('sup-data',JSON.stringify(d.data)); }catch(x){ return; }
       dispatchEvent(new Event('sup-data'));
     });
