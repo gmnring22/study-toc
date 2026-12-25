@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가정법 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<style>
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+</style>
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 52–57 · 구문 44–46 · 10/12 강사 설명 반영</div>
+    <h1>가정법 한 장</h1>
+    <p class="rule">"모든 가정법 포인트는 다 동사 시점에서 나와. 이거 하나만 잡으면 돼." <small>10/12 1교시</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (시험용)</span>
+      <span class="st"><b>1</b>한 칸 앞 · 뒤집기</span>
+      <span class="st"><b>2</b>if 4종 표</span>
+      <span class="st"><b>3</b>가정법 미래</span>
+      <span class="st"><b>4</b>I wish · as if</span>
+      <span class="st"><b>5</b>It's time · otherwise</span>
+      <span class="st"><b>6</b>if 생략 도치</span>
+      <span class="st"><b>7</b>without · but for</span>
+      <span class="st"><b>8</b>푸는 법</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">강사 칠판 그대로 · 10/12 1교시 0:41–0:44 캡처 · 이것만 손으로 쓸 수 있으면 통과</span></div>
+    <div class="tbl"><table class="bt">
+      <tr class="axis"><td></td><td>← <b>원인</b> (if절) ×</td><td></td><td>| <b>결과 → 사실</b> (주절)</td><td></td></tr>
+      <tr><td>가정법 <i class="br">과거</i></td><td>If S <i class="k">과거V</i> ~</td><td>,</td><td>S w/s/c/m <i class="k">V</i> ~</td><td>→ <i class="k">현재</i> 사실의 반대</td></tr>
+      <tr class="sub"><td></td><td colspan="4">↘ 해석 : <i class="k">(지금) ~한다면 ~할 텐데</i></td></tr>
+      <tr><td>가정법 <i class="br">과거완료</i></td><td>If S <i class="k">had pp</i> ~</td><td>,</td><td>S w/s/c/m <i class="k">have pp</i> ~</td><td>→ <i class="k">과거</i> 사실의 반대</td></tr>
+      <tr class="sub"><td></td><td colspan="4">↘ 해석 : <i class="k">(그때) ~했더라면 ~했을 텐데</i></td></tr>
+      <tr class="sub"><td></td><td colspan="4">↘ <i class="k">×</i> 엇갈리면 <b>혼합</b>: If S had pp, S w/s/c/m V + <i class="k">now</i>·today</td></tr>
+      <tr><td>가정법 <i class="br">미래</i> ① <i class="k">강한 의심</i></td><td>If S <i class="k">should</i> V ~</td><td>,</td><td>S w/s/c/m V ~</td><td>will/shall/can/may <i class="k">도 OK</i></td></tr>
+      <tr><td>② <i class="k">화자 의지</i></td><td>If S <i class="k">would</i> V ~</td><td>,</td><td>S w/s/c/m V ~</td><td>will/shall/can/may <i class="k">도 OK</i></td></tr>
+      <tr><td>③ <i class="k">희박한 가능성</i></td><td>If S <i class="k">were to</i> V ~</td><td>,</td><td>S w/s/c/m V ~</td><td><b class="must">w/s/c/m <i class="k">만</i></b></td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* I wish + 가정법 <i class="k">과거</i> / <i class="k">과거완료</i></li>
+      <li>* as if = <i class="k">as though</i></li>
+      <li>* 직설법 <i class="k">현재</i> ; otherwise, S w/s/c/m V ~ <small>(가정법 과거)</small><br>&nbsp;&nbsp;직설법 <i class="k">과거</i> ; otherwise, S w/s/c/m have pp ~ <small>(가정법 과거완료)</small></li>
+      <li>* If가 생략되는 경우 → <i class="k">도치</i> (Were · Had · Should 앞으로)</li>
+      <li>* without N = <i class="k">but for</i> N</li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li>be동사는 <i class="k">were</i>만 (was ✕) <small>— 0:41:00 강사 말</small></li>
+        <li>혼합 신호 now·today·these days / 단, <i class="k">by now</i>는 예외 → would have pp</li>
+        <li>미래 3종: 의미 구별은 <i class="k">안 나옴</i>, 주절 형태만 외움 <small>— 0:40:36</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="핵심 원리">
+    <h3>핵심 원리 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 52 · 강사 인과 설명</small></h3>
+    <span class="r"><b>①</b> 가정법 = 사실의 <i class="k">반대</i> · 희박한 일</span>
+    <span class="r"><b>②</b> 동사 시제를 <i class="k">한 칸 앞</i>으로: 현재 사실 → <i class="k">과거</i> · 과거 사실 → <i class="k">과거완료</i></span>
+    <span class="r"><b>③</b> 왜? if절 = <i class="k">원인</i>, 주절 = 결과 → 원인이 먼저</span>
+    <span class="r"><b>④</b> 해석은 <i class="k">긍정↔부정</i> 뒤집기 <span class="ex" style="display:inline">If I were a pianist, I could play… → 피아니스트 아님 · 못 쳐 줌</span></span>
+  </section>
+
+  <div class="root-pill">가정법</div>
+
+  <!-- if 가정법 4종 -->
+  <section id="m01" class="frame" style="--c:var(--c-modal)" aria-label="if 가정법">
+    <div class="fh"><span class="name">if 가정법 <i class="br">4종</i> + 현재</span><span class="gist">주절 조동사 = would · should · could · might (우·슈·쿠·마)</span></div>
+    <div class="tbl"><table class="big">
+      <tr><th>이름</th><th>if절</th><th>주절</th><th>무엇의 반대</th><th>해석</th></tr>
+      <tr><td><b>가정법 <i class="br">과거</i></b><i class="gi hi" role="img" aria-label="꼭"></i></td><td>If S <i class="k">과거V</i> (be → <i class="k">were</i>)</td><td>S would… + <i class="k">원형</i></td><td><i class="k">현재</i> 사실</td><td>~한다면 ~할 텐데</td></tr>
+      <tr><td><b>가정법 <i class="br">과거완료</i></b><i class="gi hi" role="img" aria-label="꼭"></i></td><td>If S <i class="k">had p.p.</i></td><td>S would… + <i class="k">have p.p.</i></td><td><i class="k">과거</i> 사실</td><td>~했더라면 ~했을 텐데 (아깝다)</td></tr>
+      <tr><td><b><i class="br">혼합</i> 가정법</b><i class="gi" role="img" aria-label="중요"></i></td><td>If S <i class="k">had p.p.</i></td><td>S would… + <i class="k">원형</i> + <i class="k">now</i>·today</td><td>과거 원인 → <i class="k">현재</i> 결과</td><td>그때 ~했더라면 지금 ~할 텐데</td></tr>
+      <tr><td><b>가정법 <i class="br">미래</i></b><i class="gi" role="img" aria-label="중요"></i></td><td>If S <i class="k">should</i> V / If S <i class="k">would</i> V / If S <i class="k">were to</i> V</td><td>should·would → will·would 둘 다 / were to → would…<b>만</b></td><td>미래 · 희박</td><td>혹시 ~라면 / 그럴 리 없겠지만 ~한다면</td></tr>
+      <tr><td>가정법 현재</td><td>If S 현재V</td><td>S will·shall·can·may V</td><td>불확실한 상상 (조건절)</td><td><span class="warn">시험엔 안 나옴 (강사)</span></td></tr>
+    </table></div>
+    <div class="cards">
+      <div class="card" style="--c:var(--c-past)">
+        <h3>과거 · 과거완료 예문</h3>
+        <ul>
+          <li>과거<span class="ex">If I were rich, I could buy a building. = As I am not rich, I cannot buy a building.<br>If I knew her number, I could call her. → 번호 몰라 · 전화 못 해</span></li>
+          <li>과거완료 — 시제는 과거완료여도 해석은 <i class="k">과거</i><span class="ex">If he had worked harder, he could have won the game. → 열심히 안 했고 · 졌다<br>If it had rained, I would not have attended the meeting. = As it didn't rain, I attended the meeting.</span></li>
+        </ul>
+      </div>
+      <div class="card" style="--c:var(--c-mix)">
+        <h3 id="j-honhap">혼합 <small>힌트 = 시간 표현</small></h3>
+        <ul>
+          <li>if절 had p.p. + 주절에 <i class="k">now · today · these days</i> → 혼합 (now만으론 X — if절이 과거형이면 그냥 가정법 과거)</li>
+          <li><span class="warn">⚠ by now</span> = 지금까지 <b>끝났음</b> → would <i class="k">have p.p.</i><span class="ex">If he had left at 9, he would have arrived by now.</span></li>
+          <li>"힌트 줘야 돼? 안 줘야 돼? 시점에 대한 힌트를 줍니다" <span class="ex">If he had gone to Spain, his Spanish would be fluent now. = He didn't go to Spain, so his Spanish isn't fluent now.<br>If he had not wasted time, he would be watching a movie now.</span></li><li>if절 <b>안에 낀</b> when · because절은 그냥 <i class="k">과거</i> (실제 있었던 일)<i class="gi" role="img" aria-label="중요"></i><span class="ex">If you had listened when I <b>told</b> you, you would be safe now. (had told ✕)</span></li>
+        </ul>
+      </div>
+      <div class="card" style="--c:var(--c-fut)">
+        <h3>가정법 미래 <small>조동사 쓰임으로 잡기</small></h3>
+        <ul>
+          <li><b>should</b> = <i class="k">강한 의심</i> (혹시 ~라면) · 주절 will·would 다 됨<span class="ex">If I should fail, she will be disappointed. / If he should be here, he will be helpful.</span></li>
+          <li><b>were to</b> = <i class="k">실현 불가능</i>·희박 · 주절 would…<span class="ex">If the sun were to rise in the west, I wouldn't change my mind.</span></li>
+          <li><b>would</b> = <i class="k">화자 의지</i> · 주절 will·would 다 됨 (강사 판서 ②, 교재 표엔 없음)</li>
+          <li><span class="warn">"의미에 따라 다 외워야 되나? 부담 가질 필요 없어 — 이게 나오지는 않는다"</span> (0:40:36) → <b>의미 구별은 X, 주절 형태는 O</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet2">
+    <section id="m02" class="frame" style="--c:var(--c-wish)" aria-label="I wish · as if">
+      <div class="fh"><span class="name">I wish · as if</span><span class="gist">wish·talk 시점과 따로 논다</span></div>
+      <div class="card">
+        <h3>I <i class="br">wish</i><i class="gi" role="img" aria-label="중요"></i> <small>실현 못 할 소원</small></h3>
+        <ul>
+          <li>I wish + S + <i class="k">과거V</i> → <i class="k">현재</i> 반대 · ~이면 좋겠는데<span class="ex">I wish I were rich. / I wish it were not true.</span></li>
+          <li>I wish + S + <i class="k">had p.p.</i> → <i class="k">과거</i> 반대 · ~였더라면 좋았을 텐데<span class="ex">I wish I had been rich. / I wish it had not been true.</span></li>
+          <li>wish 시점 = <i class="k">발화</i> 시점, 바라는 내용 시점은 <b>따로</b></li><li>would rather + <b>S</b> + <i class="k">과거V</i> = S가 ~하면 좋겠다<span class="ex">I <b>would rather</b> you <b>came</b> tomorrow. (come ✕) / 주어가 없으면 원형 : I would rather <b>stay</b>.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>as <i class="br">if</i> · as though<i class="gi" role="img" aria-label="중요"></i> <small>마치 ~인 것처럼</small></h3>
+        <ul>
+          <li>as if + <i class="k">과거V</i> → 주절과 <i class="k">같은</i> 때의 반대<span class="ex">He talks as if he were a billionaire. / He talked as if he were a billionaire.</span></li>
+          <li>as if + <i class="k">had p.p.</i> → 주절보다 <i class="k">앞선</i> 때의 반대<span class="ex">He talks as if he had been a billionaire. / He talked as if he had been a billionaire.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="m03" class="frame" style="--c:var(--c-time)" aria-label="It's time · otherwise">
+      <div class="fh"><span class="name">It's time · otherwise</span><span class="gist">문법 55</span></div>
+      <div class="card">
+        <h3>It's (about/high) <i class="br">time</i> <small>벌써 했어야 하는데 안 한 일</small></h3>
+        <ul>
+          <li>It's time + S + <i class="k">과거V</i><i class="gi" role="img" aria-label="중요"></i></li>
+          <li>= It's time + S + <i class="k">should</i> V</li>
+          <li>= It's time (<i class="k">for 목적격</i>) to V<span class="ex">It's time I told you the truth. = It's time I should tell you the truth. = It's time for me to tell you the truth.</span></li>
+          <li><span class="must">⭐ "it's time은 정말 놓치기 쉬워"</span> — high·about이 붙으면 오히려 눈에 띔</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="br">otherwise</i> <small>앞 = 직설 · 뒤 = 가정</small></h3>
+        <ul>
+          <li>직설 <i class="k">현재</i> + otherwise + 가정법 <i class="k">과거</i><span class="ex">I am tired; otherwise, I would cook for you. = If I were not tired, I would cook for you.</span></li>
+          <li>직설 <i class="k">과거</i> + otherwise + 가정법 <i class="k">과거완료</i><span class="ex">I was tired; otherwise, I would have cooked for you. = If I had not been tired, …</span></li>
+          <li>꼬이는 건 시제가 아니라 해석 → 긍정↔부정</li><li>거꾸로 가정 + <b>but</b> + 직설도 같은 틀<span class="ex">I would have come, <b>but</b> I <b>was</b> sick. 갔을 텐데 아팠다</span></li>
+          <li class="warn">"많이 나오는 편은 아니지만 모르면 손해"</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet2">
+    <section id="j-ifdochi" class="frame" style="--c:var(--c-inv)" aria-label="if 생략 도치">
+      <div class="fh"><span class="name">if 생략 → <i class="br">도치</i></span><span class="gist">문법 56</span></div>
+      <div class="card">
+        <ul>
+          <li>if를 빼면 첫 번째 동사(<i class="k">Were</i> · <i class="k">Had</i> · <i class="k">Should</i>)를 맨 앞으로<i class="gi hi" role="img" aria-label="꼭"></i></li>
+          <li>과거: <b>Were</b> S ~, S would… V<span class="ex">Were it not for him, I wouldn't be able to go. = If it were not for him, …</span></li>
+          <li>과거완료: <b>Had</b> S p.p. ~, S would… have p.p.<span class="ex">Had it not been for him, I wouldn't have been able to go.</span></li>
+          <li>미래: <b>Should</b> S V ~, S will · would… V · 명령문 <small>(will = 일어날 수도 · would = 가능성 더 낮게 · 공손)</small><span class="ex">Should anyone come, tell him to wait. = If anyone should come, …<br>Should it rain, the game will / would be canceled.</span></li><li><b>Were</b> S <b>to</b> V ~, S would… V — 거의 불가능 · 주절 will ✕<span class="ex">Were the sun to rise in the west, I would change my mind.</span></li>
+          <li><span class="must">⭐ 왜 도치?</span> 접속사 없이 콤마로만 절 두 개를 이으면 <i class="k">비문</i>(콤마 스플라이스) → 그래서 도치</li>
+          <li>도치 이유는 딱 두 가지: 강조 / 안 하면 비문이라서</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="m05" class="frame" style="--c:var(--c-without)" aria-label="without · but for">
+      <div class="fh"><span class="name"><i class="br">without</i> · but for</span><span class="gist">~가 없다면 · 문법 57</span></div>
+      <div class="card">
+        <h3>4개가 같은 말<i class="gi" role="img" aria-label="중요"></i> <small>주절 시제 보고 결정</small></h3>
+        <div class="tbl"><table>
+          <tr><th></th><th>지금 ~가 없다면 (과거)</th><th>그때 ~가 없었다면 (과거완료)</th></tr>
+          <tr><td>if</td><td>If it <i class="k">were</i> not for N</td><td>If it <i class="k">had not been</i> for N</td></tr>
+          <tr><td>도치</td><td><i class="k">Were</i> it not for N</td><td><i class="k">Had</i> it not been for N</td></tr>
+          <tr><td>But for</td><td colspan="2">But for N (시제 표시 없음)</td></tr>
+          <tr><td>Without</td><td colspan="2">Without N (시제 표시 없음)</td></tr>
+          <tr><td>주절</td><td>S would… <i class="k">V</i></td><td>S would… <i class="k">have p.p.</i></td></tr>
+        </table></div>
+        <span class="ex">Without the news, I wouldn't know. = But for the news, … = Were it not for the news, …<br>Without him, I wouldn't have achieved the outcome. = But for him, …</span>
+        <ul>
+          <li><span class="must">⭐ "실제로 나와"</span> — without·but for엔 시제가 없으니 <b>주절</b>만 보고 판단</li>
+          <li class="warn">⚠ 교재 57 마지막 줄 "If it were not for him, I wouldn't have achieved…"는 오타로 보임 → 과거완료면 If it had not been for him</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section id="m06" class="frame" style="--c:var(--c-solve)" aria-label="푸는 법">
+    <div class="fh"><span class="name">⭐ 푸는 법</span><span class="gist">"나는 가정법 문제 엄청 빨리 풀어. 딱 시제 보고."</span></div>
+    <div class="cards">
+      <div class="card">
+        <h3>문법 문제 <small>해석 ✕ · 시제만</small></h3>
+        <ul>
+          <li>① <b>주절</b> 동사부터: would + 원형 → 현재 반대 → if절 <i class="k">과거</i> / would + have p.p. → 과거 반대 → if절 <i class="k">had p.p.</i><i class="gi hi" role="img" aria-label="꼭"></i></li>
+          <li>② now·today 보이면 → <i class="k">혼합</i></li>
+          <li>③ 빈칸: 출제 의도 → 주절 시제 → 어순 안 맞는 보기 소거</li>
+          <li>④ 도치형·비도치형이 둘 다 맞을 수 있음</li>
+          <li>"요즘 문제는 구조·시제가 맞냐 위주 — 해석 전혀 필요 없다"</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>독해 <small>뒤집어서 사실 잡기</small></h3>
+        <ul>
+          <li>가정법 문장 = 사실의 반대 → <i class="k">긍정↔부정</i> 뒤집으면 실제 사실</li>
+          <li>가정법 문장이 독해·논리 <b>답 근거</b>가 되기도 함 (강사: 한양대 사례)</li>
+          <li><span class="ex">If he had worked harder, he could have won. → 열심히 안 함 · 졌다</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>조동사와 연결 <small>조동사 한 장</small></h3>
+        <ul>
+          <li>주절 우·슈·쿠·마 = 조동사 과거형의 <i class="k">가정법</i> 쓰임</li>
+          <li>could를 그냥 과거로 쓰면 가정 뉘앙스가 너무 강함 → can의 과거는 시제일치 때만</li>
+          <li>should have p.p. · could have p.p.도 같은 원리 → 반대로 해석</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>구문 44–46 <small>10/14(수) 예상 진도</small></h3>
+        <ul>
+          <li>구문 교재 순서: 과거 → 과거완료 → 미래 → 혼합 (I wish·도치는 없음)</li>
+          <li>EXERCISE 46쪽 01–14 — 수업 때 확인</li>
+          <li class="warn">⚠ 03 "If it were to rain …, I will take you home." 주절 will은 교재 공식(were to → would…)과 다름 → 수업 때 확인</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="signals" aria-label="시험 신호">
+    <h2>⭐ 시험 신호 12</h2>
+    <ol>
+      <li>주절 would + 원형 ↔ if절 과거 (be는 were)</li>
+      <li>주절 would + have p.p. ↔ if절 had p.p.</li>
+      <li>if절 had p.p. + 주절 now·today → 혼합 (would + 원형)</li>
+      <li>If S should V → 주절 will·would 다 됨</li>
+      <li>If S were to V → 주절 would…</li>
+      <li>I wish + 과거 = 현재 반대 / + had p.p. = 과거 반대</li>
+      <li>as if + 과거 = 같은 때 / + had p.p. = 앞선 때</li>
+      <li>It's time + S + 과거V = should V = for 목적격 to V</li>
+      <li>otherwise 앞 직설 · 뒤 가정 (현재↔과거 / 과거↔과거완료)</li>
+      <li>if 생략 → Were · Had · Should 도치</li>
+      <li>Without · But for = Were it not for / Had it not been for</li>
+      <li>문법은 해석 말고 주절 시제부터</li>
+    </ol>
+  </section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거: 문법 52–57 · 구문 44–46 · 10/12 1교시 자막(24:32–1:09 가정법 인과 설명 · 0:27:26 · 0:35:06 · 0:40:26 · 0:48:26 · 0:51:54–0:52:54 · 1:05:02) · 10/12 2교시 자막(0:11:53–0:46:10 · 0:17:44 · 0:26:01–0:30:28 · 0:32:38 · 0:40:38–0:43:09). ⭐ = 강사가 "실제로 나와 · 놓치기 쉬워"라고 했거나 푸는 법으로 강조한 것. 강사 말은 자막 기준이라 표현이 조금 다를 수 있음. 12/25에 3300제 12장 · 김영 기출 1단계 5장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('gj-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('gj-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '✍ 칠판판: 원인×—|결과→사실 축',
+  '✍ 칠판판: 과거 · 과거완료 두 줄 + × 혼합',
+  '✍ 칠판판: 미래 3줄 (should · would · were to) + 주절',
+  '✍ 칠판판: 오른쪽 * 5개 (wish · as if · otherwise · if 생략 · without)',
+  '핵심 원리 4줄 (반대 · 한 칸 앞 · 원인 · 뒤집기)',
+  '가정법 과거 공식 + 무엇의 반대',
+  '가정법 과거완료 공식 + 해석은 과거',
+  '혼합 공식 + now·today 힌트',
+  '가정법 미래 should·would = 둘 다 / were to = w/s/c/m만',
+  'by now 예외 = would have p.p.',
+  '가정법 현재 = 시험 ✕',
+  'I wish 과거 / had p.p.',
+  'wish 시점과 따로 논다',
+  'as if 과거 = 같은 때 / had p.p. = 앞선 때',
+  'It’s time 3가지 모양',
+  'it’s time 놓치기 쉬움',
+  'otherwise 2줄 (현재↔과거 / 과거↔과거완료)',
+  'if 생략 Were · Had · Should',
+  '도치 이유 = 콤마만이면 비문',
+  'without · but for 4개 같은 말 (2시제)',
+  '주절 시제부터 보는 순서',
+  '독해 = 긍정↔부정 뒤집기',
+  '우·슈·쿠·마 = 조동사 과거형'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+apply();
+})();
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>

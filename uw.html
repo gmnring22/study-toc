@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자주 나오는 구문</title>
+<meta name="claude:search" content="토익 어려움 예문에 자주 나오는 영어 구문을 모은 바로가기. 한 장 목차의 장 순서대로 놓았고, 보이는 모양마다 읽는 법과 예문이 있고, 버튼을 누르면 한 장 목차의 해당 문법 칸으로 이동한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --ok:#2f7a3a; --hl:#fff1a8; --chip:#eef2f7;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:14px}
+.backlink{justify-self:start;font:700 14px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:10px 16px;text-decoration:none}
+.eyebrow{font-size:12px;color:var(--mute)}
+h1{font-family:var(--f-display);font-size:clamp(28px,6vw,38px);line-height:1.15;margin:4px 0}
+.rule{font-family:var(--f-pen);font-size:22px;color:var(--pen);margin:0;line-height:1.3}
+.tool{font:600 13px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;cursor:pointer;margin-right:8px}
+section{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;border-top:1px solid var(--edge);padding-top:14px}h2{font-family:var(--f-display);font-size:19px;line-height:1.35;margin:0}h2 a{color:var(--ink);text-decoration:none}h2 a:hover{text-decoration:underline}h2 span{color:var(--pen);margin-right:8px}@media(max-width:700px){section{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px;align-items:start}
+article{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:grid;gap:5px;min-width:0}
+.top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+h3{font:700 16px/1.45 var(--f-body);margin:0}
+.cat{font-size:11.5px;color:var(--mute);background:var(--chip);border-radius:999px;padding:2px 9px;white-space:nowrap}
+p{margin:0}.how b{color:var(--pen)}.tip{font-size:13px;color:var(--mute)}.tip b{color:var(--ink)}
+.go{display:inline-block;font:600 12.5px/1.4 var(--f-body);text-decoration:none;color:var(--ok);background:var(--card);border:1px solid var(--ok);border-radius:8px;padding:5px 10px;margin:3px 6px 3px 0}
+.go:hover,.go:focus-visible{background:var(--chip)}
+details summary{cursor:pointer;font-size:13px;color:var(--mute)}
+.en{font-family:"Times New Roman",Georgia,serif;font-size:16.5px;line-height:1.5;margin-top:4px}.ko{font-size:13.5px;color:var(--mute)}
+footer{font-size:12px;color:var(--mute)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="backlink" href="index.html">← 목차</a>
+<header>
+  <div class="eyebrow">⭐ 튜터 정리 · 토익 「어려움」 예문 2,242문장 기준</div>
+  <h1>자주 나오는 구문</h1>
+  <p class="rule">한 장 목차 순서 · 앞모양 보고 → 읽는 법 → 막히면 버튼</p>
+</header>
+<div><button type="button" class="tool" id="openAll">예문 전부 펼치기</button><button type="button" class="tool" id="closeAll">접기</button></div>
+<section id="c4"><h2><a href="u04.html"><span>4</span>동명사</a></h2><div class="grid">
+<article id="f1"><div class="top"><h3>Ving ~ + 동사 (콤마 없음)</h3><span class="cat">맨 앞 · 112문장</span></div>
+<p class="how"><b>~하는 것은</b>. 덩어리 전체가 주어, 단수 취급</p><p class="tip">바로 앞 명사 말고 덩어리에 동사를 맞춰요.</p>
+<div><a class="go" href="u04.html#m02">동명사 · 명사 자리 →</a></div>
+<details><summary>예문</summary><p class="en"><b>Choosing the lowest bidder</b> has saved the city a large amount on the bridge contract.</p><p class="ko">가장 낮은 가격의 응찰자를 고른 것이 다리 계약에서 시에 큰 금액을 절약해 주었다.</p></details></article>
+</div></section>
+<section id="c5"><h2><a href="u05.html"><span>5</span>분사</a></h2><div class="grid">
+<article id="f2"><div class="top"><h3>Ving ~ / Having p.p. ~ , 주어 + 동사</h3><span class="cat">맨 앞 · 57문장</span></div>
+<p class="how"><b>~하면서 · ~해서</b>. Having p.p.는 주절보다 먼저 한 일 (~한 뒤에 · ~했기 때문에)</p><p class="tip">콤마 뒤에 주어 + 동사가 새로 나와요. 주어 없이 바로 동사면 동명사 주어예요.</p>
+<div><a class="go" href="u05.html#m03">분사구문 →</a><a class="go" href="u05.html#m04">위치별 해석 →</a></div>
+<details><summary>예문</summary><p class="en"><b>Having narrowly avoided bankruptcy last year</b>, the airline is now focusing on reducing its debt.</p><p class="ko">작년에 가까스로 파산을 면한 그 항공사는 이제 부채 감축에 집중하고 있다.</p></details></article>
+<article id="f3"><div class="top"><h3>p.p. ~ , 주어 + 동사</h3><span class="cat">맨 앞 · 72문장</span></div>
+<p class="how"><b>~되어서 · ~된</b>. Being이 빠진 분사구문이라, 당하는 쪽은 콤마 뒤 주어</p><p class="tip">“~되어서”가 어색하면 ~되면 · ~됐지만으로 바꿔 봐요. Unable to ~처럼 형용사로 시작해도 같아요 (~할 수 없어서). 카드 해석이 “~된 그 회사는”으로 돼 있어도 같은 뜻이에요.</p>
+<div><a class="go" href="u05.html#j-ppfront">분사 · 문두 p.p. →</a></div>
+<details><summary>예문</summary><p class="en"><b>Located at the top of the hill</b>, the new hotel offers views of the entire valley from every room.</p><p class="ko">언덕 맨 위에 자리한 새 호텔은 모든 객실에서 계곡 전체를 조망할 수 있다.</p></details></article>
+</div></section>
+<section id="c6"><h2><a href="u06.html"><span>6</span>수동태</a></h2><div class="grid">
+<article id="f4"><div class="top"><h3>is said / reported + to have p.p.</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>~했다고 한다 · 보도되다</b>. have p.p.라서 먼저 있었던 일</p><p class="tip">to V면 같은 때, to have been p.p.면 먼저 + 당한 일이에요.</p>
+<div><a class="go" href="u06.html#j-thatpass">수동태 · that절 수동 →</a><a class="go" href="u03.html#j-tohave">부정사 · to have p.p. →</a></div>
+<details><summary>예문</summary><p class="en">Some hesitation among the managers <b>is said to have delayed</b> the vote on the new policy.</p><p class="ko">관리자들 사이의 약간의 망설임이 새 정책에 대한 투표를 지연시킨 것으로 알려져 있다.</p></details></article>
+</div></section>
+<section id="c7"><h2><a href="u07.html"><span>7</span>조동사</a></h2><div class="grid">
+<article id="f5"><div class="top"><h3>요구 · 제안 동사 + that + 주어 + 원형</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>~해야 한다고 요구 · 권고하다</b>. 원형 앞에 should가 숨어 있음</p><p class="tip">주어가 단수여도 -s가 없고, 수동이면 be p.p.예요.</p>
+<div><a class="go" href="u07.html#j-dangwi">조동사 · 당위절 →</a></div>
+<details><summary>예문</summary><p class="en">Several parents requested that the school <b>adopt</b> a less permissive policy on mobile phone use.</p><p class="ko">몇몇 학부모는 학교가 휴대 전화 사용에 대해 덜 허락하는 방침을 채택할 것을 요청했다.</p></details></article>
+</div></section>
+<section id="c8"><h2><a href="u08.html"><span>8</span>가정법</a></h2><div class="grid">
+<article id="f6"><div class="top"><h3>Should / Had / Were + 주어 ~ , 주절</h3><span class="cat">맨 앞 · 135문장</span></div>
+<p class="how"><b>만약 ~라면</b>. If가 빠지고 도치. Had는 “~했더라면”</p><p class="tip">Should는 “~해야 한다”가 아니라 “혹시 ~하면”이에요.</p>
+<div><a class="go" href="u08.html#j-ifdochi">가정법 · if 생략 도치 →</a></div>
+<details><summary>예문</summary><p class="en"><b>Should the rented car be returned late</b>, the customer will be charged an extra day's fee.</p><p class="ko">빌린 차를 늦게 반납하면, 고객에게 하루치 요금이 추가로 부과될 것이다.</p></details></article>
+</div></section>
+<section id="c11"><h2><a href="u11.html"><span>11</span>대명사</a></h2><div class="grid">
+<article id="f7"><div class="top"><h3>Few / Little + 명사 ~</h3><span class="cat">맨 앞 · 82문장</span></div>
+<p class="how"><b>~하는 …은 거의 없다</b>. 맨 끝에서 부정으로 해석</p><p class="tip">a few는 “몇몇 있다”라서 반대예요.</p>
+<div><a class="go" href="u11.html#j-many">대명사 · few →</a></div>
+<details><summary>예문</summary><p class="en"><b>Few employees</b> showed much engagement with the new help desk system at first.</p><p class="ko">처음에는 새 헬프 데스크 시스템에 많이 관여하는 직원이 거의 없었다.</p></details></article>
+</div></section>
+<section id="c14"><h2><a href="u14.html"><span>14</span>접속사</a></h2><div class="grid">
+<article id="f8"><div class="top"><h3>not only A but also B</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>A뿐 아니라 B도</b>. 힘은 B에</p><p class="tip">A와 B는 같은 모양이에요. 동사면 동사끼리.</p>
+<div><a class="go" href="u14.html#m02">상관접속사 →</a></div>
+<details><summary>예문</summary><p class="en">At the expo, the new scanner <b>not only</b> diagnoses car problems but also prints a repair list.</p><p class="ko">박람회에서 그 새 스캐너는 자동차 문제를 진단할 뿐만 아니라 수리 목록도 출력한다.</p></details></article>
+<article id="f9"><div class="top"><h3>unless / provided that / as long as ~</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>~하지 않으면 / ~라면 / ~하는 한</b></p><p class="tip">unless 안에 이미 not이 들어 있어요. in the event that = ~할 경우에.</p>
+<div><a class="go" href="u14.html#m05">부사절 접속사 · 조건 →</a></div>
+<details><summary>예문</summary><p class="en">Managers may tour the plant firsthand <b>as long as</b> they wear helmets and follow a guide.</p><p class="ko">헬멧을 쓰고 안내자를 따른다면 관리자들은 공장을 직접 둘러볼 수 있다.</p></details></article>
+<article id="f10"><div class="top"><h3>so 형 · 부 ~ that / such 명 ~ that</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>너무 ~해서 …하다</b></p><p class="tip">so rugged is …처럼 so 덩어리가 앞으로 나오면 뒤가 도치돼요.</p>
+<div><a class="go" href="u14.html#j-result">접속사 · 결과 →</a></div>
+<details><summary>예문</summary><p class="en">Hotel guests found the open-air market <b>so lively that</b> many returned for a second visit.</p><p class="ko">호텔 투숙객들은 그 야외 시장이 너무 활기차서 많은 이가 한 번 더 찾아갔다.</p></details></article>
+<article id="f11"><div class="top"><h3>Although / While / Even though ~ , 주절</h3><span class="cat">맨 앞 · 112문장</span></div>
+<p class="how"><b>~이지만 · ~인데도</b>. 진짜 할 말은 주절</p><p class="tip">문장 앞의 While은 “~하는 동안”보다 “~이지만”이 많아요. 주절과 반대면 ~이지만으로 읽어요. Despite 뒤엔 명사가 와요.</p>
+<div><a class="go" href="u14.html#m05">부사절 접속사 · 양보 →</a></div>
+<details><summary>예문</summary><p class="en"><b>While entry-level models are cheaper</b>, the store earns more profit from its premium line.</p><p class="ko">입문용 모델이 더 싸지만 매장은 고급 라인에서 더 많은 이익을 낸다.</p></details></article>
+<article id="f12"><div class="top"><h3>Whether ~ or … , 주어 + 동사</h3><span class="cat">맨 앞 · 60문장</span></div>
+<p class="how"><b>~이든 …이든</b>. 부사절</p><p class="tip">콤마 없이 바로 동사가 나오면 “~인지는”(주어)이에요: Whether the ferry departs promptly <b>depends</b> on …</p>
+<div><a class="go" href="u14.html#m05">부사절 접속사 →</a><a class="go" href="u14.html#m03">명사절 ③ whether →</a></div>
+<details><summary>예문</summary><p class="en"><b>Whether staff use a neck strap or a clip</b>, their ID badges must be visible during meetings.</p><p class="ko">직원들은 목걸이 끈을 쓰든 클립을 쓰든 회의 중에 신분증이 보이게 해야 한다.</p></details></article>
+</div></section>
+<section id="c15"><h2><a href="u15.html"><span>15</span>관계사</a></h2><div class="grid">
+<article id="f13"><div class="top"><h3>, 전치사 + which / whom ~</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>그리고 그것으로 · 그 안에서 ~</b>. 앞 명사를 넣어서 읽기</p><p class="tip">none of which = 그중 어느 것도 ~않다.</p>
+<div><a class="go" href="u15.html#j-towhich">관계사 · 전치사 + which →</a></div>
+<details><summary>예문</summary><p class="en">The airport has added new gates, <b>through which</b> incoming passengers can reach customs more quickly.</p><p class="ko">그 공항은 새 탑승구를 추가했으며, 이를 통해 들어오는 승객들이 세관에 더 빨리 도착할 수 있다.</p></details></article>
+<article id="f14"><div class="top"><h3>, where / when ~</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>그런데 거기서 · 그때 ~</b>. 뒤는 완전한 문장</p><p class="tip">앞의 장소 · 시간을 받아서 설명을 덧붙여요.</p>
+<div><a class="go" href="u15.html#m06">관계부사 →</a></div>
+<details><summary>예문</summary><p class="en">Managers will meet in June, <b>when</b> the new labor legislation is expected to take effect.</p><p class="ko">관리자들은 6월에 모이는데, 그때 새 노동 법률이 시행될 것으로 예상된다.</p></details></article>
+</div></section>
+<section id="c16"><h2><a href="u16.html"><span>16</span>명사절 · 형용사절 · 부사절</a></h2><div class="grid">
+<article id="f15"><div class="top"><h3>What ~ + 동사</h3><span class="cat">맨 앞 · 112문장</span></div>
+<p class="how"><b>~하는 것은</b>. What절이 통째로 주어. 두 번째로 나오는 동사가 본동사</p><p class="tip">What절 안은 주어나 목적어가 하나 비어 있어요.</p>
+<div><a class="go" href="u16.html#j-what2">명사절 ② what →</a></div>
+<details><summary>예문</summary><p class="en"><b>What impressed the board most</b> was the flawless report prepared by the finance team.</p><p class="ko">이사회에 가장 깊은 인상을 준 것은 재무 팀이 준비한 결점 없는 보고서였다.</p></details></article>
+<article id="f16"><div class="top"><h3>Whoever / Whatever + 명사 ~ + 동사</h3><span class="cat">맨 앞 · 112문장</span></div>
+<p class="how"><b>~하는 사람은 누구든 · ~하는 …은 무엇이든</b>. 절이 통째로 주어</p><p class="tip">절 뒤에 주어 + 동사가 새로 나오면 “~하든 간에”(부사절)예요.</p>
+<div><a class="go" href="u16.html#j-ever">-ever 명사절 / 부사절 →</a><a class="go" href="u16.html#j-whatn">whatever + 명사 →</a></div>
+<details><summary>예문</summary><p class="en"><b>Whoever orders a solar panel through the city program</b> will receive a free inspection.</p><p class="ko">시 프로그램을 통해 태양 전지판을 주문하는 사람은 누구든 무료 점검을 받게 된다.</p></details></article>
+<article id="f17"><div class="top"><h3>No matter how / what ~ , 주어 + 동사</h3><span class="cat">맨 앞 · 29문장</span></div>
+<p class="how"><b>아무리 ~해도 · 무엇이 ~하든</b></p><p class="tip">how 뒤에는 형용사나 부사가 바로 붙어요.</p>
+<div><a class="go" href="u16.html#j-ever">-ever 부사절 →</a></div>
+<details><summary>예문</summary><p class="en"><b>No matter how hot it gets</b>, interviewers must dress formally when meeting job candidates.</p><p class="ko">아무리 더워도 면접관들은 지원자를 만날 때 정장으로 옷을 입어야 한다.</p></details></article>
+</div></section>
+<section id="c17"><h2><a href="u17.html"><span>17</span>비교구문</a></h2><div class="grid">
+<article id="f18"><div class="top"><h3>The 비교급 ~ , the 비교급 …</h3><span class="cat">맨 앞 · 67문장</span></div>
+<p class="how"><b>~할수록 더 …하다</b></p><p class="tip">뒤 절의 is는 자주 빠져요.</p>
+<div><a class="go" href="u17.html#j-thecomp">비교 · the 비교급 →</a></div>
+<details><summary>예문</summary><p class="en"><b>The earlier staff queue the visitors</b>, the sooner the exhibition doors can open.</p><p class="ko">직원들이 방문객을 일찍 줄 서게 할수록 전시장 문을 더 빨리 열 수 있다.</p></details></article>
+</div></section>
+<section id="c18"><h2><a href="u18.html"><span>18</span>특수구문</a></h2><div class="grid">
+<article id="f19"><div class="top"><h3>Only after / Not until ~ + did · has + 주어</h3><span class="cat">맨 앞 · 90문장</span></div>
+<p class="how"><b>~하고 나서야 비로소 …하다</b>. 뒤가 의문문 어순</p><p class="tip">Seldom · Rarely · Never면 “좀처럼 · 한 번도 ~않다”, Not only면 “~할 뿐 아니라”로 읽어요.</p>
+<div><a class="go" href="u18.html#j-dochi">특수구문 · 도치 →</a></div>
+<details><summary>예문</summary><p class="en"><b>Not until the guest showed identification</b> did the front desk reissue the lost room key.</p><p class="ko">투숙객이 신분증을 보여 준 뒤에야 프런트는 분실된 객실 열쇠를 재발급했다.</p></details></article>
+<article id="f20"><div class="top"><h3>Attached / Included + is · are + 주어</h3><span class="cat">맨 앞 · 14문장</span></div>
+<p class="how"><b>…이 첨부 · 포함되어 있다</b>. 주어는 동사 뒤</p><p class="tip">is · are는 뒤에 나오는 주어에 맞춰요.</p>
+<div><a class="go" href="u18.html#j-dochi">도치 · 보어 →</a></div>
+<details><summary>예문</summary><p class="en"><b>Attached</b> are the estimates of annual energy savings, which the consultants calculated using data from similar buildings.</p><p class="ko">연간 에너지 절감액 추정치가 첨부되어 있으며, 이는 컨설턴트들이 유사한 건물의 자료를 이용해 계산한 것이다.</p></details></article>
+<article id="f21"><div class="top"><h3>It is / was A that ~</h3><span class="cat">맨 앞 · 112문장</span></div>
+<p class="how"><b>~한 것은 바로 A다</b>. that 뒤부터 읽고 A로 끝내기</p><p class="tip">It is · that을 지워도 문장이 되면 강조, 안 되면 가주어예요.</p>
+<div><a class="go" href="u18.html#m02">특수구문 · 강조 →</a></div>
+<details><summary>예문</summary><p class="en">It is <b>the emphasis on cost control</b> that convinced the bank to approve the loan.</p><p class="ko">은행이 대출을 승인하도록 설득한 것은 바로 비용 관리에 대한 강조였다.</p></details></article>
+<article id="f22"><div class="top"><h3>명사 + that + 완전한 문장</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>…라는 소식 · 사실 · 견해</b>. 동격</p><p class="tip">that 뒤에 빠진 자리가 있으면 관계사예요.</p>
+<div><a class="go" href="u18.html#m06">특수구문 · 동격 →</a></div>
+<details><summary>예문</summary><p class="en"><b>The news that the factory would stay open</b> caused the workers to applaud loudly in the hall.</p><p class="ko">공장이 계속 운영될 것이라는 소식에 근로자들은 강당에서 크게 박수를 쳤다.</p></details></article>
+<article id="f23"><div class="top"><h3>, with + 명사 + 분사</h3><span class="cat">중간 · 뒤 · 112문장</span></div>
+<p class="how"><b>…가 ~하면서 · ~된 채로</b>. 명사와 분사가 주어 · 동사 관계</p><p class="tip">명사가 하는 쪽이면 Ving, 당하는 쪽이면 p.p.예요.</p>
+<div><a class="go" href="u18.html#j-withfront">with + O + 분사 →</a></div>
+<details><summary>예문</summary><p class="en">The new policy took effect in June, <b>with its implementation overseen</b> by a special committee.</p><p class="ko">새 정책은 6월에 시행되었으며, 그 이행은 특별 위원회가 감독했다.</p></details></article>
+</div></section>
+
+<footer>문장 수는 예문 파일의 묶음을 기준으로 센 어림수예요. 초록 버튼을 누르면 그 장의 해당 칸으로 가고 5초 동안 강조돼요.</footer>
+</main>
+<script>
+{
+const all=[...document.querySelectorAll('details')],K='uw-freq';
+document.getElementById('openAll').onclick=()=>all.forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>all.forEach(d=>d.open=false);
+document.addEventListener('click',e=>{if(e.target.closest('.go'))try{sessionStorage.setItem(K,scrollY)}catch(e){}});
+document.querySelector('.backlink').addEventListener('click',()=>{try{sessionStorage.removeItem(K)}catch(e){}});
+try{const y=sessionStorage.getItem(K);if(y&&!location.hash)requestAnimationFrame(()=>scrollTo(0,+y))}catch(e){}
+}
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>
+</body>
+</html>

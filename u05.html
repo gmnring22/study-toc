@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분사 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 두 갈래 띠, 가운데 '분사' 줄기에서 세 가지(동사·형용사·부사), 아래 구문 35 표 · 판별 순서 · 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-verb:#284b8f; --c-adj:#0f7b75; --c-emo:#a46b00; --c-word:#5b6b1f; --c-adv:#7a4bb0; --c-mean:#2d5fc4; --c-ind:#8a3d8f; --c-pos:#3c7d2a; --c-judge:#b1452f; --c-self:#c4372b; --c-ex:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-verb:#8fb0ff; --c-adj:#4fc9c0; --c-emo:#f2b84b; --c-word:#c3d36b; --c-adv:#c39cff; --c-mean:#7fa8ff; --c-ind:#e39ae8; --c-pos:#86cf6b; --c-judge:#ff8a70; --c-self:#ff7c6b; --c-ex:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-verb:#8fb0ff; --c-adj:#4fc9c0; --c-emo:#f2b84b; --c-word:#c3d36b; --c-adv:#c39cff; --c-mean:#7fa8ff; --c-ind:#e39ae8; --c-pos:#86cf6b; --c-judge:#ff8a70; --c-self:#ff7c6b; --c-ex:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+.trunk{justify-self:center;text-align:center;font-size:13px;color:var(--mute);margin-top:-8px}
+.trunk b{color:var(--ink)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul,.card ol{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.pen small{font-family:var(--f-body);font-size:11.5px;color:var(--mute);margin-left:4px}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+.old{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--pen)}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+.tbl td.en{font-style:italic}
+.tbl td.wrap{white-space:normal;min-width:11em}
+@media (max-width:480px){.band .r{white-space:normal}}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 34–40 · 구문 34–36 · 10/7 구문 수업 강사 설명 반영</div>
+    <h1>분사 한 장</h1>
+    <p class="rule">"부사절과 이 주절 사이에 있어서 이 경계는 항상 콤마가 들어가." <small>10/7 1교시 30:09</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>1</b>두 갈래 V-ing·p.p.</span>
+      <span class="st"><b>2</b>성격 3개</span>
+      <span class="st"><b>3</b>동사 자리</span>
+      <span class="st"><b>4</b>형용사: 한정·서술</span>
+      <span class="st"><b>5</b>감정 분사</span>
+      <span class="st"><b>6</b>분사구문 3단계 + 콤마</span>
+      <span class="st"><b>7</b>의미 6 · 독립 · 시제</span>
+      <span class="st"><b>8</b>구문 35 표</span>
+      <span class="st"><b>9</b>판별 순서</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="분사 두 갈래">
+    <h3>분사 두 갈래 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 34 · 구문 34</small></h3>
+    <span class="r"><b>현재분사</b> <i class="k">V-ing</i> = <i class="k">능동</i>·<i class="k">진행</i> → ~하는</span>
+    <span class="r"><b>과거분사</b> <i class="k">p.p.</i> = <i class="k">수동</i>·<i class="k">완료</i> → ~된</span>
+    <span class="r">준동사 중 하나 · 문장 안에서 <i class="k">형용사</i>로 쓰임</span>
+    <span class="ex">I saw a sleeping baby. / Fallen leaves made her sad. / The sleeping baby is snoring. / The broken chair is now fixed.</span>
+  </section>
+
+  <div class="root-pill">분사</div>
+  <div class="trunk">성격 3개 (문법 34 표) — <b><i class="br">동사</i></b>의 성질 · <b><i class="br">형용사</i></b>적 성격 · <b><i class="br">부사</i></b>적 성격 = 분사구문</div>
+
+  <div class="sheet">
+    <!-- 동사 -->
+    <section id="m01" class="frame" style="--c:var(--c-verb)" aria-label="동사의 성질">
+      <div class="fh"><span class="name"><i class="br">동사</i>의 성질</span><span class="gist">분사도 원래 동사 · 문법 34–35</span></div>
+      <div class="card">
+        <h3>동사 자리에 쓰인 분사 <small>= 동사 덩어리의 일부</small></h3>
+        <ul>
+          <li>be + V-ing = <i class="k">진행</i><span class="ex">I am reading a book. / I was sleeping last night.</span></li>
+          <li>be + p.p. = <i class="k">수동</i><span class="ex">He was respected by all members of the community.</span></li>
+          <li>have + p.p. = <i class="k">완료</i><span class="ex">I have never heard about his coming back home.</span></li>
+          <li>→ 이건 꾸미는 말이 아님. <b>be·have까지 통째로 동사</b>로 묶기</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>분사도 동사라서 <small>문법 34 · 구문 34 PREVIEW</small></h3>
+        <ul>
+          <li><i class="k">목적어</i>·<i class="k">보어</i>를 데리고 다님 · 부사 수식 받음 · <i class="k">시제</i>도 있음</li>
+          <li>그래서 <b>&lt;V-ing ~&gt; · &lt;p.p. ~&gt; 덩어리째</b> 묶기</li>
+        </ul>
+        <div class="tbl"><table>
+          <tr><th>분사의 동사</th><th>덩어리 모양</th></tr>
+          <tr><td>불완전자동사</td><td>V-ing <i class="k">C</i></td></tr>
+          <tr><td>완전타동사</td><td>V-ing <i class="k">O</i></td></tr>
+          <tr><td>수여동사</td><td>V-ing <i class="k">IO DO</i></td></tr>
+          <tr><td>불완전타동사</td><td>V-ing <i class="k">O OC</i></td></tr>
+        </table></div>
+        <span class="ex">Being very angry, I couldn't say anything. / Reading the article, he dropped his cup in surprise. / Giving him many choices, she sought to make an agreement. / Considering her a reliable person, they made a bold decision.</span>
+        <span class="ex">p.p.도 같은 모양 (p.p. C · p.p. O …)</span>
+      </div>
+      <div class="card">
+        <h3>V-ing냐 p.p.냐 <small>1교시 36:00–37:47</small></h3>
+        <ul>
+          <li>동사 뒤에 "<i class="k">무엇을</i>" 붙여 보기 → 말 되면 타동사</li>
+          <li>타동사인데 뒤에 <i class="k">명사(목적어)가 없다</i> → <i class="k">p.p.</i><i class="gi hi" role="img" aria-label="꼭"></i></li>
+          <li>자동사는 목적어를 못 가짐 → stand "무엇을 서다" ✕<span class="ex">The boy standing under the tree is my brother. / The book published in 1965 is missing.</span></li>
+          <li><span class="warn">⚠ 자·타 둘 다 쓰이는 동사가 더 많음</span> → 문제 풀면서 익히기</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 형용사 -->
+    <section id="m02" class="frame" style="--c:var(--c-adj)" aria-label="형용사적 성격">
+      <div class="fh"><span class="name"><i class="br">형용사</i>적 성격</span><span class="gist">명사를 직접 꾸미거나(한정) 보어 자리에서 설명(서술) · 문법 35–36 · 구문 34</span></div>
+      <div class="cards">
+
+        <div class="card">
+          <h3><i class="br">한정</i> 용법 <small>명사 수식</small></h3>
+          <ul>
+            <li>분사가 <i class="k">한 단어</i>면 명사 <i class="k">앞</i><span class="ex">Barking dogs seldom bite. / The ground was covered with fallen leaves.</span></li>
+            <li><i class="k">두 단어 이상</i>이면 명사 <i class="k">뒤</i><span class="ex">Look at the baby sleeping in the cradle. / This is a play written by Shakespeare.</span></li>
+            <li id="j-huchi"><span class="pen">"길면 뒤에서 수식한다"</span><small style="font-size:11.5px;color:var(--mute)"> 1교시 44:34</small></li>
+            <li>해석은 <i class="k">꾸미는 말 먼저</i> (한국어는 꾸밈이 앞)<span class="ex">The book published in 1965 is missing. → 1965년에 출판된 책은 분실 상태다</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><i class="br">서술</i> 용법 <small>보어 자리 · S나 O를 설명</small></h3>
+          <ul>
+            <li><i class="k">SC</i> 주격 보어 — 주어를 설명<span class="ex">The children were excited about the field trip.</span></li>
+            <li><i class="k">OC</i> 목적격 보어 — 목적어를 설명 (5형식)<span class="ex">I find the newly released movie interesting. / I saw a woman lying on the floor. / I heard someone playing the piano.</span></li>
+            <li>O 뒤 분사 = "O가 ~하는 것을" <span class="ex">나는 한 여성이 바닥에 누워 있는 것을 보았다 (1교시 65:49)</span></li>
+          </ul>
+          <div class="tbl"><table>
+            <tr><th>OC 형태</th><th>이런 동사 (교재 표기 그대로)</th></tr>
+            <tr><td>V-ing</td><td>see, watch, keep, fill, find, leave, have, hear, notice</td></tr>
+            <tr><td>p.p.</td><td>feel, get, have, hear, wish, want, make, find, make</td></tr>
+          </table></div>
+        </div>
+
+        <div class="card" style="--c:var(--c-emo)">
+          <h3><i class="br">감정</i> 분사 <small>교재 예문에서 모음</small></h3>
+          <ul>
+            <li>감정을 <i class="k">받는</i> 쪽 = <span class="flip"><i class="k">p.p.</i></span> (~하게 된)<i class="gi hi" role="img" aria-label="꼭"></i></li>
+            <li>감정을 <i class="k">일으키는</i> 쪽 = <span class="flip"><i class="k">V-ing</i></span> (~하게 하는)</li>
+            <li><span class="old">사람 = p.p. / 사물 = V-ing</span> ✕ — 사람도 V-ing 가능<span class="ex">She is interesting. = 그녀가 흥미를 <b>일으킴</b> (흥미로운 사람)</span></li>
+            <li>동사 뜻을 "<i class="k">~하게 하다</i>"로 알면 쉬움: frighten = 무섭게 하다 (2교시 13:34)</li>
+          </ul>
+          <span class="ex">일으킴: Everyone was talking about the surprising news. / The loud noise was frightening to little kids.</span>
+          <span class="ex">받음: The frightened child hid in the closet. / The audience was bored with his new movie. / Surprised by the vision of an unfamiliar silhouette, these dogs …</span>
+        </div>
+
+        <div class="card" style="--c:var(--c-word)">
+          <h3><i class="br">단어장</i> 칸 <small>문법 36 · 수업은 단어장으로</small></h3>
+          <ul>
+            <li><b>분사형용사</b> 동사 성질 없음, 형용사로만<span class="ex">engaging · striking · rewarding · promising · demanding / complicated · related · talented · limited · sophisticated</span><span class="ex">Writing an essay in Spanish was a demanding task.</span></li>
+            <li><b>명사 + V-ing</b> = '<i class="k">목적어 + 동사</i>' 관계<span class="ex">An eye-catching cover made me buy the book. / It was a time-consuming task.</span></li>
+            <li><b>명사 + p.p.</b> = '<i class="k">주어 + 동사</i>' 관계<span class="ex">She was a self-centered person. / Migraine is a stress-related illness.</span></li>
+            <li><b>의사분사</b> 명사 + -ed<span class="ex">He is such a bad-tempered man. / Is snake a cold-blooded animal?</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- 분사구문 -->
+  <section id="m03" class="frame" style="--c:var(--c-adv)" aria-label="분사구문">
+    <div class="fh"><span class="name"><i class="br">부사</i>적 성격 = 분사구문</span><span class="gist">부사절을 줄인 덩어리 · 주절 전체를 꾸밈 · 혼자선 뜻 없음, 주절과 같이 쓸 때 뜻이 생김 · 문법 36–40</span></div>
+    <div class="cards">
+
+      <div class="card">
+        <h3>만드는 법 <i class="br">3단계</i> <small>문법 37 · 1교시 32:05</small></h3>
+        <ol>
+          <li>부사절 <i class="k">접속사</i> 지우기</li>
+          <li>두 주어 비교 → <i class="k">같으면</i> 지우기 / 다르면 남기기</li>
+          <li>동사 → <i class="k">V-ing</i></li>
+        </ol>
+        <ul>
+          <li><i class="k">Being</i> · <i class="k">Having been</i>이면 생략 → p.p.·형용사로 시작</li><li>주절 주어가 <i class="k">당하는</i> 쪽이면 p.p.로 시작<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex"><b>Located</b> near the sea, the hotel is popular. (Locating ✕)<span style="font-style:normal;opacity:.78"> → 바닷가에 있어서</span></span></li><li>절이 끝났는데 접속사 없이 동사가 또 나오면 → <i class="k">V-ing</i> · p.p.로<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">He waved his hand, <b>smiled</b>. ✕ → waved his hand, <b>smiling</b><span style="font-style:normal;opacity:.78"> → 웃으며 손을 흔들었다</span></span></li><li>숨은 주어 = 주절 주어인지 확인<i class="gi" role="img" aria-label="중요"></i><span class="ex">Walking home, <b>the rain</b> started. ✕ → Walking home, <b>I</b> got caught in the rain.<span style="font-style:normal;opacity:.78"> → 비가 걸어온 게 아니라 내가 걸어옴</span></span></li>
+          <li>부정은 분사 <i class="k">앞</i>에 not · never</li>
+          <li>접속사를 <b>남겨 두기도</b> 함 (뜻을 분명히)<i class="gi" role="img" aria-label="중요"></i><span class="ex">While reading, I fell asleep. / Though qualified for the job, he wasn't hired.</span></li>
+        </ul>
+        <span class="ex">When you read a book, you can learn a lot. → Reading a book, you can learn a lot.</span>
+        <span class="ex">As it was written in Latin, the text was hard to read. → Written in Latin, the text was hard to read.</span>
+      </div>
+
+      <div class="card">
+        <h3><i class="br">콤마</i> = 덩어리 경계 <small>1교시 15:44–31:58</small></h3>
+        <ul>
+          <li>부사절이 <i class="k">앞</i> → 주절과의 경계에 <i class="k">항상 콤마</i></li>
+          <li>부사절이 <i class="k">뒤</i> → 접속사가 "여기부터 부사절" 신호 → 콤마 없어도 됨</li>
+          <li>명사·명사로 끝나면 경계가 애매 → 콤마가 끝을 알려 줌</li>
+          <li><span class="pen">"똑같이 그대로 콤마가 남아 있게 될 거야"</span> <small style="font-size:11.5px;color:var(--mute)">31:58 · 분사구문에서도</small></li>
+          <li>콤마 자리 = "<i class="k">주절이 시작되는 자리</i>"</li>
+        </ul>
+        <span class="ex">While I was eating, the dog came in. — 콤마가 없으면 "eating the dog"로 읽힘 (10/12 정리)</span>
+      </div>
+
+      <div class="card wide" style="--c:var(--c-mean)">
+        <h3><i class="br">의미</i> 6가지 <small>해석 = 원래 접속사대로 · 문법 37–38</small></h3>
+        <div class="tbl"><table>
+          <tr><th>의미</th><th>원래 접속사</th><th>해석</th><th>교재 예문</th></tr>
+          <tr><td><i class="k">시간</i></td><td>when · while · after · as</td><td>~할 때 · ~한 후</td><td class="en">Hearing the news, she started to laugh. / Finishing my work, I watched a movie.</td></tr>
+          <tr><td><i class="k">원인</i></td><td>because · as · since</td><td>~해서 · ~ 때문에</td><td class="en">Wanting to clear his mind, he took a day off. / Having a headache, I went out for a walk.</td></tr>
+          <tr><td><i class="k">조건</i></td><td>if · unless</td><td>~하면</td><td class="en">Turning at the corner, you'll find it. / Winning the lottery, I can buy the house.</td></tr>
+          <tr><td><i class="k">양보</i></td><td>though · even though · even if</td><td>~이지만</td><td class="en">Living next door, I hardly see her. / Being late for school, he wasn't scolded.</td></tr>
+          <tr><td><i class="k">부대상황</i></td><td>while · as (동시동작)</td><td>~하면서 · ~한 채로</td><td class="en">I'm reading a book, listening to music. / Waving her hand, she said good-bye.</td></tr>
+          <tr><td><i class="k">연속동작</i></td><td><b>and</b> (등위절)</td><td>그리고 ~하다 · ~하고 나서</td><td class="en">The train left at 7, arriving in Seoul at 11. / Big data is improving, making the process faster.</td></tr>
+        </table></div>
+        <ul>
+          <li>as·while이 생략됐든 아니든 <i class="k">동시에</i> 일어나는 동작이면 부대상황 (1교시 32:44)</li>
+          <li>연속동작: <span class="pen">"유일하게 부사절에서 유래하지 않은 형태"</span> <small style="font-size:11.5px;color:var(--mute)">33:36</small> → and가 바뀐 것이라 주절 <i class="k">뒤에만</i></li>
+        </ul>
+      </div>
+
+      <div class="card" style="--c:var(--c-ind)">
+        <h3><i class="br">독립</i> 분사구문 <small>문법 38–39</small></h3>
+        <ul>
+          <li>부사절 주어 ≠ 주절 주어 → 주어를 <i class="k">남김</i><i class="gi" role="img" aria-label="중요"></i><span class="ex">Someone knocking the door, my dog began to bark. / The weather being great, we went out.</span></li>
+          <li>주어가 따로 놀아서 "독립" · 문법에서 선호하지 않는 형태 (1교시 35:18)</li>
+          <li><b>무인칭</b> 독립: 주어가 <i class="k">일반주어</i>면 달라도 생략 → 관용표현</li><li>with + O + <i class="k">V-ing</i>(하는) / <i class="k">p.p.</i>(되는) = O가 ~한 채로<i class="gi" role="img" aria-label="중요"></i><span class="ex">He slept <b>with the window open</b> and <b>the radio playing</b>.<span style="font-style:normal;opacity:.78"> → 창문을 연 채 라디오를 켜 놓고</span><br>She sat <b>with her eyes closed</b>. (closing ✕)<span style="font-style:normal;opacity:.78"> → 눈을 감은 채</span></span></li><li>분사에서 굳은 전치사 : given ~을 고려하면 · including ~을 포함해 · considering · regarding<i class="gi" role="img" aria-label="중요"></i><span class="ex"><b>Given</b> his age, he runs fast.<span style="font-style:normal;opacity:.78"> → 나이를 고려하면 빨리 달린다</span></span></li>
+        </ul>
+        <div class="tbl"><table>
+          <tr><td>Generally speaking</td><td><i class="k">일반적으로 말하자면</i></td></tr>
+          <tr><td>Judging from ~</td><td>~로 <i class="k">판단하건대</i></td></tr>
+          <tr><td>Supposing that ~</td><td>~라고 <i class="k">가정하면</i></td></tr>
+          <tr><td>According to ~</td><td>~에 <i class="k">따르면</i></td></tr>
+          <tr><td>Provided that ~</td><td>~<i class="k">한다면</i></td></tr>
+        </table></div>
+        <span class="ex">Generally speaking, there are two types of people. / Provided that he comes, we can have dinner together.</span>
+      </div>
+
+      <div class="card">
+        <h3><i class="br">시제</i> · 부정 · 위치 <small>문법 39–40</small></h3>
+        <ul>
+          <li><b>단순</b> 분사구문: 주절과 <i class="k">같은</i> 시제 → V-ing<span class="ex">Living in the country, I was very healthy.</span></li>
+          <li><b>완료</b> 분사구문: 부사절이 주절보다 <i class="k">앞선</i> 시제 → <i class="k">Having p.p.</i><span class="ex">Having finished my work, I can go home. / Having found the evidence, he won the case.</span></li>
+          <li>부정 = <i class="k">Not</i> + 분사<span class="ex">Not living with her family, she misses them a lot. / Not having read the article, you would not find the right answer. (구문 36)</span></li>
+          <li>위치: <i class="k">문두</i> · <i class="k">중간</i> · <i class="k">문미</i> 모두 가능<span class="ex">Seeing me, the boy ran away. / Julie, smiling brightly, didn't say a word. / Two robbers attacked him, looking for food and money.</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 구문 35 표 -->
+  <section id="m04" class="frame" style="--c:var(--c-pos)" aria-label="위치에 따른 해석">
+    <div class="fh"><span class="name">구문 35 · <i class="br">위치</i>별 해석</span><span class="gist">어디 붙었나 → 어떻게 해석하나</span></div>
+    <div class="cards">
+      <div class="card wide">
+        <div class="tbl"><table>
+          <tr><th>형태</th><th>쓰임</th><th>해석</th></tr>
+          <tr><td>&lt;V-ing ~&gt; ,</td><td rowspan="2"><i class="k">전치</i>수식 분사구문</td><td><i class="k">~하면서</i></td></tr>
+          <tr id="j-ppfront"><td>&lt;p.p. ~&gt; ,</td><td><i class="k">~되어서</i></td></tr>
+          <tr><td>N + &lt;V-ing ~&gt;</td><td rowspan="2"><i class="k">명사</i>수식</td><td><i class="k">~하는 / ~한</i></td></tr>
+          <tr id="j-npp"><td>N + &lt;p.p. ~&gt;</td><td><i class="k">~된</i></td></tr>
+          <tr><td>~, + &lt;V-ing ~&gt;</td><td rowspan="2"><i class="k">후치</i>수식 분사구문</td><td rowspan="2"><i class="k">~하면서 / ~한 채로 / 그리고 ~하다</i></td></tr>
+          <tr><td>~, + &lt;p.p.&gt;</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>전치 <small>콤마 앞 덩어리</small></h3>
+        <ul>
+          <li>Eating popcorn, he watched movies.<span class="ex">팝콘을 먹으면서 그는 영화를 보았다 (1교시 48:08)</span></li>
+          <li>Elected in 1947, he did a good job as a mayor.<span class="ex">1947년에 선출되어서 그는 시장으로서 일을 잘했다 (50:58)</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>명사수식 · O 뒤 <small>콤마 없음</small></h3>
+        <ul>
+          <li>Students cramming for the test wanted to improve themselves.<span class="ex">벼락치기하는 학생들은 (실력이) 늘고 싶어 했다</span></li>
+          <li>The bread made in a famous bakery is sold at a high price.</li>
+          <li>I saw a woman lying on the floor. / I heard someone playing the piano.<span class="ex">이 둘은 O 뒤 = <b>OC</b> (5형식) — 꾸밈이 아니라 O를 설명</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>후치 <small>콤마 뒤 덩어리</small></h3>
+        <ul>
+          <li>Michelle had a fight with her sister, yelling at her to apologize.<span class="ex">… 싸웠고, <b>그리고</b> 사과하라고 소리를 질렀다 — "싸운 채로"는 어색 → and로 바꿔 보기 = 연속동작 (66:45–67:37)</span></li>
+          <li>This picture is taken by Ansel Adams, sold to a duke in England.<span class="ex">… 그리고 영국의 공작에게 팔렸다</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>해석 순서 <small>1교시 48:30–50:25</small></h3>
+        <ul>
+          <li>영어 S V O → 한국어 <i class="k">S O V</i> 순서로</li>
+          <li>주어·목적어를 <i class="k">꾸미는 말</i>이 있으면 그것부터</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 판별 -->
+  <section id="m05" class="frame" style="--c:var(--c-judge)" aria-label="판별 순서">
+    <div class="fh"><span class="name"><i class="br">판별</i> 순서</span><span class="gist">-ing · p.p.가 보이면 — 위치는 단서일 뿐, 먼저 동사</span></div>
+    <div class="cards">
+      <div class="card">
+        <h3 id="j-panbyeol">①▸②▸③</h3>
+        <ol>
+          <li><b>진짜 동사 덩어리부터 묶기</b> — <i class="k">조동사</i>·<i class="k">be</i>·<i class="k">have</i>까지, 부사가 끼어도 <i class="k">통째로</i><span class="ex">If broccoli is properly stored, … / Several suggestions must be taken into consideration … (구문 43)</span></li>
+          <li><b>남은 -ing·p.p. 덩어리</b>는 무슨 자리? 뭘 꾸미나?
+            <ul>
+              <li>명사 자리(S·O·전치사 뒤) → <i class="k">동명사</i></li>
+              <li>명사를 꾸밈 → 분사 (<i class="k">한정</i>)</li>
+              <li>S·O를 설명 → 분사 (<i class="k">보어</i>)</li>
+              <li>주절 전체를 꾸밈 → <i class="k">분사구문</i></li>
+            </ul>
+          </li>
+          <li><b>위치·콤마·지워 보기</b> = <i class="k">보조 단서</i></li>
+        </ol>
+        <p class="pen" style="margin:0">"부사가 중간에 끼어 있다라고 하면 무시하고 그냥 처음부터 끝까지 같이 묶어라. 규칙이다." <small>2교시 1:23:07</small></p>
+      </div>
+
+      <div class="card">
+        <h3>⚠ 이렇게 외우면 틀림</h3>
+        <ul>
+          <li><span class="old">콤마·문장 앞이면 분사구문</span> ✕<br>O 위치는 단서일 뿐 → <b>동명사 주어</b>일 수 있음<span class="ex">Swimming is fun. / Watching English TV programs is good for your English. (구문 33) — 동사 is의 주어 = 동명사</span></li>
+          <li><span class="old">be 뒤면 보어</span> ✕<br>O be + V-ing·p.p.는 먼저 <b>진행·수동 동사</b>로 묶기<span class="ex">She is studying. / I am reading a book. = 진행형 동사 · He was respected … = 수동태 동사</span><span class="ex">형용사처럼 굳은 것(excited · missing)만 보어</span></li>
+          <li><span class="old">사람 = p.p. / 사물 = V-ing</span> ✕<br>O 감정을 <b>받는 쪽 p.p.</b> / <b>일으키는 쪽 V-ing</b><span class="ex">She is interesting. = 그녀가 흥미를 일으킴</span></li>
+          <li><span class="old">명사 뒤면 무조건 꾸밈</span> ✕<br>O 5형식 동사의 O 뒤면 <b>OC</b><span class="ex">I saw a woman lying on the floor.</span></li>
+        </ul>
+      </div>
+
+      <div class="card wide">
+        <h3>판별 연습 <small>교재 문장으로</small></h3>
+        <div class="tbl"><table>
+          <tr><th>문장</th><th>① 진짜 동사</th><th>② 남은 덩어리 → 정체</th></tr>
+          <tr><td class="en wrap">Watching English TV programs is good …</td><td>is</td><td>주어 자리 → <i class="k">동명사</i></td></tr>
+          <tr><td class="en wrap">The loud noise was frightening to little kids.</td><td>was</td><td>noise가 무섭게 함 → 감정 <i class="k">일으킴</i> V-ing 보어</td></tr>
+          <tr><td class="en wrap">The portrait hanging on the wall was painted …</td><td>was painted</td><td>portrait를 꾸밈 → <i class="k">명사수식</i></td></tr>
+          <tr><td class="en wrap">I saw a woman lying on the floor.</td><td>saw (5V)</td><td>O를 설명 → <i class="k">OC</i></td></tr>
+          <tr><td class="en wrap">Left alone at home, he felt lonely.</td><td>felt</td><td>콤마 앞, 주절을 꾸밈 → <i class="k">분사구문</i> (~되어서)</td></tr>
+          <tr><td class="en wrap">Julie, smiling brightly, didn't say a word.</td><td>didn't say</td><td>콤마 사이, 주절을 꾸밈 → <i class="k">분사구문</i> (~하면서)</td></tr>
+        </table></div>
+      </div>
+
+      <div class="card" style="--c:var(--c-self)">
+        <h3><span class="must">⭐</span> <i class="br">재귀</i>대명사 <small>1교시 55:02–57:59</small></h3>
+        <ul>
+          <li>주어 = 목적어 → 목적어 자리에 <i class="k">-self</i> (재귀 용법)</li>
+          <li>to V: <i class="k">to V를 하는 사람</i> = <i class="k">당하는 사람</i>이면 -self</li>
+          <li>told · asked · wanted + O + to V → to V 하는 사람은 <b>O</b> (10/12 정리)</li>
+          <li><span class="must">형태 오류도 나옴: themself ✕ → themselves</span></li>
+        </ul>
+        <span class="ex">Students cramming for the test wanted to improve themselves. — improve하는 사람 = students = 당하는 사람</span>
+        <p class="pen" style="margin:0">"실제로 이 문제는 굉장히 많이 나오거든" <small>1교시 55:56</small></p>
+        <span class="ex">관계사로 꼬아 낸 문제는 정규반에서 — 지금은 "to V 뒤 대명사 → 재귀 의심"까지만</span>
+      </div>
+
+      <div class="card" style="--c:var(--c-ex)">
+        <h3>구문 36 EXERCISE <small>분사 · 연습 위치만</small></h3>
+        <ul>
+          <li><b>홀수 = 수업</b> (10/7 2교시 8:30–18:20)<span class="ex">01 Left alone at home … · 03 The portrait hanging … · 05 The audience was bored … · 07 The loud noise … · 09 Not living with … · 11 Not having read … · 13 Surprised by the vision …</span></li>
+          <li><b>짝수 = 숙제</b><span class="ex">02 I'm listening to some songs … · 04 The child was crying … · 06 While cleaning the attic … · 08 All people watched the movie … · 10 Knowing the truth … · 12 We would find ourselves …</span></li>
+          <li>풀 때: ① 동사 묶기 ▸ ② 남은 덩어리 자리 ▸ ③ 구문 35 표로 해석</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="signals" aria-label="시험 신호">
+    <h2>⭐ 시험 신호 12</h2>
+    <ol>
+      <li>V-ing = 능동·진행 ~하는 / p.p. = 수동·완료 ~된</li>
+      <li>타동사인데 뒤에 목적어 없음 → p.p.</li>
+      <li>한 단어면 명사 앞 · 두 단어 이상이면 뒤</li>
+      <li>감정: 받는 쪽 p.p. / 일으키는 쪽 V-ing (사람·사물로 정하지 않기)</li>
+      <li>5형식 O 뒤 분사 = OC (O가 ~하는 / ~된)</li>
+      <li>분사구문 = 접속사 ✕ → 같은 주어 ✕ → V-ing · Being·Having been 생략</li>
+      <li id="j-dokrip">주어가 다르면 남김 = 독립 / 일반주어면 생략 = 무인칭 관용</li>
+      <li>부사절이 앞선 시제 → Having p.p.</li>
+      <li>부정 not·never는 분사 앞</li>
+      <li>", V-ing"가 끝에 → ~하면서 / 그리고 ~하다 (and로 바꿔 보기)</li>
+      <li>to V 하는 사람 = 당하는 사람 → -self · themself ✕</li>
+      <li>판별: 진짜 동사 먼저 → 남은 덩어리의 자리 → 위치는 보조</li>
+    </ol>
+  </section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거: 문법 34–40 (41쪽 빈 쪽) · 구문 34–36 (36쪽 EXERCISE 문장 번호) · 10/7 1교시 자막(15:44 콤마 · 30:09–31:58 콤마 경계 · 32:05 만드는 법 · 32:44–33:59 부대상황·연속동작 · 35:18 독립 · 36:00–37:47 V-ing/p.p. · 44:34 길면 뒤 · 48:08–50:58 해석 순서 · 55:02–57:59 재귀대명사 · 63:30–68:14 구문 35 예문) · 10/7 2교시 자막(8:30–18:20 EXERCISE 홀수 · 1:23:07 부사 끼면 통째로) · 1007 강의맥락 지도 · 10/12 같이 정리한 것. ⭐ = 강사가 "굉장히 많이 나온다"고 한 것(재귀대명사)만; 시험 신호 목록은 문제 풀 때 보는 신호. 교재에 '감정 분사' 칸은 따로 없어서 교재 예문에서 모음. with + O + 분사는 교재엔 없어 12/25에 더함. 문법 35 목적격 보어 동사 목록은 교재 표기 그대로(fill · make 두 번). 교재 밖 예문: Swimming is fun. / She is studying. / She is interesting. (설명용으로 만든 문장) · While I was eating, the dog came in. (10/12 정리 예문). 12/25에 3300제 9장 · 김영 기출 1단계 8장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('bs-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('bs-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '두 갈래: V-ing 능동·진행 / p.p. 수동·완료 + 해석',
+  '성격 3개: 동사 · 형용사 · 부사(분사구문)',
+  '동사 자리 3개: be V-ing 진행 · be p.p. 수동 · have p.p. 완료',
+  '분사도 동사: V-ing C · O · IO DO · O OC (PREVIEW 예문 1개)',
+  'V-ing냐 p.p.냐: "무엇을" → 타동사인데 목적어 없으면 p.p.',
+  '한정: 한 단어 앞 · 두 단어 이상 뒤 + 해석은 꾸밈 먼저',
+  '서술: SC · OC + O 뒤 분사 예문 2개',
+  '감정: 받는 쪽 p.p. / 일으키는 쪽 V-ing (She is interesting.)',
+  '단어장 칸 4개 이름 (분사형용사 · 명사+V-ing · 명사+p.p. · 의사분사)',
+  '분사구문 3단계 + Being·Having been 생략 + 접속사 남기기',
+  '콤마 = 부사절↔주절 경계 · 분사구문에서도 남음',
+  '의미 6개 + 각 원래 접속사',
+  '연속동작 = and에서 · 주절 뒤에만 · "그리고 ~하다"',
+  '독립 분사구문 예문 2개',
+  '무인칭 관용 5개 + 뜻',
+  '완료 Having p.p. · 부정 Not · 위치 3곳',
+  '구문 35 표 6줄 + 해석',
+  '판별 순서 ①②③',
+  '⚠ 틀린 규칙 4개와 바른 규칙',
+  '재귀대명사: to V 하는 사람 = 당하는 사람 → -self'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+apply();
+})();
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>

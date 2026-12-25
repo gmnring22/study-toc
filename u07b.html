@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조동사 도식</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 위에 펜으로 그린 가지 도식(왼쪽) + 선택한 가지의 '2차 ⭐' 메모(오른쪽, 폰에선 아래) */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:16px;padding-block:28px 48px;display:grid;gap:22px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.board{grid-template-columns:minmax(0,1fr)}}
+.treeWrap{overflow-x:auto;padding:4px 2px 8px}
+
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:22px;margin-left:12px}
+.tree li{position:relative;padding:7px 0}
+.tree ul>li::before{content:"";position:absolute;left:-22px;top:24px;width:16px;border-top:2px solid var(--line)}
+.tree ul>li::after{content:"";position:absolute;left:-22px;top:0;bottom:0;border-left:2px solid var(--line)}
+.tree ul>li:last-child::after{bottom:auto;height:25px}
+
+.node{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lbl{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--c);display:inline-flex;align-items:baseline;gap:2px}
+.root>.node .lbl{font-size:24px}
+.sub{font-size:12.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.star{font:inherit;font-size:12px;border:1px solid var(--edge);background:var(--card);color:var(--pen);border-radius:999px;padding:2px 9px;cursor:pointer}
+.star[aria-current="true"]{background:var(--pen);color:var(--paper);border-color:var(--pen)}
+
+.blank{font:inherit;border:0;background:transparent;color:inherit;padding:0;cursor:default}
+.chip{font-family:var(--f-body);font-size:14px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:3px 9px;white-space:nowrap}
+.chip .pre{font-weight:400;color:var(--mute)}
+.blank.hid{cursor:pointer}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.hid .h{color:var(--mute);font-weight:500;letter-spacing:.04em}
+.chip.blank.hid{background:var(--card);border-style:dashed;border-color:var(--line);min-width:58px;text-align:left}
+.lbl .blank.hid{border-bottom:2px dashed var(--line);min-width:2.6em;text-align:left}
+.blank.pop .ans{animation:pop .35s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.scale{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+
+.detail{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px 18px;display:grid;gap:10px;position:sticky;top:76px}
+@media (max-width:820px){.detail{position:static}}
+.detail h2{font-family:var(--f-display);font-size:21px;margin:0;color:var(--c)}
+.detail .kicker{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.detail ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.detail li{padding-left:2px}
+.detail b{font-weight:700}
+.detail code,.quiz code{font-family:var(--f-body);font-size:13.5px;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:1px 5px;border-radius:5px}
+.pen{font-family:var(--f-pen);font-size:21px;color:var(--pen);line-height:1.2}
+.must{color:var(--pen);font-weight:700}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13.5px;width:100%;min-width:340px}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:6px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+
+.quiz{display:grid;gap:12px}
+.quiz-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.quiz h2{font-family:var(--f-display);font-size:22px;margin:0}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.qcard{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.qcard .n{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.qcard p{margin:0;line-height:1.9}
+.qb{font:inherit;font-weight:700;color:var(--pen);border:0;border-bottom:2px solid var(--pen);background:transparent;padding:0 3px;cursor:pointer}
+.qb.hid{color:transparent;border-bottom:2px dashed var(--line);min-width:3.2em}
+.qb.hid::after{content:"?";color:var(--mute);font-weight:500}
+.qb.hid span{display:none}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+</style>
+
+<main class="wrap">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 46–51 · 구문 40–42 · 강사 기준판</div>
+    <h1>조동사 도식</h1>
+    <p class="rule">"일단은 뭐뭐 있어 — 이게 1차야. 다 되면 좀 더 채우는 거야." <small>10/7 2교시</small></p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-branch" data-mode="branch">가지 이름 가리기</button>
+      <button type="button" id="m-leaf" data-mode="leaf">내용 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <div class="board">
+    <section class="treeWrap" aria-label="1차 뼈대"><ul class="tree" id="tree"></ul></section>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="quiz" aria-label="2차 빈칸">
+    <div class="quiz-head">
+      <h2>2차 ⭐ 빈칸</h2>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="tool" id="q-open">모두 열기</button>
+        <button type="button" class="tool" id="q-hide">다시 가리기</button>
+      </div>
+    </div>
+    <div class="qgrid" id="qgrid"></div>
+  </section>
+
+  <footer>근거: 10/7 2교시 자막(19:09 도식 써 보기 · 29:26–35:20 강사 기준 · 44:58–1:03 구문 41–42 해설) · 10/12 칠판 도식 사진(뼈대) · 문법 46–51 · 구문 40–42. ⭐ = 강사가 "항상 나와 · 반드시"라고 한 것. 10/5 원래 수업 영상은 없음.</footer>
+</main>
+
+<script>
+(function(){
+const TREE = {id:'root', label:'조동사', c:'root', children:[
+  {id:'func', label:'기능', suffix:'의 조동사', c:'func', hide:true, sub:'뜻 없음 · 문장 모양을 만듦 (be·have = 시제·태 / do = 의문·부정 등)', items:['be','have','do']},
+  {id:'modal', label:'서법', suffix:' 조동사', c:'modal', hide:true, sub:'뉘앙스를 더함', children:[
+    {id:'dyn', label:'역동', c:'dyn', hide:true, sub:'주어의 능력·의지', items:['can','will']},
+    {id:'epi', label:'인식', c:'epi', hide:true, sub:'말하는 사람의 추측', scale:['must','will','should','may','might·could',"can't"]},
+    {id:'deo', label:'의무', c:'deo', hide:true, sub:'규칙·조언', scale:['must·have to','ought to','had better','should','may as well']},
+    {id:'past', label:'과거형', c:'past', sub:'would · could · might', items:['공손','완곡','가정법']},
+    {id:'idiom', label:'관용', c:'idiom', items:['used to','would rather','may well']},
+    {id:'perf', label:'조동사 + have p.p.', c:'perf', items:[{pre:'과거의 ',a:'유감'},{pre:'과거에 대한 ',a:'추측'}]}
+  ]}
+]};
+
+const DETAIL = {
+  func:{t:'기능의 조동사', k:'뜻은 없고 문장 모양을 만듦 · be·have = 시제·태 / do = 의문·부정 등', h:`
+    <ul>
+      <li><b>be</b> — 진행 <code>be + V-ing</code> / 수동 <code>be + p.p.</code></li>
+      <li><b>have</b> — 완료 <code>have + p.p.</code></li>
+      <li><b>do</b> — 의문 · 부정 · 강조 · 도치 · 대동사</li>
+      <li><span class="must">⭐ have 다음엔 p.p.만</span> (-ing ✕)</li>
+      <li><span class="must">⭐</span> 모양 말고 <b>동사</b>로 풀기: 타동사인데 뒤에 목적어가 없다 → <b>수동(p.p.)</b>이어야 함</li>
+      <li>자동사/타동사 구별: 동사 뒤에 "무엇을"을 붙여서 말이 되면 타동사</li>
+    </ul>
+    <div class="pen">"나올 수 있는 게 아니라 항상 나와."</div>`},
+  modal:{t:'서법 조동사', k:'뉘앙스를 더함 · 혼자서는 뜻이 없음', h:`
+    <ul>
+      <li>"나 혼자 <b>못</b> 산다" — 뒤에 동사가 와야 뜻이 생김 (구문 40)</li>
+      <li>가지 6개: <b>역동 · 인식 · 의무</b> + 과거형 · 관용 · have p.p.</li>
+      <li>인식·의무는 <b>강 ▸ 약</b> 순서로 외우기</li>
+    </ul>
+    <div class="pen">"모든 내용을 다 넣을 필요는 없어. 강조했던 몇 가지."</div>`},
+  dyn:{t:'역동', k:'주어의 능력·의지', h:`
+    <ul>
+      <li><b>can</b> 할 수 있다 · <b>could</b> 할 수 있었다</li>
+      <li><b>will</b> = <b>미래 + 의지</b></li>
+      <li><b>would</b> = will을 과거 시점에서 본 것 + <b>과거의 습관</b></li>
+      <li><span class="must">⭐ would vs used to</span>: 지금은 안 함·상태도 됨 → <b>used to</b> / 행위만·불규칙 습관 → would</li>
+      <li>could가 can의 과거인 건 <b>시제일치</b> 때 (He said he could …)</li>
+    </ul>`},
+  epi:{t:'인식', k:'말하는 사람의 추측 · 강 ▸ 약', h:`
+    <ul>
+      <li><b>must</b> ~임에 틀림없다 — 어조가 굉장히 강함 · <code>She must be hungry.</code></li>
+      <li><b>should</b> ~일 것이다 — 꽤 <b>강한</b> 추측 (강사 예: 택배)</li>
+      <li><b>may · might</b> — <b>약한</b> 어조, might가 더 완곡 · <code>It might rain.</code></li>
+      <li><b>can't</b> ~일 리 없다 · <code>It couldn't be true.</code></li>
+    </ul>`},
+  deo:{t:'의무', k:'규칙·조언 · 강 ▸ 약', h:`
+    <ul>
+      <li><b>must</b> 어조가 가장 강함 · 시제는 have to로</li>
+      <li><span class="must">⭐ must not = 금지</span> ↔ 필요 없다 = <b>need not · don't have to</b><br><code>You must not touch it.</code> 손대면 안 돼</li>
+      <li><b>ought to</b> 문어체 · should보다 조금 강, must보다 약 → "should에 거의 가깝다"</li>
+      <li><b>had better</b> 조언·지시 (<b>선호 ✕</b>) · 말할 땐 had 빠지고 better만 남기도 함</li>
+      <li><b>may as well</b> had better보다 부드럽게</li>
+      <li><b>should</b> 당위절: <b>주장·요구·명령·제안</b> + that S (should) 원형 · 감정은 안 됨</li>
+    </ul>
+    <div class="pen">"선호를 말하는 건 would rather야."</div>`},
+  past:{t:'과거형 would · could · might', k:'과거만이 아님', h:`
+    <ul>
+      <li><b>공손</b> <code>Could you please shut the door?</code> — 과거 의미 <b>없음</b></li>
+      <li><b>완곡</b> <code>I thought we might go home later.</code> — 조심스럽게 상대 의견 묻기</li>
+      <li><b>가정법</b> 우·슈·쿠·마 <code>If I were rich, I could quit my job.</code></li>
+      <li>would: 과거의 불규칙 습관 · 미래에 대한 불확실한 의견</li>
+    </ul>
+    <div class="pen">"가정법으로만 알고 있으면 다른 어조가 있다는 걸 놓쳐."</div>`},
+  idiom:{t:'관용', k:'덩어리째 외우기', h:`
+    <ul>
+      <li><b>used to</b> ~하곤 했다 — 지금은 안 함 · 상태도 O · <code>There used to be a bridge.</code></li>
+      <li><b>would rather</b> 차라리 ~하겠다 — <b>선호</b></li>
+      <li><span class="must">⭐ 부정은 덩어리 뒤에 not</span>: had better <b>not</b> · would rather <b>not</b></li>
+      <li><b>may well</b> ~하는 것도 당연하다 · <code>He may well be mad at you.</code></li>
+    </ul>
+    <div class="pen">"아이구, 잘 좀 하지." ← may well 느낌</div>`},
+  perf:{t:'조동사 + have p.p.', k:'have = 기능 조동사 → 과거를 만듦', h:`
+    <div class="tbl"><table>
+      <tr><th>형태</th><th>읽기</th></tr>
+      <tr><td>should · ought to have p.p.</td><td><span class="flip">반대로</span> 했어야 했는데 → 안 했다</td></tr>
+      <tr><td>could have p.p.</td><td><span class="flip">반대로</span> He could have won. → 졌다</td></tr>
+      <tr><td>need not have p.p.</td><td>필요 없었는데 <b>했다</b></td></tr>
+      <tr><td>must have p.p.</td><td>했음에 틀림없다 (강한 확신)</td></tr>
+      <tr><td>would have p.p.</td><td>했을 것이다 (may보다 강함)</td></tr>
+      <tr><td>may have p.p.</td><td>했을지도 모른다</td></tr>
+      <tr><td>cannot have p.p.</td><td>했을 리 없다</td></tr>
+    </table></div>
+    <ul>
+      <li><span class="must">⭐</span> 문법 문제엔 <b>시제만</b> 나옴 → 앞뒤 동사 시제만 체크</li>
+      <li>독해: 동사에 동그라미 → 긍정은 부정으로, 부정은 긍정으로</li>
+    </ul>
+    <div class="pen">"그대로 넣어서 해석하면 꼬인다."</div>`}
+};
+
+const QUIZ = [
+  'have 다음엔 {{p.p.}}만 (-ing ✕) → 타동사 뒤에 명사가 없으면 {{수동}}',
+  '지금은 안 함 · 상태도 됨 → {{used to}} / 행위만 → {{would}}',
+  'could가 과거인 건 {{시제일치}} 때 · Could you …? = 과거 의미 {{없음}}',
+  'must not = {{금지}} / "필요 없다" = {{need not}} · {{don\'t have to}}',
+  'had better = {{조언·지시}} (선호 ✕) / would rather = {{선호}} / 부정 = 덩어리 {{뒤}}에 not',
+  'should have p.p. · could have p.p. 해석 = {{반대로}} — He could have won. → {{졌다}}',
+  '당위절: {{주장}}·{{요구}}·{{명령}}·{{제안}} + that S (should) 원형 / {{감정}}은 안 됨'
+];
+
+let mode = 'view', hint = true;
+const revealed = new Set();
+try{ mode = localStorage.getItem('jd-mode') || 'view'; hint = localStorage.getItem('jd-hint') !== '0'; }catch(e){}
+
+const $ = s => document.querySelector(s);
+const hintOf = s => hint ? (s[0] + '…') : '?';
+let uid = 0;
+
+function blank(text, kind, cls){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'blank ' + (cls||'');
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = text;
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = text;
+  b.addEventListener('click', () => {
+    if (b.classList.contains('hid')) {
+      revealed.add(b.dataset.id);
+      b.classList.add('pop');
+      apply();
+    }
+  });
+  return b;
+}
+
+function chip(item){
+  const pre = typeof item === 'object' ? item.pre : '';
+  const ans = typeof item === 'object' ? item.a : item;
+  const wrap = document.createElement('span');
+  wrap.className = 'chips';
+  const b = blank(ans, 'leaf', 'chip');
+  if (pre){
+    const p = document.createElement('span'); p.className = 'pre'; p.textContent = pre;
+    b.insertBefore(p, b.firstChild);
+    b.querySelector('.h').textContent = '';
+  }
+  return b;
+}
+
+function nodeEl(n){
+  const li = document.createElement('li');
+  if (n.id === 'root') li.className = 'root';
+  li.style.setProperty('--c', `var(--c-${n.c})`);
+  const row = document.createElement('div'); row.className = 'node';
+  const lbl = document.createElement('span'); lbl.className = 'lbl';
+  if (n.hide){
+    const b = blank(n.label, 'branch');
+    b.addEventListener('click', () => { if (!b.classList.contains('hid')) select(n.id); });
+    b.style.cursor = 'pointer';
+    lbl.appendChild(b);
+  } else {
+    lbl.appendChild(document.createTextNode(n.label));
+  }
+  if (n.suffix) lbl.appendChild(document.createTextNode(n.suffix));
+  row.appendChild(lbl);
+  if (n.sub){ const s = document.createElement('span'); s.className = 'sub'; s.textContent = n.sub; row.appendChild(s); }
+  if (DETAIL[n.id]){
+    const st = document.createElement('button'); st.type = 'button'; st.className = 'star'; st.dataset.for = n.id;
+    st.textContent = '⭐ 2차'; st.setAttribute('aria-label', n.label + ' 2차 포인트 보기');
+    st.addEventListener('click', () => select(n.id));
+    row.appendChild(st);
+  }
+  li.appendChild(row);
+  if (n.items){
+    const c = document.createElement('div'); c.className = 'chips'; c.style.marginTop = '6px';
+    n.items.forEach(it => c.appendChild(chip(it)));
+    li.appendChild(c);
+  }
+  if (n.scale){
+    const c = document.createElement('div'); c.className = 'scale'; c.style.marginTop = '6px';
+    const e1 = document.createElement('span'); e1.className = 'end'; e1.textContent = '강'; c.appendChild(e1);
+    n.scale.forEach((it, i) => {
+      if (i){ const a = document.createElement('span'); a.className = 'arr'; a.textContent = '▸'; c.appendChild(a); }
+      const b = chip(it);
+      const pct = Math.round(26 - i * (20 / (n.scale.length - 1)));
+      b.style.background = `color-mix(in srgb, var(--c) ${pct}%, var(--card))`;
+      b.dataset.bg = b.style.background;
+      c.appendChild(b);
+    });
+    const e2 = document.createElement('span'); e2.className = 'end'; e2.textContent = '약'; c.appendChild(e2);
+    li.appendChild(c);
+  }
+  if (n.children){
+    const ul = document.createElement('ul');
+    n.children.forEach(ch => ul.appendChild(nodeEl(ch)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+
+function select(id){
+  const d = DETAIL[id], box = $('#detail');
+  const node = [...document.querySelectorAll('.star')].find(s => s.dataset.for === id);
+  box.style.setProperty('--c', `var(--c-${findC(TREE, id)})`);
+  box.innerHTML = `<div class="kicker">2차 ⭐ · ${d.k}</div><h2>${d.t}</h2>${d.h}`;
+  document.querySelectorAll('.star').forEach(s => s.setAttribute('aria-current', s.dataset.for === id ? 'true' : 'false'));
+  try{ localStorage.setItem('jd-sel', id); }catch(e){}
+}
+function findC(n, id){ if (n.id === id) return n.c; for (const ch of (n.children||[])){ const r = findC(ch, id); if (r) return r; } return null; }
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('#tree .blank').forEach(b => {
+    const k = b.dataset.kind;
+    const eligible = mode === 'all' || mode === k;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? hintOf(b.dataset.answer) : '';
+    if (b.dataset.bg) b.style.background = hid ? '' : b.dataset.bg;
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 골라 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+}
+
+// 2차 빈칸 카드
+function buildQuiz(){
+  const g = $('#qgrid');
+  QUIZ.forEach((q, i) => {
+    const card = document.createElement('div'); card.className = 'qcard';
+    const n = document.createElement('div'); n.className = 'n'; n.textContent = String(i + 1).padStart(2, '0');
+    const p = document.createElement('p');
+    q.split(/(\{\{.*?\}\})/).forEach(part => {
+      const m = part.match(/^\{\{(.*)\}\}$/);
+      if (m){
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'qb hid';
+        b.innerHTML = '<span></span>'; b.firstChild.textContent = m[1];
+        b.setAttribute('aria-label', '가려진 칸, 눌러서 열기');
+        b.addEventListener('click', () => { b.classList.remove('hid'); b.setAttribute('aria-label', m[1]); });
+        p.appendChild(b);
+      } else p.appendChild(document.createTextNode(part));
+    });
+    card.append(n, p); g.appendChild(card);
+  });
+  $('#q-open').addEventListener('click', () => document.querySelectorAll('.qb').forEach(b => b.classList.remove('hid')));
+  $('#q-hide').addEventListener('click', () => document.querySelectorAll('.qb').forEach(b => b.classList.add('hid')));
+}
+
+$('#tree').appendChild(nodeEl(TREE));
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear();
+  try{ localStorage.setItem('jd-mode', mode); }catch(e){}
+  apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; try{ localStorage.setItem('jd-hint', hint ? '1' : '0'); }catch(err){} apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+buildQuiz();
+let sel = 'func'; try{ sel = localStorage.getItem('jd-sel') || 'func'; }catch(e){}
+select(DETAIL[sel] ? sel : 'func');
+apply();
+})();
+</script>
+<script src="find.js"></script>

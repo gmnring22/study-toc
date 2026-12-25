@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이진희 필기노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --ok:#2f7a3a; --hl:#fff1a8; --chip:#eef2f7; --acc:#1c7a44; --tint:#eef7f1;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; --acc:#7fd39b; --tint:#18261e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; --acc:#7fd39b; --tint:#18261e; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:16px}
+.backlink{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:10px 16px;text-decoration:none}
+header{display:grid;gap:4px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0;color:var(--acc)}
+.rule{font-family:var(--f-pen);font-size:22px;color:var(--acc);margin:0;line-height:1.3}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool{font:600 13px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;cursor:pointer}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px/1 var(--f-body);color:var(--acc);background:var(--tint);border:1px solid var(--edge);border-radius:999px;padding:7px 11px;text-decoration:none}
+section.day{display:grid;gap:8px;scroll-margin-top:12px}
+h2{font-family:var(--f-display);font-size:20px;margin:8px 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font:500 12px var(--f-body);color:var(--mute)}
+.prog{font-size:13px;color:var(--mute);margin:-2px 0 2px}
+details{background:var(--card);border:1px solid var(--edge);border-radius:12px}
+details.next{background:var(--tint);border-color:var(--acc)}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+summary::-webkit-details-marker{display:none}
+.no{font:700 13px/1.6 var(--f-body);color:var(--acc);min-width:1.4em}
+.t{font-weight:600}
+.cat{font-size:11.5px;color:var(--mute);background:var(--chip);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+details[open] summary{border-bottom:1px dashed var(--edge)}
+.body{padding:10px 14px 14px 46px;display:grid;gap:6px}
+.body p{margin:0}
+.body ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.x{color:var(--pen)} .o{color:var(--ok)}
+.ex{font-family:"Times New Roman",Georgia,serif;font-size:15.5px}
+.ex .ko{font-family:var(--f-body);font-size:13px;color:var(--mute)}
+.src{font-size:12px;color:var(--mute)}
+.go{font-size:12.5px;color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+@media (max-width:520px){summary{grid-template-columns:auto 1fr}.cat{grid-column:2;justify-self:start}.body{padding-left:14px}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기">← 목차</a>
+<header>
+  <div class="eyebrow">기초반 11/10–12/17 · 11일 · 32교시 · 날짜순 · 줄을 누르면 펼쳐져요</div>
+  <h1>이진희 필기노트</h1>
+  <p class="rule">기본(품사 · 5형식) 끝 → 절 끝 → 지금은 준동사 (부정사 끝) · 고득점은 해석에서 갈린다</p>
+</header>
+<div class="toolbar">
+  <button type="button" class="tool" id="openAll">전부 펼치기</button>
+  <button type="button" class="tool" id="closeAll">전부 접기</button>
+</div>
+<nav class="jump" aria-label="날짜로 이동">
+  <a href="#d1110">11/10</a><a href="#d1112">11/12</a><a href="#d1117">11/17</a><a href="#d1119">11/19</a><a href="#d1124">11/24</a><a href="#d1126">11/26</a><a href="#d1201">12/01</a><a href="#d1203">12/03</a><a href="#d1208">12/08</a><a href="#d1210">12/10</a><a href="#d1217">12/17</a>
+</nav>
+
+<section class="day" aria-label="다음 수업 준비">
+  <h2>다음 수업 따라가기</h2>
+
+  <details class="next" open><summary><span class="no">▶</span><span class="t">다음 시간 시작점 · 미리 볼 것</span><span class="cat">진도</span></summary><div class="body">
+    <p><b>앞쪽 문법</b>: 절 연습문제 1–12 끝 · PART 04 부정사 · 동명사 · 분사 설명 끝 → <mark>준동사 연습 문장</mark>부터 → 준동사 Practice 9문제(8번 빼고) → PART 05 (it · 도치 · 강조).</p>
+    <p><b>숙제 (12/17)</b>: ① 준동사 연습 문장 해석 ② Practice 10문제 중 <b>8번 빼고</b> 9문제.</p>
+    <p><b>뒤쪽 동사</b>: 032 identify 끝 → 033 observe~.</p>
+    <p><b>1·2월 정규</b>: 월수금 · 다음 커리 = 해석(독해) 중심 · 첫 강의 = 부정 · 배운 걸 다음 시간에 리뷰 테스트 · 문제 풀이는 3월 이후.</p>
+    <p><a class="go" href="u03.html">→ 부정사 한 장</a> · <a class="go" href="u04.html">→ 동명사 한 장</a> · <a class="go" href="u05.html">→ 분사 한 장</a></p>
+  </div></details>
+
+  <details class="next"><summary><span class="no">★</span><span class="t">세 번 넘게 반복한 말 (이것만은)</span><span class="cat">강조</span></summary><div class="body">
+    <ul>
+      <li><b>O + to V 동사 목록</b>: ask · allow · lead · tell · teach · cause · enable · advise · order · force · want · wish — "무조건 외워 · 가성비 최고" (11/26 · 12/01 · 12/03)</li>
+      <li><b>목적어–목적보어 = 주술관계</b> — "오늘 100번 말함" · 수동 관계면 p.p. (11/26 · 12/01 · 12/03)</li>
+      <li><b>동사를 "몇 형식 동사"로 외우지 말 것</b> — 뒤 모양으로 형식이 정해짐 (11/24 · 12/03)</li>
+      <li><b>자리 보면 0.1초</b> — 같은 when · -ever도 자리로 명사절 / 형용사절 / 부사절 구분 (12/03 · 12/08)</li>
+      <li><b>품사 + 5형식 = 기본, 절 + 준동사 = 확장</b> — 문장이 길어지는 이유 (12/01 · 12/03 · 12/10)</li>
+      <li><b>영어력</b> — 스킬보다 영어력 · 상반기에 키워라 (12/10)</li>
+    </ul>
+  </div></details>
+
+  <details class="next"><summary><span class="no">✎</span><span class="t">이 강사 말투 · 표기 사전</span><span class="cat">용어</span></summary><div class="body">
+    <ul>
+      <li><b>주술관계 (nexus)</b> = "~가 ~하다"로 읽히는 관계. 5형식 판정 기준.</li>
+      <li><b>목적보어</b> = OC · <b>진목적어 / 가목적어 it</b> · <b>진주어 / 가주어</b></li>
+      <li><b>핵심 이미지</b> = 동사 파트에서 단어 하나에 그림 하나 (address = 접근 · assume = take · cost = 잃다)</li>
+      <li><b>further study · 심화학습 · cf</b> = 슬라이드 머리말. 시험 포인트가 자주 여기 숨어 있음.</li>
+      <li><b>덩어리 · 자리</b> = 절을 하나로 묶고, 그 덩어리가 앉은 자리로 품사를 정함</li>
+      <li><b>"깔맞춤하지 마"</b> = 비슷한 모양끼리 맞춰 쓰면 틀린다는 경고 (supposed ✕)</li>
+      <li><b>이중성</b> = 준동사가 명사 · 형용사 · 부사로 쓰이면서 동사 성질(꼬리 · 형태 변화)도 가짐</li>
+      <li><b>"용법"을 안 좋아함</b> = be to 용법도 조동사(will · can · should)로 바꿔 읽기</li>
+    </ul>
+  </div></details>
+</section>
+
+<section class="day" id="d1110">
+  <h2>11/10 <small>화 · 1교시 OT · 2교시 PRESTART · 명사</small></h2>
+  <p class="prog">진단 테스트 · 커리 안내 → 수 일치 · 자/타 · 성분 → 가산/불가산 · few/little · 조동사 추측</p>
+
+  <details><summary><span class="no">1</span><span class="t">교재 구조 · 수업 방식</span><span class="cat">수업 구조</span></summary><div class="body">
+    <p>교재 앞 = PART 1–5 "영어 문장이 길고 복잡해지는 이유" · 뒤 = PART 06 "시험에 잘 나오는 동사" (매 시간 30분 · 5–6개).</p>
+    <p>등원마다 어휘 테스트(MVP 스타트, 1회 누적) · 11–12월 = 몸풀기 · 1–2월부터 세게.</p>
+    <p class="src">1교시 0:55 · 1:01 · 1:08</p>
+  </div></details>
+
+  <details><summary><span class="no">2</span><span class="t">동사 + s = 단수 (명사 + s는 복수)</span><span class="cat">수 일치</span></summary><div class="body">
+    <p class="ex">He run<b>s</b>. (단수) ↔ dog<b>s</b> (복수)</p>
+    <p>주어 3인칭 단수 → 동사에 s/es. 같은 s가 명사에선 복수, 동사에선 단수라 헷갈림 주의.</p>
+    <p class="src">2교시 0:04</p>
+  </div></details>
+
+  <details><summary><span class="no">3</span><span class="t">자동사 = 주어가 움직임 · 타동사 = 다른 대상을 움직임</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">Jinhee's life <b>changed</b> when he won the lottery. <span class="ko">(자)</span></p>
+    <p class="ex">Smart phones have <b>changed</b> the way students study English. <span class="ko">(타)</span></p>
+    <p>보어 = 불완전한 말을 완전하게: 형용사 보어 = 상태 (He is happy) / 명사 보어 = 동격 (He is a teacher).</p>
+    <p class="src">2교시 0:09 · 0:14</p>
+  </div></details>
+
+  <details><summary><span class="no">4</span><span class="t">⭐ 항상 불가산 명사 · 가산 명사는 그냥 쓰면 틀림</span><span class="cat">명사</span></summary><div class="body">
+    <p><b>money · news · advice · information · furniture · mail · luggage · equipment · evidence · clothing · machinery</b> → 앞에 a · 뒤에 s 붙으면 <span class="x">✕</span></p>
+    <p>가산 명사는 단수면 a/an, 복수면 -s. 맨몸으로 쓰면 틀림. "시험에 나온다 · 무조건 외워야"</p>
+    <p>수식어 짝: many · few · a number of + 복수 / much · little · an amount(deal) of + 불가산</p>
+    <p class="src">2교시 0:22–0:29 · machinery는 판서가 작아 확신 낮음</p>
+  </div></details>
+
+  <details><summary><span class="no">5</span><span class="t">few / little: 관사 있으면 긍정 · 없으면 부정</span><span class="cat">형용사</span></summary><div class="body">
+    <p>few · only a few · very few = 거의 없는 (only가 a를 지움) / a few = 몇몇 / quite a few · not a few = 많은. little도 같은 틀 + 불가산.</p>
+    <p class="ex">She has ___ friends, if any at all. → <b>few</b> <span class="ko">(복수명사라 little 탈락 · if any = 거의 없음)</span></p>
+    <p class="src">2교시 0:31 · 0:35 (TEPS)</p>
+  </div></details>
+
+  <details><summary><span class="no">6</span><span class="t">조동사 = 추측의 세기</span><span class="cat">조동사</span></summary><div class="body">
+    <p>might &lt; may &lt; could &lt; can &lt; should &lt; would &lt; will &lt; must</p>
+    <p>might/may = ~일지도 · must = 틀림없다 · <b>cannot = ~일 리가 없다</b> · 뒤엔 동사원형</p>
+    <p class="src">2교시 0:39</p>
+  </div></details>
+
+  <details><summary><span class="no">7</span><span class="t">reduce: 뒤로 끌어내리다</span><span class="cat">동사</span></summary><div class="body">
+    <p class="ex">He was <b>reduced to stealing</b>. <span class="ko">훔치는 지경까지 전락했다</span></p>
+    <p>re(뒤로) + duce(끌다). be reduced to + Ving/명사 = ~하는 처지로 몰리다.</p>
+    <p class="src">1교시 1:11</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1112">
+  <h2>11/12 <small>목 · 관사 · 대명사 · 형용사 · 부사 · 등위접속사 · 동사 001–003</small></h2>
+
+  <details><summary><span class="no">8</span><span class="t">one – another – the other</span><span class="cat">관사 · 대명사</span></summary><div class="body">
+    <p>하나 = <b>one</b> · 남은 것 중 아무거나 = <b>another</b> (= an + other) · 마지막 하나 = <b>the other</b> (분필 4개 예)</p>
+    <p>the = 정해진 · 아는 것 / a(n) = 안 정해진 · 모르는 것</p>
+    <p class="src">1교시 0:38–0:41</p>
+  </div></details>
+
+  <details><summary><span class="no">9</span><span class="t">⭐ 신체 일부에 동작 → the</span><span class="cat">관사</span></summary><div class="body">
+    <p class="ex">He kissed her <b>on the cheek</b>. <span class="ko">(her cheek ✕ · 닿는 동작이라 on)</span></p>
+    <p>the 용법 셋: 유일한 것 (the sun) · the + 복수 = 전체 (the Browns, the Philippines) · 신체 부위 (시험에 중요)</p>
+    <p class="src">1교시 0:44</p>
+  </div></details>
+
+  <details><summary><span class="no">10</span><span class="t">that = 전자 · this = 후자</span><span class="cat">대명사</span></summary><div class="body">
+    <p class="ex">Fish and meat are both nourishing, but <b>this</b> is more expensive than <b>that</b>. <span class="ko">this = 고기(가까운 것) · that = 생선</span></p>
+    <p class="src">1교시 0:56</p>
+  </div></details>
+
+  <details><summary><span class="no">11</span><span class="t">⭐ one vs it</span><span class="cat">대명사</span></summary><div class="body">
+    <p class="ex">I lost my watch, so I have to buy <b>one</b>. <span class="ko">같은 종류 아무거나</span></p>
+    <p class="ex">Fortunately I found <b>it</b>. <span class="ko">바로 그것</span></p>
+    <p>"꽤 잘 나와요 · 토익 등". 12/03 기출 12번(gave her <b>one</b>)에서 다시 나옴.</p>
+    <p class="src">1교시 1:00</p>
+  </div></details>
+
+  <details><summary><span class="no">12</span><span class="t">-thing · -one · -body는 뒤에서 꾸밈 · present는 위치로 뜻 구분</span><span class="cat">형용사</span></summary><div class="body">
+    <p class="ex">something <b>special</b> · the people <b>present</b> <span class="ko">(뒤 = 참석한)</span> · the <b>present</b> situation <span class="ko">(앞 = 현재의)</span></p>
+    <p>be worth + Ving/명사 (well worth reading twice) · be busy + Ving (busy helping his wife)</p>
+    <p class="src">2교시 0:20–0:22 · 11/17 Practice 01–04에서 다시</p>
+  </div></details>
+
+  <details><summary><span class="no">13</span><span class="t">⭐ -ly인데 형용사인 것 7</span><span class="cat">형용사</span></summary><div class="body">
+    <p><b>friendly · costly · lovely · lively · orderly · manly · deadly</b> → 명사 + ly = 형용사. 부사 자리에 쓰면 <span class="x">✕</span></p>
+    <p>"심히 잘 나오니까 꼭"</p>
+    <p class="src">2교시 0:26</p>
+  </div></details>
+
+  <details><summary><span class="no">14</span><span class="t">⭐ ly가 붙으면 뜻이 바뀌는 부사</span><span class="cat">부사</span></summary><div class="body">
+    <p>late 늦게 / <b>lately</b> 최근에 · high 높이 / <b>highly</b> 매우 · short 짧게 / <b>shortly</b> 곧 · hard 열심히 / <b>hardly</b> 거의 ~않다</p>
+    <p>"온갖 영어시험에 잘 나옵니다"</p>
+    <p class="src">2교시 0:29</p>
+  </div></details>
+
+  <details><summary><span class="no">15</span><span class="t">only는 강조하는 말 바로 앞</span><span class="cat">부사</span></summary><div class="body">
+    <p class="ex"><b>Only</b> I love you. / I <b>only</b> love you. / I love <b>only</b> you.</p>
+    <p>시험에 나오면 무조건 해석해서 위치 판단. 수업 문제 정답 = (a) has only relatives.</p>
+    <p class="src">2교시 0:32</p>
+  </div></details>
+
+  <details><summary><span class="no">16</span><span class="t">and · but · or는 다 연결 · for · so · nor는 문장만</span><span class="cat">접속사</span></summary><div class="body">
+    <p><b>A or B</b> 주어 → 동사는 B(가까운 쪽)에 맞춤: You or he <b>has</b> to settle the question.</p>
+    <p>명령문, <b>and</b> = 그러면 · 명령문, <b>or</b> = 그렇지 않으면</p>
+    <p class="ex">Don't try to do too much at once, <b>or</b> you will tire yourself out.</p>
+    <p class="src">2교시 0:40–0:48</p>
+  </div></details>
+
+  <details><summary><span class="no">17</span><span class="t">account · address · affect</span><span class="cat">동사 001–003</span></summary><div class="body">
+    <p><b>account for</b> = 설명하다 / 차지하다(뒤에 숫자): China alone accounts for some 40 percent ~ · <b>account O (to be) C</b> = 간주하다</p>
+    <p><b>address</b> 핵심 이미지 = 접근 → 연설하다 · 말 걸다 · (문제에) 적극 대처하다 · address A as B (A를 B로 부르다) · address A to B · address oneself to (전념)</p>
+    <p><b>affect</b> = 영향을 미치다 / ~인 체하다 (He affected an air of superiority)</p>
+    <p class="src">3교시 0:16–0:28</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1117">
+  <h2>11/17 <small>화 · 접속사 · 전치사 on · Practice · 동사 003–005</small></h2>
+
+  <details><summary><span class="no">18</span><span class="t">⭐ nor 뒤는 도치 · for는 문두 ✕</span><span class="cat">접속사</span></summary><div class="body">
+    <p class="ex">There is no railroad system on Jeju Island, <b>nor is there</b> a subway system.</p>
+    <p class="ex">I decided to stop and have lunch, <b>for</b> I was feeling hungry. <span class="ko">(for = 문장 사이에만)</span></p>
+    <p class="src">1교시 0:28</p>
+  </div></details>
+
+  <details><summary><span class="no">19</span><span class="t">⭐ not only A but also B — 바뀐 꼴로 연습</span><span class="cat">접속사</span></summary><div class="body">
+    <p>only → <b>just · merely · simply</b> · also는 생략 가능 · = B as well as A. "정말 많이 나와요 · 이번 기회에 확실하게"</p>
+    <p class="ex">He speaks not <b>merely</b> English but French.</p>
+    <p>나머지 짝: both A and B · not A but B (= B, not A · B에 초점) · neither A nor B · 세미콜론(;) = and · but 역할</p>
+    <p class="src">1교시 0:34–0:42</p>
+  </div></details>
+
+  <details><summary><span class="no">20</span><span class="t">전치사 + 명사 = 형용사 · 부사 / 전치사 뒤 to V ✕</span><span class="cat">전치사</span></summary><div class="body">
+    <p>전치사 뒤: 명사 · 대명사(목적격) · 동명사 · 명사절 <span class="o">○</span> / to부정사 <span class="x">✕</span></p>
+    <p class="ex">Government of the people, by the people, for the people</p>
+    <p class="src">1교시 0:44–0:47 · 12/08의 "전치사 뒤 that절 ✕"로 이어짐 (60번)</p>
+  </div></details>
+
+  <details><summary><span class="no">21</span><span class="t">on = 접촉 (장소 · 시간 · 주제)</span><span class="cat">전치사</span></summary><div class="body">
+    <p>탈것: <b>get on</b> 버스 · 기차 · 비행기 (발부터) ↔ <b>get in</b> 택시 · 승용차</p>
+    <p>on the house 무료 · on and on 계속 · get on with 잘 지내다 · be on vacation/business · on the decrease</p>
+    <p>시간: on Friday · on my birthday · <b>on a rainy morning</b> (콕 집은 날) vs in the morning · on the night of ~ vs at night</p>
+    <p>관하여: comment on · congratulate A on B · agree on</p>
+    <p class="src">2교시 0:20–0:31</p>
+  </div></details>
+
+  <details><summary><span class="no">22</span><span class="t">Practice에서 건질 것</span><span class="cat">품사 복습</span></summary><div class="body">
+    <p>worth <b>considering</b> (꼴은 능동, 뜻은 수동) · busy cutting · put <b>it</b> on the front seat · <b>a little</b> progress (불가산 · "어느 정도는") · three ~, but <b>the other</b> was turned down · smaller <b>one</b> · too <b>much</b> energy</p>
+    <p class="src">2교시 0:38–0:48</p>
+  </div></details>
+
+  <details><summary><span class="no">23</span><span class="t">affect(명사) · alter · apply</span><span class="cat">동사 003–005</span></summary><div class="body">
+    <p>affect n. 감정 · affective 정서적인 · affection 애정 · affectionate 애정 어린</p>
+    <p>alter 바꾸다 · alternative 대안 · <b>alternate</b> 번갈아 발생하는 / 번갈아 발생하다 (중요) · alternatively 그 대신에</p>
+    <p><b>apply A to B</b> 적용하다 · 바르다 (applied a plaster to his wound) · apply one's mind to Ving 집중 · <b>apply to</b> 적용되다 · <b>apply for</b> 지원 · 신청하다</p>
+    <p class="src">3교시 0:22–0:32</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1119">
+  <h2>11/19 <small>목 · 가산/불가산 심화 · 품사 전환 · 5형식 시작(1형식) · 동사 006–010</small></h2>
+
+  <details><summary><span class="no">24</span><span class="t">가산/불가산 = 개념이면 불가산 · 하나로 잡히면 a/복수</span><span class="cat">명사</span></summary><div class="body">
+    <p class="ex">Speech is silver but silence is gold. ↔ He threw me <b>a</b> short speech and entered <b>a</b> long silence.</p>
+    <p class="ex">give in to temptation ↔ <b>an</b> undeniable temptation · wine ↔ many wine<b>s</b> (종류) · two coffee<b>s</b> (잔)</p>
+    <p>목록 암기보다 이 원리 하나. 단, 4번의 "항상 불가산"은 따로 외움.</p>
+    <p class="src">1교시 0:28–0:46 · 11/24 1교시 0:47–0:58에서 06–14 마저</p>
+  </div></details>
+
+  <details><summary><span class="no">25</span><span class="t">품사는 자리로 판단</span><span class="cat">품사</span></summary><div class="body">
+    <p class="ex">We <b>house</b> a chimpanzee. · <b>Butter</b> your bread. · Information overload can <b>cloud</b> your judgment. · Most of us <b>parent</b> the way we were parented.</p>
+    <p>original 독창적인 / 원본 · sound 건전한 / ~하게 들리다 / 소리 — 시험보다 독해용.</p>
+    <p class="src">1교시 0:46–1:00</p>
+  </div></details>
+
+  <details><summary><span class="no">26</span><span class="t">1형식 = S V + 부사 꼬리 · with A B = A가 B한 채로</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">He died <b>with his eyes open</b>. <span class="ko">눈을 뜬 채로 (B 자리 = 형용사 · -ing · p.p.)</span></p>
+    <p>when절은 명 · 형 · 부 다 가능 → 여기선 부사절. whether도 명사절 · 부사절 둘 다.</p>
+    <p class="src">2교시 0:24–0:30 · <a class="go" href="u05.html">→ 분사 한 장 (with 분사구문)</a></p>
+  </div></details>
+
+  <details><summary><span class="no">27</span><span class="t">주어 없이 동사가 먼저 나오면 100% 도치</span><span class="cat">도치</span></summary><div class="body">
+    <p class="ex">Once upon a time <b>there was</b> a king of Armenia.</p>
+    <p class="ex">On the cart <b>was</b> a big bowl with a silver cover. <span class="ko">전명구 · V · S</span></p>
+    <p class="src">2교시 0:46–0:48 · 11/24 1교시 0:58</p>
+  </div></details>
+
+  <details><summary><span class="no">28</span><span class="t">appreciate · arrange · assess · associate · assume</span><span class="cat">동사 006–010</span></summary><div class="body">
+    <p><b>appreciate</b> = price → 진가를 알다: 감사 · 감상 · 이해 / + that S V 인정 / + Ving 감사 (I'd appreciate receiving ~) / 가치가 오르다</p>
+    <p><b>arrange</b> 정리 · 정하다 · 편곡 / arrange to V ~하기로 정해 두다 · <b>assess</b> 평가 / assess sb sth 할당</p>
+    <p><b>associate A with B</b> 연관 짓다 · be associated with · associate with 교제하다</p>
+    <p><b>assume</b> ★ = take: (책임) 맡다 · (태도) 띠다 / 추정하다 · He is assumed to be wealthy · assuming that ~</p>
+    <p class="src">3교시 0:10–0:28</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1124">
+  <h2>11/24 <small>화 · 1형식 뜻 주의 · 2 · 3 · 4형식 · 동사 011–015</small></h2>
+
+  <details><summary><span class="no">29</span><span class="t">⭐ 1형식인데 뜻을 따로 아는 동사</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">Crime doesn't <b>pay</b>. <span class="ko">이득이 되다</span> · This pill didn't <b>work</b>. <span class="ko">효과 있다</span> · that's what <b>counts</b>. <span class="ko">중요하다</span></p>
+    <p class="ex">How long you live doesn't <b>matter</b>. · That'll <b>do</b>. <span class="ko">충분하다</span> · To <b>be</b>, or not to be. <span class="ko">존재하다</span></p>
+    <p>"동사 = 몇 형식 동사"로 외우지 말 것. how + 형/부 = 얼마나.</p>
+    <p class="src">1교시 0:58–1:00</p>
+  </div></details>
+
+  <details><summary><span class="no">30</span><span class="t">⭐ stop + Ving = 목적어 · stop + to V = ~하려고 (부사)</span><span class="cat">문장형식 · 준동사</span></summary><div class="body">
+    <p class="ex">stop smoking <span class="ko">담배를 끊다 (3형식)</span> ↔ stop to smoke <span class="ko">담배 피우려고 멈추다 (1형식 + 부사)</span></p>
+    <p>"시험의 단골인데 많이 잘못 배워요 · 목적어 두 개가 아니라니까"</p>
+    <p class="src">1교시 1:05</p>
+  </div></details>
+
+  <details><summary><span class="no">31</span><span class="t">2형식 보어 자리 = 형용사 · become류</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">stay healthy · kept noisy · remained silent · turned sour · seemed impatient · sounded strange</p>
+    <p>되다: come true · go bad / wrong · fall asleep · turn pale · run short / dry</p>
+    <p class="src">1교시 1:10–1:22 · 12/01 리뷰 문제 2–3에서 시험 꼴로</p>
+  </div></details>
+
+  <details><summary><span class="no">32</span><span class="t">3형식 목적어 = 명사 · to V · what절 / 재귀대명사</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">Some people choose <b>to purchase</b> food products from abroad.</p>
+    <p class="ex">Never postpone till tomorrow <b>what you can do today</b>. <span class="ko">what절 = 명사절 목적어 · ~것</span></p>
+    <p class="ex">The king disguised <b>himself</b> as a simple peasant. <span class="ko">주어 자신이 목적어 → 재귀</span></p>
+    <p>remember · forget + Ving / to V = 뜻이 다름 (I remember hearing ~)</p>
+    <p class="src">2교시 0:18–0:32</p>
+  </div></details>
+
+  <details><summary><span class="no">33</span><span class="t">4형식 S V 사람 사물 · 3형식으로 바꾸면 to</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">I gave her a large diamond ring. → I gave a large diamond ring <b>to</b> her.</p>
+    <p class="ex">You should not tell him <b>that he is wasting your time</b>. <span class="ko">that절 = 사물 목적어</span></p>
+    <p class="ex">It costs me a fortune to replace the old kitchen counter.</p>
+    <p class="src">2교시 0:36–0:42 · 숙제였던 연습문장은 11/26 0:36에 풀이</p>
+  </div></details>
+
+  <details><summary><span class="no">34</span><span class="t">attribute · base · benefit · bother · charge</span><span class="cat">동사 011–015</span></summary><div class="body">
+    <p><b>attribute A to B</b>: A(결과)를 B(원인) 탓으로 / A(특징)가 B의 것이라 여기다 · be attributed to · ⭐ <b>without attribution</b> 출처를 밝히지 않고 ("표현의 기출")</p>
+    <p><b>base A on B</b> · A is based on B · <b>benefit</b> (from) 득을 얻다 / 타동사 ~에게 득을 주다</p>
+    <p>⭐ <b>bother</b> 귀찮게 하다 · Most jazz musicians can read music but often <b>don't bother</b> ~ ("이게 기출이야")</p>
+    <p><b>charge</b> 싣다 · 충전 · 책임 지우다 · 요금 청구 (charged us a fee) · 비난 · 고소 · 돌진</p>
+    <p class="src">3교시 0:18–0:38</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1126">
+  <h2>11/26 <small>목 · 5형식 · 사역 · 지각 · 가목적어 it · 동사 016–019</small></h2>
+
+  <details><summary><span class="no">35</span><span class="t">⭐ 5형식 = 목적어와 목적보어가 주술관계</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">He made me a fool. · I believe him happy. · The storm <b>left</b> many people homeless. <span class="ko">내버려 두다</span></p>
+    <p class="ex">The boy decided to <b>think himself a celebrity</b>. <span class="ko">to V 안에서도 5형식이 산다</span></p>
+    <p>목적보어 = 형용사 · 명사(상태). "오늘 100번 말함"</p>
+    <p class="src">1교시 0:44–0:58 · <a class="go" href="u01.html">→ 문장 형식 한 장</a></p>
+  </div></details>
+
+  <details><summary><span class="no">36</span><span class="t">⭐⭐ O + to V 동사 12개 (가성비 1위)</span><span class="cat">문장형식</span></summary><div class="body">
+    <p><mark>ask · allow · lead · tell · teach · cause · enable · advise · order · force · want · wish</mark></p>
+    <p class="ex">This shape allows you <b>to turn</b> the kite quickly. · His brave decision leads many disabled students <b>to follow</b> him.</p>
+    <p>"무조건 외워야 돼 · 사역 · 지각보다 이게 훨씬 많이 나와" — 12/01 · 12/03에도 반복</p>
+    <p class="src">1교시 0:58–1:04</p>
+  </div></details>
+
+  <details><summary><span class="no">37</span><span class="t">사역 make · let · have + 원형 · help O (to) V</span><span class="cat">문장형식</span></summary><div class="body">
+    <p>make = 강제 · let = 허용 · have = 부탁 → 목적보어 공통 = 동사원형</p>
+    <p>help O (to) V · <b>help A with B</b> = A의 B를 돕다 (Let me help you with that)</p>
+    <p class="ex">~ and have them <b>grant</b> him a wonderful gift · go ahead and make it <b>happen</b></p>
+    <p class="src">1교시 1:08 · 2교시 0:16–0:22</p>
+  </div></details>
+
+  <details><summary><span class="no">38</span><span class="t">지각동사 + O + 원형 / -ing (구분 문제는 안 나옴)</span><span class="cat">문장형식</span></summary><div class="body">
+    <p>feel · watch · see · hear · listen to · observe · notice</p>
+    <p class="ex">The little boy can no longer hear birds <b>sing</b>. · I could see a man <b>holding</b> a bottle.</p>
+    <p>"이 두 가지 구분은 안 나올 거예요" — 12/01에서도 다시 말함</p>
+    <p class="src">2교시 0:24–0:26</p>
+  </div></details>
+
+  <details><summary><span class="no">39</span><span class="t">가목적어 it + 진목적어는 뒤로</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">The glow makes <b>it</b> easier <b>to see</b> at night. · People find <b>it</b> hard <b>to trust</b> each other.</p>
+    <p class="ex">I make <b>it</b> a rule <b>to plan</b> ~ · I take <b>it</b> for granted <b>that</b> opportunities don't always last.</p>
+    <p>영어는 긴 목적어를 싫어함 → it을 두고 진짜는 뒤로.</p>
+    <p class="src">2교시 0:28–0:38</p>
+  </div></details>
+
+  <details><summary><span class="no">40</span><span class="t">⭐ O–OC가 수동 관계면 p.p. (사역 · 지각이어도)</span><span class="cat">문장형식 · 수동</span></summary><div class="body">
+    <p class="ex">Have you ever seen a tiny bird <b>fed</b> by our students? · I'll keep you <b>posted</b>.</p>
+    <p class="ex">The rabbits keep the ecosystem <b>balanced</b>. · you'll find yourself easily <b>caught up</b> with more tasks</p>
+    <p>"어법에 나와요"</p>
+    <p class="src">2교시 0:48–0:52</p>
+  </div></details>
+
+  <details><summary><span class="no">41</span><span class="t">commit · compromise · negotiate · conceive · concern</span><span class="cat">동사 016–019</span></summary><div class="body">
+    <p><b>commit</b> 핵심 = 완전히 보내다 → 위임 · 회부 · (범죄) 저지르다 · commit oneself to 전념하다</p>
+    <p>⭐ <b>compromise</b> = 타협 / <mark>훼손하다</mark> ("이거는 무조건 나와") · without compromising quality</p>
+    <p><b>negotiate</b> 협상 / 헤쳐 나가다 (negotiate the tighter curve) · <b>conceive</b> 임신하다 · <b>concern</b> 관계되다 · 걱정시키다 · be concerned with 관련 있다</p>
+    <p class="src">3교시 0:12–0:26</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1201">
+  <h2>12/01 <small>화 · 5형식 심화 · PART 03 예고 · 리뷰 문제 · 동사 020–023</small></h2>
+
+  <details><summary><span class="no">42</span><span class="t">목적어가 길면 목적보어가 앞으로 (제일 어려운 날)</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">Armstrong's innovations rendered <b>useless</b> the enormous alternators used for ~ <span class="ko">render + 형용사 + 명사 → 이상하면 눈치</span></p>
+    <p>to V · that절 목적어 → 가목적어 it 쓰고 뒤로 (앞으로는 ✕) / 일반 명사 목적어가 길면 it 없이 뒤로도 앞으로도</p>
+    <p class="ex"><b>What you think boring</b> your friends may find exciting; ~ <span class="ko">what절 목적어가 문장 앞으로 · ; = and · but</span></p>
+    <p class="src">1교시 0:50–0:58 · "이번 시간이 이 과정에서 제일 어려움"</p>
+  </div></details>
+
+  <details><summary><span class="no">43</span><span class="t">구동사: 동사 + 부사 + 목적어 순서 바꾸기</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">Put your hands up = Put up your hands</p>
+    <p>act out 연기하다 · break with 결별하다 · send out · hand in 제출하다</p>
+    <p class="src">1교시 1:00–1:06</p>
+  </div></details>
+
+  <details><summary><span class="no">44</span><span class="t">리뷰 문제에서 건질 것</span><span class="cat">5형식 복습</span></summary><div class="body">
+    <p><b>don't have to = need not</b> (~할 필요 없다) · counts · pays 뜻 고르기</p>
+    <p>2형식 보어 = 형용사 (looks familiar · kept quiet · tastes bitter) ↔ grew <b>rapidly</b> · worked <b>diligently</b> (1형식 + 부사)</p>
+    <p>remember <b>having put</b> → having p.p. = 본동사보다 앞선 일</p>
+    <p class="src">2교시 0:18–0:42</p>
+  </div></details>
+
+  <details><summary><span class="no">45</span><span class="t">PART 03부터 = 확장 (문장 안에 문장)</span><span class="cat">큰 그림</span></summary><div class="body">
+    <p>지금까지 품사 + 5형식 = 기본 → PART 03 절 → PART 04 준동사 (부정사 · 동명사 · 분사 = 명 · 형 · 부 역할)</p>
+    <p>부사절 접속사 목록 먼저 띄움: when · while · after · before · until · since · where · because · though · although · whereas · unless</p>
+    <p class="src">1교시 1:16–1:24</p>
+  </div></details>
+
+  <details><summary><span class="no">46</span><span class="t">contract · cost · credit · deny</span><span class="cat">동사 020–023</span></summary><div class="body">
+    <p><b>contract</b> 계약 / (병에) 걸리다 (contracts influenza) · social contract 사회계약</p>
+    <p><b>cost</b> 핵심 = 잃다: come at a cost · cost 사람 + 비용 (4형식) · an operation that <b>cost him his sight</b> (잃게 하다)</p>
+    <p><b>credit 사람 with 공로 = credit 공로 to 사람</b> · 핵심 = 인정 (신용 · 입금 · 학점)</p>
+    <p><b>deny</b> + 명사 / + Ving / + that절 / + 사람 + 사물 (12/03에 마저)</p>
+    <p class="src">3교시 0:20–0:34</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1203">
+  <h2>12/03 <small>목 · 5형식 기출 12–18 · PART 03 절 한 바퀴 · 동사 023–024</small></h2>
+
+  <details><summary><span class="no">47</span><span class="t">⭐ say · tell · talk</span><span class="cat">문장형식</span></summary><div class="body">
+    <p><b>tell</b> = 4형식 (사람 + 사물 / 사람 + that절) · 5형식 (O + to V) · <b>say</b> = that절 목적어를 좋아함 · <b>talk</b> = 자동사 (안 나옴)</p>
+    <p class="ex">The bank <b>told</b> his customers that there were checking accounts available. <span class="ko">(talked · conversed ✕)</span></p>
+    <p>"시험에 나오는 게 say, tell, talk". speak는 다음에.</p>
+    <p class="src">1교시 영상 54:23–56:50</p>
+  </div></details>
+
+  <details><summary><span class="no">48</span><span class="t">⭐ 5형식 기출 정리</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">let him <span class="x">to tell</span> ✕ → let him <b>tell</b> · require us <b>to limit</b> · <b>do not allow</b> women to enter <span class="ko">(let = 원형 · prevent O from ~ing · refuse ✕)</span></p>
+    <p class="ex">The buyer will want the total amount <b>checked</b>. <span class="ko">O가 '되는' 쪽이면 p.p.</span></p>
+    <p>형식 같은 것 고르기: called it a miracle (5형식) = heard a baby cat crying · made the land smooth</p>
+    <p class="src">1교시 영상 52:30–63:52</p>
+  </div></details>
+
+  <details><summary><span class="no">49</span><span class="t">절 3종 지도: 자리로 이름이 정해짐</span><span class="cat">절</span></summary><div class="body">
+    <p>명사 자리 = <b>명사절</b> · 명사를 꾸밈 = <b>형용사절</b> · 따로 의미 = <b>부사절</b> · 각각 이끄는 말이 따로 있음</p>
+    <p>명사절: that · what // if · whether // 의문사 // -ever · 형용사절: who · whom · which · that // when · where · why · how (what 빠짐)</p>
+    <p>부사절 = 완벽한 절 + 콤마 + 완벽한 절. 명사 자리도 아니고 꾸미지도 않으면 부사절.</p>
+    <p class="src">1교시 영상 64:24 · 2교시 18:00–38:38 · <a class="go" href="u16.html">→ 절 한 장</a></p>
+  </div></details>
+
+  <details><summary><span class="no">50</span><span class="t">명사절 예문: 주어 · 목적어 · 보어 자리</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex"><b>That I was head over heels in love with her</b> was true.</p>
+    <p class="ex"><b>What is learned in the cradle</b> is carried to the grave. · Purpose is <b>what gives life a meaning</b>.</p>
+    <p class="ex"><b>Whether you will do it or not</b> is up to you. <span class="ko">be up to = ~에 달렸다</span></p>
+    <p>Doctors say (that) fruit and vegetables <b>help prevent</b> diseases ~ (help + (to) V)</p>
+    <p class="src">2교시 영상 18:27–25:49</p>
+  </div></details>
+
+  <details><summary><span class="no">51</span><span class="t">형용사절: 관계사는 해석 안 함 · 의문사와 헷갈리지 말 것</span><span class="cat">형용사절</span></summary><div class="body">
+    <p>명사절 = 덩어리 자체가 명사 / 형용사절 = 덩어리가 <b>뒤에서 명사를 꾸밈</b></p>
+    <p>who 앞 = 사람 · which 앞 = 사물 · that = 둘 다 · when 시간 · where 장소 · why 이유 · how 방법</p>
+    <p class="ex">I didn't know <b>the way</b> I could access the building. <span class="ko">the way + how ✕ → 하나 생략</span></p>
+    <p class="src">2교시 영상 27:36–34:03 · 12/08 3교시 수업 뒤 질문에서 다시 (61번)</p>
+  </div></details>
+
+  <details><summary><span class="no">52</span><span class="t">뜻이 둘인 부사절 접속사 · when 하나로 세 절</span><span class="cat">부사절</span></summary><div class="body">
+    <p><b>while</b> = ~동안 / 반면에 · <b>since</b> = ~이후로 쭉 / ~때문에 · whereas = 반면에 · unless = 만약 ~이 아니면</p>
+    <p class="ex">I have known Bill <b>since</b> I was in elementary school. ↔ I didn't say anything <b>since</b> I had no idea.</p>
+    <p>when: 명사절 · 형용사절 · 부사절 다 됨 → 구별 연습 · afford to V ~할 여유가 있다 · reserved 내성적인</p>
+    <p class="src">2교시 영상 35:35–42:27</p>
+  </div></details>
+
+  <details><summary><span class="no">53</span><span class="t">deny + Ving · deny 사람 사물 / develop = 점점 커지고 선명해짐</span><span class="cat">동사 023–024</span></summary><div class="body">
+    <p><b>deny + V-ing</b> (to V ✕) · deny + that S V · <b>deny sb sth</b> = do not allow (denies him access to his children)</p>
+    <p><b>develop</b>: 지도를 키워 옴 · 사진 <b>인화 · 현상</b> (have it developed) · 금이 커지다 · develop into ~이 되다 · 중독이 생기다</p>
+    <p class="src">3교시 영상 11:32–19:34</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1208">
+  <h2>12/08 <small>화 · 부사절 further study · 명사절 연습 1–29 · -ever · 동사 025–027</small></h2>
+
+  <details><summary><span class="no">54</span><span class="t">⭐ "만약 ~라면" 4총사 · supposed ✕</span><span class="cat">부사절</span></summary><div class="body">
+    <p><b>providing · provided · suppose · supposing</b> = if · <span class="x">supposed</span> ✕ ("깔맞춤하면 안 된다고요")</p>
+    <p class="ex"><b>Suppose</b> you are elected president, what would you do first?</p>
+    <p><b>now that</b> = because · <b>in that</b> = ~라는 점에서 (She has an advantage over you in that she can speak French)</p>
+    <p class="src">1교시 영상 56:30–60:32</p>
+  </div></details>
+
+  <details><summary><span class="no">55</span><span class="t">⭐ so that (붙음) = 목적 · so ~ that (떨어짐) = 인과</span><span class="cat">부사절</span></summary><div class="body">
+    <p class="ex">I gave her my number <b>so that</b> she <b>could</b> contact me. <span class="ko">목적이면 뒤에 may · can · will</span></p>
+    <p class="ex">She was <b>so</b> tired <b>that</b> she couldn't move even a finger.</p>
+    <p>빈칸: 결과 보고 원인 찾고, 원인 보고 결과 찾기. such ~ that도 거의 같음 (차이는 나중에).</p>
+    <p class="src">1교시 영상 61:10–64:31</p>
+  </div></details>
+
+  <details><summary><span class="no">56</span><span class="t">as 네 뜻 · leave for vs leave</span><span class="cat">부사절</span></summary><div class="body">
+    <p>as = 때 · 이유 · <b>비례</b> (~함에 따라: She became cunning as she grew older) · <b>양태</b> (~듯이 · ~대로: As I expected, ~)</p>
+    <p class="ex">he <b>left</b> town <b>for</b> the country <span class="ko">leave for 장소 = 향해 떠나다 · leave 장소 = 떠나다</span> ("은근히 중요")</p>
+    <p>1·2월 다음 커리에서 as를 완전히 확장한다고 예고.</p>
+    <p class="src">1교시 영상 65:27–68:57</p>
+  </div></details>
+
+  <details><summary><span class="no">57</span><span class="t">⭐ that 생략: be동사 뒤에선 ✕</span><span class="cat">명사절</span></summary><div class="body">
+    <p>목적어 that = 생략 쉬움 (I thought (that) we were friends) · 4형식 사람 목적어 뒤 갑자기 절 (told me that ~)</p>
+    <p class="ex">The truth is <b>that</b> the second decade ~ <span class="ko">be동사 뒤 that절 = 생략 없음</span></p>
+    <p>가주어 · 진주어 = 긴 주어 싫어서 뒤로 / 또는 앞 내용(힘들다)을 강조하려고</p>
+    <p class="src">1교시 영상 85:52–92:49</p>
+  </div></details>
+
+  <details><summary><span class="no">58</span><span class="t">what절 = 것 (주어 · 목적어 · 보어)</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex"><b>What kept all of my students going</b> was their passion. · I want <b>what any reasonable person would want</b>.</p>
+    <p class="ex">None of us knows <b>what the future has in store for us</b>. <span class="ko">have in store = 준비해 두다</span></p>
+    <p class="src">1교시 영상 93:03–95:38</p>
+  </div></details>
+
+  <details><summary><span class="no">59</span><span class="t">whether / if = 인지 아닌지</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex"><b>Whether work should be placed among the causes of happiness or ~</b> may perhaps be regarded as a doubtful question.</p>
+    <p class="ex">The questions we must ask are <b>whether</b> genetic information should be collected at all.</p>
+    <p class="src">2교시 영상 11:52–14:31 · <a class="go" href="ut.html">→ 꿀팁 20 if · whether 판정</a></p>
+  </div></details>
+
+  <details><summary><span class="no">60</span><span class="t">⭐ 전치사 뒤 that절 ✕ · what절 · 의문사절은 ○</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex">Emily believed <b>in what</b> her family had started. · My mom wasn't interested <b>in where</b> Peru was.</p>
+    <p>예외 in that (하나의 표현) · if도 사실상 ✕</p>
+    <p class="src">1교시 영상 94:35 · 2교시 16:55 · 28:34 · <a class="go" href="ut.html">→ 꿀팁 1</a></p>
+  </div></details>
+
+  <details><summary><span class="no">61</span><span class="t">⭐ -ever는 명사절도 부사절도 → 자리로 0.1초</span><span class="cat">명사절 · 부사절</span></summary><div class="body">
+    <p class="ex"><b>Whoever cares to learn</b> will always find a teacher. <span class="ko">명사절 주어</span></p>
+    <p class="ex"><b>Whatever I do</b>, I will have plenty of electric power. <span class="ko">부사절 (뭘 하든지 간에)</span></p>
+    <p class="ex">Value yourself, whoever you are and whatever you do. · ~, <b>whenever</b> that may be</p>
+    <p>succeed <b>in</b> 성공하다 / succeed <b>to</b> 계승하다</p>
+    <p class="src">2교시 영상 15:04–21:03</p>
+  </div></details>
+
+  <details><summary><span class="no">62</span><span class="t">⭐ whichever · whatever · which · what + 명사 = 형용사 역할</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex">Customers will choose <b>whichever product</b> is cheaper. · Take <b>whatever action</b> is needed.</p>
+    <p class="ex">It depends on <b>what kind of situation</b> you are dealing with.</p>
+    <p class="ex">~ imagine that <b>whatever circumstance you are dealing with</b> is not happening right now ~ <span class="ko">덩어리가 주어 → 동사 is</span></p>
+    <p>덩어리는 그대로 명사절(-ever는 부사절도), 그 안에서 뒤 명사를 꾸밈 = "어떤 ~든지". 꾸밈받는 명사가 절 안에서 주어인지 목적어인지 볼 것.</p>
+    <p class="src">2교시 영상 30:10–43:04 · "확장이라 어렵다 · 이 강좌 절대 쉽지 않다"</p>
+  </div></details>
+
+  <details><summary><span class="no">63</span><span class="t">discount · discipline · dispose</span><span class="cat">동사 025–027</span></summary><div class="body">
+    <p><b>discount</b> = 할인 말고 무시하다</p>
+    <p><b>discipline</b> 어원 = 체벌 → 훈련 → 규율 → 자제력 → 학문 분야 · disciplinary 징계의 · interdisciplinary 학제간의</p>
+    <p><b>dispose of</b> 처리하다 · disposal 처리 · disposable 일회용의 / 놓다 · 두다 → ⭐ <b>be disposed to V</b> ~하는 경향이 있다 ("꼭 기억") · disposition 성향</p>
+    <p class="src">3교시 영상 7:04–19:54 · 관용 표현은 다음 시간</p>
+  </div></details>
+
+  <details><summary><span class="no">64</span><span class="t">수업 뒤 질문: how절은 해석해 보고 판정</span><span class="cat">형용사절 · 명사절</span></summary><div class="body">
+    <p>the way how ✕ · how절이 명사절인지, the way를 꾸미는 형용사절인지는 해석해 봐야 앎.</p>
+    <p>참고: 선행반은 "I don't know how they came into the room = 선행사 빠진 형용사절③"으로 정리 → <a class="go" href="us.html#p14">이수민 필기노트 절 파트</a></p>
+    <p class="src">3교시 영상 21:30–23:59</p>
+  </div></details>
+</section>
+
+<section class="day" id="d1210">
+  <h2>12/10 <small>목 · 형용사절 · 부사절 연습 30–51 · PART 04 준동사 시작(부정사) · 동사 027–030</small></h2>
+  <p class="prog">형용사절 연습 30–41 → 부사절 연습 42–51 → 준동사 큰 그림 · 부정사 형태 변화 · 명사 · 형용사 · 부사 쓰임 · be to → distinguish · engage · figure</p>
+
+  <details><summary><span class="no">65</span><span class="t">형용사절 연습 30–41: 꾸미는 명사의 자리</span><span class="cat">형용사절</span></summary><div class="body">
+    <p>형용사절이 꾸미는 명사 = 주어 · 목적어 · 전치사 목적어 · 보어 어디든 → 덩어리로 묶고 앞 명사에 붙이기.</p>
+    <p class="src">1교시 영상 40:40– (앞 40분 무음) · <a class="go" href="u16.html">→ 명사절 · 형용사절 · 부사절 한 장</a></p>
+  </div></details>
+
+  <details><summary><span class="no">66</span><span class="t">⭐ not A until B = B하고 나서야 A</span><span class="cat">부사절</span></summary><div class="body">
+    <p>"~까지 A 안 했다"로 직독직해하는 것보다 <b>"B하고 나서야 비로소 A"</b>가 맞는 경우가 훨씬 많음 (판서 "거의 맞아요").</p>
+    <p>while 두 뜻(~동안 / 반면에)도 다시 짚음 (58:14).</p>
+    <p class="src">1교시 영상 59:23 · <a class="go" href="u16.html">→ 부사절 끊기 not until</a></p>
+  </div></details>
+
+  <details><summary><span class="no">67</span><span class="t">부분 부정: not always · not all</span><span class="cat">부정</span></summary><div class="body">
+    <p>not always · not all = "항상 / 모두 그런 건 아니다". "부정은 복잡 · 다음 커리 첫 강의가 부정" (64:49).</p>
+    <p>as = 양태 "~대로" (as it is) (62:39).</p>
+    <p class="src">1교시 영상 62:39–64:49 · <a class="go" href="uq.html">→ 의문문 · 문장의 종류 한 장 (부정 표현)</a></p>
+  </div></details>
+
+  <details><summary><span class="no">68</span><span class="t">⭐ 양보 도치: 형 · 명 · 동 + as(though) + S + V</span><span class="cat">부사절</span></summary><div class="body">
+    <p class="ex"><b>Beautiful as</b> she is, … · <b>As much as</b> we may want … <span class="ko">although ✕</span></p>
+    <p>판서 "여기 although 안 돼요 · as나 though 써야".</p>
+    <p class="src">1교시 영상 68:46 · <a class="go" href="u14.html">→ 접속사 한 장 양보 · 대조</a></p>
+  </div></details>
+
+  <details><summary><span class="no">69</span><span class="t">since 두 뜻: 현재완료 + since + 과거 = 이후로</span><span class="cat">부사절</span></summary><div class="body">
+    <p>주절 현재완료 + since + 과거 = "~이후로 쭉" / 그 꼴이 아니면 since = "~때문에". "이렇게 판단하면 돼요".</p>
+    <p>그 밖: even though · now that · unless 예문 (부사절 연습 42–51). 숙제 = 연습문제 1–12.</p>
+    <p class="src">1교시 영상 74:40 · <a class="go" href="u16.html">→ since · while 두 뜻</a></p>
+  </div></details>
+
+  <details><summary><span class="no">70</span><span class="t">준동사 = 큰 그림부터 · 이중성</span><span class="cat">준동사</span></summary><div class="body">
+    <p>품사 → 5형식 → 확장 ① 전치사구 ② 절 ③ <b>준동사</b>(부정사 · 동명사 · 분사). "명사적 용법부터 외우지 마 · 큰 그림부터".</p>
+    <p><b>이중성</b> = 문장 안에서 명사 · 형용사 · 부사로 쓰이면서, 출신이 동사라 꼬리가 붙고 형태가 변함. 이걸 이해 못 하면 준동사는 요원.</p>
+    <p class="src">2교시 영상 17:58–25:30 (앞 16분 무음)</p>
+  </div></details>
+
+  <details><summary><span class="no">71</span><span class="t">⭐ 부정사 형태 변화: to have p.p. = 본동사보다 이전</span><span class="cat">부정사</span></summary><div class="body">
+    <p class="ex">to teach them English (가르치는 것) · to be taught English (배우는 것) · to have taught them English (이전에 가르쳤던 것) · to have been taught English (이전에 배웠던 것)</p>
+    <p>"준동사에 현재완료는 없다" → to have p.p.는 무조건 본동사 이전. "보자마자 생각 안 하고 탁탁 대야 돼요".</p>
+    <p class="src">2교시 영상 26:00–31:35 · <a class="go" href="u03.html">→ 부정사 한 장 시제 · 태</a></p>
+  </div></details>
+
+  <details><summary><span class="no">72</span><span class="t">부정 = 바로 앞 not · 의미상 주어 for = 범위</span><span class="cat">부정사</span></summary><div class="body">
+    <p>모든 준동사의 부정은 <b>바로 앞에 not</b> (not to teach). 의미상 주어는 he · she 못 쓰니까 <b>for + 목적격</b>.</p>
+    <p class="ex">It's hot for May. <span class="ko">5월치고 덥다 → for = 범위</span> · It is easy for me to speak English.</p>
+    <p>사람 성질 형용사 뒤 of는 나중에 풀어 주겠다고 함. 종합: 의미상 주어 + 부정 + 완료 수동이 한꺼번에 나와도 바로 읽혀야 함 (42:00).</p>
+    <p class="src">2교시 영상 31:41–37:30 · 42:00–43:00</p>
+  </div></details>
+
+  <details><summary><span class="no">73</span><span class="t">명사 · 형용사 역할: 명사 꾸밀 땐 항상 뒤에서</span><span class="cat">부정사</span></summary><div class="body">
+    <p>명사 = 주어(긴 주어는 가주어 it으로) · 보어(His plan is to go abroad this summer) · 목적어(want to pass the exam).</p>
+    <p>형용사 = 명사를 꾸밀 땐 <b>항상 뒤에서</b> (형태가 길어지니까). "외울 것 없어".</p>
+    <p class="src">2교시 영상 43:00–45:30</p>
+  </div></details>
+
+  <details><summary><span class="no">74</span><span class="t">⭐ be to = will · can · should로 읽기</span><span class="cat">부정사</span></summary><div class="body">
+    <p>"용법이란 말 별로 안 좋아해" → be to는 <b>조동사</b>로: will(예정 · 의도) · can(가능) · should(의무). 셋 다 안 맞으면 운명 (거의 안 나옴).</p>
+    <p class="ex">We are to meet tomorrow. (will) · Nothing was to be seen in the park. (can) · If you are to be a lawyer, you must study hard. (will = 의도)</p>
+    <p class="src">2교시 영상 46:01–49:30 · <a class="go" href="u03.html">→ 부정사 한 장 be to</a></p>
+  </div></details>
+
+  <details><summary><span class="no">75</span><span class="t">부사 역할: 목적 · 감정의 이유 · 판단 근거 · 결과 · 조건</span><span class="cat">부정사</span></summary><div class="body">
+    <p>제일 유명한 게 <b>목적</b>(~하려고). <b>감정 뒤 to V = 그 감정의 이유 · 원인</b>(happy to meet you). 판단 근거 = "~하다니"(그렇게 젊어 보이다니 엄마일 리가 없다). 결과 = 자라서 ~되다. 조건 = 가정법에서 다시.</p>
+    <p class="src">2교시 영상 50:00–52:40 · 다음 시간 = 문제 12개 → 동명사 · 분사 (53:00)</p>
+  </div></details>
+
+  <details><summary><span class="no">76</span><span class="t">영어력 · 상반기에 키워라</span><span class="cat">공부법</span></summary><div class="body">
+    <p>스킬 · 풀이법보다 "영어력". 원래 영어 잘하는 애가 스킬 없이 와서 1등 한다 · 후반엔 영어 쌓을 시간이 없다 → 상반기에 끝내라.</p>
+    <p class="src">2교시 영상 38:13–42:29</p>
+  </div></details>
+
+  <details><summary><span class="no">77</span><span class="t">distinguish A from B · engage in = do</span><span class="cat">동사</span></summary><div class="body">
+    <p><b>028 distinguish A from B</b>: 구조가 복잡하면 from부터 찾아 A · B 나누기 · distinguishing 독특한 / distinguished 유명한 ("짝 개념 정말 중요").</p>
+    <p><b>029 engage</b>: 핵심 이미지 = 연루 → 약혼 · 고용 · 교전 · 작동 · 종사 · 약속 · engage in = do로 이해 ("쉬운 동사가 진짜 어렵다"). 030 figure는 뜻만.</p>
+    <p class="src">3교시 영상 21:58–31:38 (앞 11분 무음)</p>
+  </div></details>
+
+  <details><summary><span class="no">78</span><span class="t">공지: 12/15(화) 휴강 · 다음 수업 12/17(목)</span><span class="cat">공지</span></summary><div class="body">
+    <p>밴드는 매월 새로 가입.</p>
+    <p class="src">3교시 영상 11:42</p>
+  </div></details>
+</section>
+
+
+<section class="day" id="d1217">
+  <h2>12/17 <small>목 · PART 04 동명사 · 분사 · 절 연습문제 1–12 · 동사 030–032</small></h2>
+  <p class="prog">부정사 복습 → 동명사 → 분사 → 절 연습문제 1–12 풀이 → figure · hold · identify</p>
+
+  <details><summary><span class="no">79</span><span class="t">동명사 = 명사 역할 · 형태 변화는 부정사와 같음</span><span class="cat">동명사</span></summary><div class="body">
+    <p>teaching · being taught(배우는 것) · <b>having p.p.</b> = 무조건 본동사보다 이전("현재완료 아닙니다") · 부정은 바로 앞 not.</p>
+    <p>이 꼴 그대로 주어 · 보어 · 목적어가 됨 = 이중성.</p>
+    <p class="src">1교시 영상 53:40–56:50 (앞 47분 무음) · <a class="go" href="u04.html#m05">→ 동명사 시제 · 태</a></p>
+  </div></details>
+
+  <details><summary><span class="no">80</span><span class="t">⭐ 의미상 주어: 부정사 = for / 동명사 = 소유격</span><span class="cat">동명사</span></summary><div class="body">
+    <p class="ex"><b>James'</b> teaching them English · <b>your</b> not being taught English <span class="ko">제임스가 가르치는 것 · 네가 배우지 않는 것</span></p>
+    <p class="src">1교시 영상 57:13 · <a class="go" href="u04.html#m04">→ 동명사 의미상 주어</a></p>
+  </div></details>
+
+  <details><summary><span class="no">81</span><span class="t">⭐ 회피 · 중단 동사 + Ving</span><span class="cat">동명사</span></summary><div class="body">
+    <p>avoid standing · quit using → 뒤에 동명사 목적어. "써놓으세요".</p>
+    <p>같이 본 문장: Reusing what you already have helps you save money. (동명사구 주어 → 단수 · help O 원형)</p>
+    <p class="src">1교시 영상 60:10–65:00 · <a class="go" href="u04.html#m03">→ to V vs Ving</a></p>
+  </div></details>
+
+  <details><summary><span class="no">82</span><span class="t">⭐ be accustomed to Ving (to = 전치사)</span><span class="cat">동명사</span></summary><div class="body">
+    <p>"얘는 반드시 나와요". 전치사 뒤 = 동명사 · by paying more(더 지불함으로써)도 같은 자리.</p>
+    <p class="src">1교시 영상 65:44 · <a class="go" href="u04.html#m08">→ 동명사 관용표현</a></p>
+  </div></details>
+
+  <details><summary><span class="no">83</span><span class="t">분사 = 형용사 역할 · 단독은 앞, 꼬리 붙으면 뒤</span><span class="cat">분사</span></summary><div class="body">
+    <p>명사를 꾸미거나 보어, 그게 다. Ving = 능동 · p.p. = 수동.</p>
+    <p class="ex">a <b>burning</b> fire · a couple <b>living</b> in England <span class="ko">단독 = 앞 / 꼬리 = 뒤</span></p>
+    <p class="src">1교시 영상 67:10–75:00 · <a class="go" href="u05.html#m02">→ 분사 형용사적 성격</a></p>
+  </div></details>
+
+  <details id="j-made84"><summary><span class="no">84</span><span class="t">⭐ made · developed: 과거동사냐 p.p.냐</span><span class="cat">분사</span></summary><div class="body">
+    <p>뒤에 <b>목적어가 있으면 과거동사</b> / 전명구 · 부사만 있으면 <b>p.p.</b> (강사: "절대적인 건 아닌데").</p>
+    <p>문장에 본동사가 따로 있으면 그 자리는 p.p.</p>
+    <p class="src">1교시 영상 71:12 · 80:53 · <a class="go" href="u05.html#m05">→ 분사 판별 순서</a></p>
+  </div></details>
+
+  <details><summary><span class="no">85</span><span class="t">⭐ 자동사의 p.p. = 완료</span><span class="cat">분사</span></summary><div class="body">
+    <p class="ex"><b>fallen</b> leaves <span class="ko">떨어지게 된 ✕ · 다 떨어진 잎 ○</span></p>
+    <p class="src">1교시 영상 75:12 · <a class="go" href="u05.html#m02">→ 분사 형용사적 성격</a></p>
+  </div></details>
+
+  <details><summary><span class="no">86</span><span class="t">절 연습문제 1–12: 접속사 뜻 고르기</span><span class="cat">절</span></summary><div class="body">
+    <p><b>if</b>: 목적어 자리 = ~인지 / 문장 끝난 뒤 = 만약 (26:02).</p>
+    <p><b>as</b>: 때문에 · ~함에 따라 · 때 (27:42) / <b>since</b>: 이후로 쭉이 아니면 때문에 (36:35).</p>
+    <p>I'm not sure · ask 뒤 = <b>whether</b> · although 자리에 이유가 오면 because.</p>
+    <p class="src">2교시 영상 25:00–43:00 (앞 25분 쉬는 시간 · 이야기) · <a class="go" href="u14.html#m05">→ 부사절 접속사</a></p>
+  </div></details>
+
+  <details><summary><span class="no">87</span><span class="t">⭐ 비교 대상의 일치: that of</span><span class="cat">비교</span></summary><div class="body">
+    <p class="ex">The cost of living in London is higher than <b>that of</b> Seoul. <span class="ko">런던 생활비 ↔ 서울 생활비</span></p>
+    <p>"이게 시험 문제야 · 순간적으로 착각하기 너무 좋아요". that of를 빼도 말이 되는 것처럼 보이는 게 함정.</p>
+    <p class="src">2교시 영상 31:21 · <a class="go" href="u17.html">→ 비교구문 한 장</a></p>
+  </div></details>
+
+  <details><summary><span class="no">88</span><span class="t">가주어를 쓰는 이유 두 가지</span><span class="cat">it</span></summary><div class="body">
+    <p>① 진주어가 길어서 ② It is certain처럼 판단을 먼저 말하고 싶어서.</p>
+    <p class="src">2교시 영상 34:00 · <a class="go" href="u11.html#m03">→ it의 용법</a></p>
+  </div></details>
+
+  <details><summary><span class="no">89</span><span class="t">⭐ how + 형용사 / 부사 = 얼마나</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex">depends on <b>how long</b> you … <span class="ko">which long ✕</span></p>
+    <p>who · which가 형용사절(관계사)인지 명사절(의문사)인지: "2만 명이면 1만 명은 구분 못 해요" (43:56).</p>
+    <p class="src">2교시 영상 46:14 · <a class="go" href="u14.html#m04">→ 간접의문문</a></p>
+  </div></details>
+
+  <details><summary><span class="no">90</span><span class="t">want O to V · too ~ to는 용법을 따지지 말 것</span><span class="cat">공부법</span></summary><div class="body">
+    <p>명사 · 형용사 · 부사는 기본 틀까지만. 그 밖은 <b>표현으로</b> 익히고 넘어가기.</p>
+    <p>당분간 목표 = 구조가 바로바로 보이는 것 (1교시 82:34).</p>
+    <p class="src">2교시 영상 37:36–41:06</p>
+  </div></details>
+
+  <details><summary><span class="no">91</span><span class="t">030 figure · 031 hold · 032 identify</span><span class="cat">동사</span></summary><div class="body">
+    <p><b>figure</b>: 형상 · 인물(key figures) · 수치(sales figures) · 상징하다 · figure out 파악 · 계산.</p>
+    <p><b>hold</b> = 잡다 · 가지다 → 지지 · 개최 · 지탱 · 중단 · 수용(hold 50 people) · hold on to 고수 · hold O 형 여기다 · hold that 주장하다 · 자동사 지속 · 적용 · <b>hold good</b> 효력이 있다.</p>
+    <p>⭐ <b>hold 사람 by the 신체 · 옷</b> = 누구의 무엇을 잡다 (21:21).</p>
+    <p><b>identify</b>: 식별 · 확인 / ⭐ <b>identify A with B</b> 동일시 · 연관시키다 / identify with 공감하다 (29:02).</p>
+    <p class="src">3교시 영상 12:13–30:20</p>
+  </div></details>
+
+  <details><summary><span class="no">92</span><span class="t">숙제: 준동사 연습 문장 + Practice (8번 빼고)</span><span class="cat">숙제</span></summary><div class="body">
+    <p>다음 시간 = 문장 연습부터 → 그 뒤 문제 풀이. 복습은 누적 (3교시 30:41).</p>
+    <p class="src">1교시 영상 87:17 · 2교시 47:21</p>
+  </div></details>
+</section>
+
+
+<footer>⭐ = 강사가 "나온다 · 외워라 · 중요 · 단골"이라고 직접 말한 것. 시각 = 영상 시각(11월 · 12/01은 시:분, 12/03 · 12/08 · 12/10 · 12/17은 분:초). 근거 = 교시별 목차 · 자막 · 칠판 캡처. 다음 수업이 끝나면 날짜 칸을 아래로 추가해요.</footer>
+</main>
+<script>
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>
+</body>
+</html>

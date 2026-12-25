@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꿀팁 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --ok:#2f7a3a; --hl:#fff1a8; --chip:#eef2f7;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:16px}
+.backlink{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:10px 16px;text-decoration:none}
+header{display:grid;gap:4px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0}
+.rule{font-family:var(--f-pen);font-size:22px;color:var(--pen);margin:0;line-height:1.3}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.tool{font:600 13px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;cursor:pointer}
+section.day{display:grid;gap:8px}
+h2{font-family:var(--f-display);font-size:20px;margin:8px 0 2px;display:flex;align-items:baseline;gap:8px}
+h2 small{font:500 12px var(--f-body);color:var(--mute)}
+details{background:var(--card);border:1px solid var(--edge);border-radius:12px}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+summary::-webkit-details-marker{display:none}
+.no{font:700 13px/1.6 var(--f-body);color:var(--pen);min-width:1.4em}
+.t{font-weight:600}
+.cat{font-size:11.5px;color:var(--mute);background:var(--chip);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+details[open] summary{border-bottom:1px dashed var(--edge)}
+.body{padding:10px 14px 14px 46px;display:grid;gap:6px}
+.body p{margin:0}
+.x{color:var(--pen)} .o{color:var(--ok)}
+.ex{font-family:"Times New Roman",Georgia,serif;font-size:15.5px}
+.src{font-size:12px;color:var(--mute)}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+footer{font-size:12px;color:var(--mute)}
+@media (max-width:520px){summary{grid-template-columns:auto 1fr}.cat{grid-column:2;justify-self:start}.body{padding-left:14px}}
+</style>
+</head>
+<body>
+<main>
+<a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기">← 목차</a>
+<header>
+  <div class="eyebrow">⭐ 튜터 정리 · 대화 중 나온 것만 · 날짜순</div>
+  <h1>꿀팁 노트</h1>
+  <p class="rule">외울 것 하나 줄이는 규칙들</p>
+</header>
+<div class="toolbar">
+  <button type="button" class="tool" id="openAll">전부 펼치기</button>
+  <button type="button" class="tool" id="closeAll">전부 접기</button>
+</div>
+
+<section class="day">
+  <h2>2026-12-04 <small>금</small></h2>
+
+  <details><summary><span class="no">1</span><span class="t">전치사 뒤엔 that절 ✕</span><span class="cat">접속사 · 명사절</span></summary><div class="body">
+    <p class="ex"><span class="x">✕</span> He objected <b>to that</b> the plan was costly.</p>
+    <p class="ex"><span class="o">○</span> He objected <b>that</b> the plan was costly. / He objected <b>to the fact that</b> ~</p>
+    <p>that절이 오면 전치사가 빠지고 동사에 바로 붙어요. 꼭 전치사를 쓰려면 <mark>the fact that</mark>으로 명사를 먼저 둬요.</p>
+    <p>예외는 둘만 외우기: <b>in that</b> (~라는 점에서) · <b>except that</b> (~라는 것만 빼면)</p>
+  </div></details>
+
+  <details><summary><span class="no">2</span><span class="t">말하기 동사: 대상은 전치사, 한 말은 that절</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">object <b>to</b> the plan / object <b>that</b> ~</p>
+    <p class="ex">complain <b>about</b> the noise / complain <b>that</b> ~</p>
+    <p class="ex">reply <b>to</b> the email / reply <b>that</b> ~</p>
+    <p>동사 뒤가 명사면 짝 전치사 필수, that절이면 전치사 없이 붙어요. 단어별로 외울 건 짝 전치사(to · about)뿐이에요.</p>
+  </div></details>
+
+  <details><summary><span class="no">3</span><span class="t">object to + Ving (to = 전치사)</span><span class="cat">동명사</span></summary><div class="body">
+    <p class="ex"><span class="o">○</span> He objected to <b>working</b> on weekends. <span class="x">✕</span> to <b>work</b></p>
+    <p>같은 무리: look forward to · be opposed to · be used to · when it comes to → 전부 + Ving</p>
+    <p>전치사 자리 함정: object <span class="x">about · against</span> ✕ / oppose는 타동사라 전치사 ✕</p>
+  </div></details>
+
+  <details><summary><span class="no">4</span><span class="t">There be는 장소 없어도 완전</span><span class="cat">문장형식 · 일치</span></summary><div class="body">
+    <p class="ex">There are several problems. <span class="o">○</span> / The book is. <span class="x">✕</span> → is <b>on the desk</b></p>
+    <p>S + be는 "어디에 있다"라서 장소가 사실상 필수, There be는 "존재한다" 자체라서 장소가 선택이에요. 추상명사면 장소 대신 with · in이 잘 붙어요 (problems <b>with</b> the plan).</p>
+    <p>시험 포인트는 <mark>수 일치</mark>: 동사는 뒤의 진짜 주어에 맞춰요. There <span class="x">seems</span> to be several problems ✕ → seem</p>
+  </div></details>
+
+  <details><summary><span class="no">5</span><span class="t">seem to = 조동사처럼 쓰는 본동사</span><span class="cat">조동사 · 부정사</span></summary><div class="body">
+    <p>뜻은 추측(조동사 결)인데 모양은 본동사예요: seems · seemed / doesn't seem to / Does he seem to?</p>
+    <p class="ex">It seems that he is tired. = He seems <b>to be</b> tired.</p>
+    <p class="ex">It seems that he <b>was</b> tired. = He seems <b>to have been</b> tired. (시제가 앞서면 to have p.p.)</p>
+    <p>같은 무리: appear to · happen to · tend to · be likely to</p>
+  </div></details>
+
+  <details><summary><span class="no">6</span><span class="t">4형식 = V + N + N, 사이에 아무것도 ✕</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">She sent <b>her friend</b> <b>a text</b>. → 4형식</p>
+    <p class="ex">She sent a text <b>to</b> her friend. → 전치사가 보이면 3형식</p>
+    <p>두 명사가 서로 다른 것(N1 ≠ N2)이어야 해요. 같으면(N1 = N2) 5형식이에요 (They made him a leader).</p>
+  </div></details>
+
+  <details><summary><span class="no">7</span><span class="t">5형식 판정은 O와 OC의 주술관계</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex">He loves to explore <b>new places</b>. → 3형식 (to V 앞에 O가 없음)</p>
+    <p class="ex">I want <b>him</b> to explore new places. → 5형식 (him이 explore 하는 주체)</p>
+    <p>V 바로 뒤의 명사만 세요. 그 명사와 뒤 요소가 "~가 ~하다"로 읽히면 5형식이에요.</p>
+  </div></details>
+
+  <details><summary><span class="no">8</span><span class="t">사역 · 지각의 원형은 수동태에서 to V</span><span class="cat">수동태</span></summary><div class="body">
+    <p class="ex">They made him clean. → He was made <b>to clean</b>.</p>
+    <p class="ex">I saw him cross the road. → He was seen <b>to cross</b> the road.</p>
+    <p>능동의 원형부정사가 수동이 되면 to가 살아나요. 시험 단골 빈칸이에요.</p>
+    <p><mark>넓혀서: be p.p. 뒤 동사는 무조건 to V (원형 ✕)</mark> → tell · ask · allow 같은 원래 to V 동사도 그대로 to V (was told <b>to wait</b>)</p>
+    <p>예외 둘: 지각 -ing는 그대로 (was seen <b>crossing</b>) · let은 수동 ✕ → was <b>allowed to</b></p>
+  </div></details>
+
+  <details><summary><span class="no">9</span><span class="t">구동사 + 대명사: 부사는 뒤로</span><span class="cat">문장형식 · 수동태</span></summary><div class="body">
+    <p class="ex"><span class="o">○</span> pick <b>it</b> up <span class="x">✕</span> pick up it</p>
+    <p class="ex"><span class="o">○</span> pick up the book · pick the book up (명사는 둘 다 ○)</p>
+    <p>V + 전치사(look at)는 해당 없음: look at it ○. 긴 목적어는 end weight로 뒤에 둬요.</p>
+  </div></details>
+
+  <details><summary><span class="no">10</span><span class="t">간접의문문: do는 빠지고 be · have는 남는다</span><span class="cat">의문문 · 명사절</span></summary><div class="body">
+    <p class="ex">Where <b>does</b> he live? → I know where he <b>lives</b>.</p>
+    <p class="ex">Where <b>is</b> he going? → I know where he <b>is</b> going.</p>
+    <p>do는 의문문을 만들려고 들어온 것이라 평서문 어순이 되면 빠져요. be · have는 진행 · 완료 · 수동을 표시하므로 남아요.</p>
+  </div></details>
+
+  <details><summary><span class="no">11</span><span class="t">what = 관계대명사인데 절은 명사절</span><span class="cat">관계사 · 명사절</span></summary><div class="body">
+    <p class="ex">[What I need] is time. → 단어는 관계대명사, 절은 명사절 ②</p>
+    <p>선행사를 품고 있어서 앞에 명사가 없어요. 앞에 명사가 있으면 what <span class="x">✕</span> → which · that</p>
+  </div></details>
+
+  <details><summary><span class="no">12</span><span class="t">End weight: 긴 목적어는 뒤로 보낸다</span><span class="cat">문장형식 · 독해</span></summary><div class="body">
+    <p class="ex">rendered useless <b>the enormous alternators used for ~</b> (= rendered [긴 O] useless)</p>
+    <p>영어는 짧은 결론을 먼저 말하고 긴 내용을 뒤에 둬요. 독해할 땐 V 뒤 짧은 OC를 먼저 잡고, 긴 덩어리를 O로 되돌려 읽어요.</p>
+  </div></details>
+
+  <details><summary><span class="no">13</span><span class="t">home은 부사: 이동 동사 뒤 전치사 ✕</span><span class="cat">부사 · 문장형식</span></summary><div class="body">
+    <p class="ex"><span class="x">✕</span> arrive <b>at</b> home · go <b>to</b> abroad · go <b>to</b> downtown</p>
+    <p class="ex"><span class="o">○</span> arrive home · go abroad · go downtown</p>
+    <p>한 묶음: home · abroad · overseas · downtown · upstairs · downstairs · indoors · outdoors · here · there</p>
+    <p>go · come · get · arrive · return 바로 뒤의 home은 부사예요. 명사로도 쓰여요: stay <b>at home</b> ○ · leave <b>home</b> ○ (leave의 목적어)</p>
+    <p>참고 arrive: <b>in</b> 넓은 곳 (Seoul) / <b>at</b> 한 지점 (the station) / <span class="x">to</span> ✕ · reach는 타동사라 전치사 ✕</p>
+    <p>왜 home만 이질적? 나머지는 a- · over · up · down · in · out 같은 방향 표시가 붙어 있음. home은 단어 안에 방향이 들어 있다고 보기 → <mark>home = "집으로"</mark> (to 붙이면 방향이 두 번)</p>
+    <p class="ex">같은 함정: on my way <span class="x">to home</span> ✕ → on my way home · get back home</p>
+  </div></details>
+
+  <details><summary><span class="no">14</span><span class="t">seem (to be) 생략은 형용사일 때만 자유</span><span class="cat">문장형식 · 2형식</span></summary><div class="body">
+    <p class="ex"><span class="o">○</span> He seems (to be) happy.</p>
+    <p>to be 필수: 진행 <b>to be sleeping</b> · 시제 앞섬 <b>to have been</b> · 장소 <b>to be in the car</b> · <b>There seem to be</b> · 사실 · 신분 <b>to be a doctor</b></p>
+    <p>명사 앞은 생략 가능하지만 to be가 더 흔함. 생략 = 인상 (좋은 사람 같아 보인다) / to be = 판단 (좋은 사람인 것 같다)</p>
+    <p><mark>규칙: 기본은 to be, 뒤가 "성질" 한 덩어리일 때만 생략</mark> → 형용사 ○ · a + 평가 형용사 + 명사 (a nice guy) ○ · 맨 명사 = 직업 · 신분 · 관계 (a doctor · her brother) ✕ 필수</p>
+    <p>테스트: "~해 보인다"로 자연스러우면 생략 ○ / "~인 것 같다"로만 읽히면 to be. 헷갈리면 to be 넣으면 언제나 ○</p>
+    <p>prove · turn out (to be)도 같은 기준. 시험 단골은 생략보다 <span class="x">seems happily</span> ✕ → happy</p>
+  </div></details>
+</section>
+
+<section class="day">
+  <h2>2026-12-07 <small>월</small></h2>
+
+  <details><summary><span class="no">15</span><span class="t">미래 어구 + 현재진행 = 맞는 문장</span><span class="cat">시제</span></summary><div class="body">
+    <p class="ex"><span class="o">○</span> I <b>am leaving</b> for Paris tomorrow. → 나 내일 파리로 떠나.</p>
+    <p class="ex"><span class="o">○</span> He <b>is taking</b> his driving test next Friday. → 그는 다음 주 금요일에 운전면허 시험을 본다.</p>
+    <p>약속 · 예약까지 끝난 <mark>가까운 미래</mark>는 현재진행으로 써요. 오류 찾기에서 "will로 고쳐야 할 것처럼" 보이게 깔리는 보기라, 고르면 틀려요.</p>
+    <p>단 진행 ✕ 동사는 안 됨 : I <span class="x">am knowing</span> the result tomorrow ✕ → will know</p>
+    <p>미래 표현 넷 : will (지금 결정 · 예측) · be going to (계획) · <b>현재진행 (예약 끝남)</b> · 현재 (시간표 · 왕래발착)</p>
+  </div></details>
+</section>
+
+<section class="day">
+  <h2>2026-12-08 <small>화</small></h2>
+
+  <details><summary><span class="no">16</span><span class="t">have p.p. = 능동 완료 / be p.p. = 수동</span><span class="cat">시제 · 수동태</span></summary><div class="body">
+    <p class="ex">The company <b>has raised</b> prices. → 능동 완료 (뒤에 목적어 있음)</p>
+    <p class="ex">Prices <b>have been raised</b>. → 완료 + 수동</p>
+    <p>p.p.만 보고 수동이라 하면 안 돼요. <mark>p.p. 바로 앞 단어</mark>가 역할을 정해요: have → 완료 · be동사 → 수동. have been p.p.는 둘이 연달아 붙은 꼴 (have + been = 완료 / been + p.p. = 수동).</p>
+    <p>been 뒤 한 단어: 형용사 · 명사 = be완료 · <b>to</b> 장소 = 다녀옴 · <b>-ing</b> = 완료진행 · <b>p.p.</b> = 완료수동</p>
+    <p class="ex">함정: The new rule has <span class="x">approved</span> by the board ✕ → has <b>been approved</b> (목적어 없음 + by)</p>
+  </div></details>
+
+  <details><summary><span class="no">17</span><span class="t">수동 + 시제 = be 모양만 바꾼다</span><span class="cat">수동태</span></summary><div class="body">
+    <p>수동 = be + p.p. p.p.는 그대로, 시제는 be가 맡아요.</p>
+    <p class="ex">is cleaned · <b>is being</b> cleaned · <b>has been</b> cleaned · <b>must be</b> cleaned · <b>should have been</b> cleaned</p>
+    <p>준동사도 같은 원리: to be p.p. · to have been p.p. · being p.p. · having been p.p.</p>
+    <p>will be being p.p. · has been being p.p.는 사실상 안 써요 (시험 ✕)</p>
+    <p>부사가 끼면 지우고 보기: has <b>already</b> been sent · has <b>long</b> been regarded</p>
+  </div></details>
+
+  <details><summary><span class="no">18</span><span class="t">have + O + p.p. = 사역 / had p.p. = 완료</span><span class="cat">사역 · 시제</span></summary><div class="body">
+    <p class="ex">I <b>had my hair cut</b>. → (미용실에서) 머리를 잘랐다</p>
+    <p class="ex">I <b>had cut</b> my hair. → (그 전에 직접) 머리를 잘랐었다</p>
+    <p><mark>목적어가 have와 p.p. 사이 → 사역</mark>, have 바로 뒤 p.p. → 완료. 사역 have 문장은 능동태이고, O와 p.p.만 수동 관계예요.</p>
+    <p>have to be p.p. = 의무 + 수동 (The report has to be finished today)</p>
+  </div></details>
+
+  <details><summary><span class="no">19</span><span class="t">1형식 전치사: 빼는 건 자유, 명사 붙일 땐 필수</span><span class="cat">문장형식</span></summary><div class="body">
+    <p class="ex"><span class="o">○</span> We arrived. / <span class="x">✕</span> arrive Paris → <b>arrive in</b> Paris</p>
+    <p>목록의 (+ at · in 장소)는 "꼭 써라"가 아니라 "장소를 붙일 땐 이 전치사로"예요. 빼면 불완전한 것(consist of · depend on)만 전치사 필수 자동사.</p>
+    <p>시험은 반대쪽을 더 노려요 — 같은 뜻 <mark>타동사에 전치사 붙이기</mark>: <span class="x">reach to · approach to · enter into</span> (장소) ✕</p>
+    <p>왕래발착 전치사는 거의 to라 따로 안 외워도 됨. 챙길 건 leave <b>for</b> 목적지 ↔ leave 출발지 · home은 전치사 ✕</p>
+  </div></details>
+
+  <details><summary><span class="no">20</span><span class="t">if · whether절: 빼 보고 판정</span><span class="cat">접속사 · 명사절</span></summary><div class="body">
+    <p>빼도 완전 → 부사절 (if ~라면 · whether A or B ~이든) → 미래도 <b>현재형</b></p>
+    <p>빼면 불완전 → 명사절 (~인지) → <b>will</b> ○ · 형용사절은 둘 다 ✕</p>
+    <p class="ex">Let me know if he <b>comes</b>. (오면 알려 줘) / Let me know if he <b>will come</b>. (올지 알려 줘)</p>
+    <p>if 명사절 ✕ 자리 → whether만: <mark>주어 · 전치사 뒤 · to V 앞 · or not 바로 앞 · 명사 뒤 동격</mark></p>
+  </div></details>
+
+  <details><summary><span class="no">21</span><span class="t">명사 + 주어 + 동사 = 관계대명사 생략</span><span class="cat">관계사 · 일치</span></summary><div class="body">
+    <p class="ex">The musical experiences <b>[they have]</b> <b>provide</b> opportunities …</p>
+    <p>동사가 둘(have · provide)이면 하나는 절 안. 타동사 have 뒤가 비어 있음 → 빈 목적어 = 앞 명사.</p>
+    <p>진짜 주어(experiences)와 진짜 동사(provide)로 <mark>수 일치</mark>. 끼어든 they have는 괄호로 묶어요.</p>
+  </div></details>
+
+  <details><summary><span class="no">22</span><span class="t">and 뒤에 주어가 없으면 앞 주어 · be 공유</span><span class="cat">병렬 · 독해</span></summary><div class="body">
+    <p class="ex">Music is social, and (is) tightly <b>woven</b> into the tapestry of life.</p>
+    <p>and 뒤 주어+동사 있음 → 새 문장 / 없음 → 앞 주어(와 be)를 같이 씀. 그래서 혼자 떠 있는 p.p. · 형용사가 맞는 자리예요.</p>
+    <p>그 자리에 동사 꼴(<span class="x">weaves</span>)이 오면 ✕</p>
+  </div></details>
+
+  <details><summary><span class="no">23</span><span class="t">change는 형용사 보어 ✕ → turn</span><span class="cat">문장형식 · 2형식</span></summary><div class="body">
+    <p class="ex"><span class="x">✕</span> The leaves <b>changed</b> red. → <span class="o">○</span> The leaves <b>turned</b> red. · changed <b>to</b> red · changed <b>color</b></p>
+    <p>change는 "바뀌다"(1형식) · "~을 바꾸다"(3형식). 2형식 변화 동사(~이 되다)는 <mark>become · turn · go · grow · get</mark>.</p>
+  </div></details>
+</section>
+
+<section class="day">
+  <h2>2026-12-09 <small>수</small></h2>
+
+  <details><summary><span class="no">24</span><span class="t">it으로 if · when절을 받는 동사</span><span class="cat">동사 · 목적어</span></summary><div class="body">
+    <p class="ex">I would <b>appreciate it if</b> you could reply soon. <span class="x">✕</span> appreciate if</p>
+    <p class="ex">I <b>hate it when</b> people are late.</p>
+    <p>appreciate · hate · like 뒤에 바로 if · when절이 못 와서 <mark>it</mark>을 세워 둬요. 이 it은 가목적어가 아니라 "그런 상황"을 받는 it이에요. 같은 뜻이면 appreciate + Ving도 돼요 (I'd appreciate receiving a copy).</p>
+  </div></details>
+
+  <details><summary><span class="no">25</span><span class="t">문두 덩어리 뒤 : 콤마 + 주어 vs 바로 동사</span><span class="cat">분사구문 · 도치</span></summary><div class="body">
+    <p class="ex">Attached to the email, <b>the file</b> was too large. → 콤마 + 주어 = 분사구문</p>
+    <p class="ex"><b>Attached is</b> the contract you asked for. → 바로 동사 = 도치 (주어는 동사 뒤)</p>
+    <p>덩어리 바로 뒤가 주어인지 동사인지만 보면 갈려요. 동사가 먼저 오면 진짜 주어를 동사 뒤에서 찾아 수 일치해요.</p>
+  </div></details>
+
+  <details><summary><span class="no">26</span><span class="t">So + 형용사 도치엔 that이 따라온다</span><span class="cat">도치</span></summary><div class="body">
+    <p class="ex"><b>So</b> hospitable <b>were</b> they <b>that</b> we stayed a week.</p>
+    <p class="ex"><b>Such was</b> his anger <b>that</b> no one spoke.</p>
+    <p>so · such를 앞으로 빼면 동사가 주어 앞으로 오고, 뒤에 that절(결과)이 짝으로 붙어요.</p>
+  </div></details>
+
+  <details><summary><span class="no">27</span><span class="t">분사처럼 생긴 전치사</span><span class="cat">전치사 · 분사</span></summary><div class="body">
+    <p class="ex"><b>Following</b> the meeting, we had lunch. → ~ 후에</p>
+    <p class="ex"><b>Regarding</b> your question, the answer is no. → ~에 관해</p>
+    <p>following · regarding · concerning · including · given은 의미상 주어를 안 따지는 전치사예요. 분사구문처럼 "주어 일치"를 검사하면 오히려 틀려요.</p>
+  </div></details>
+
+  <details><summary><span class="no">28</span><span class="t">by + 사람 vs by + Ving</span><span class="cat">수동 · 동명사</span></summary><div class="body">
+    <p class="ex">The window was broken <b>by the boy</b>. → 행위자</p>
+    <p class="ex">You can save energy <b>by turning</b> off the lights. → ~함으로써 (방법)</p>
+    <p>by 뒤가 사람 · 명사면 "~에 의해", Ving면 "~함으로써"예요.</p>
+  </div></details>
+
+  <details><summary><span class="no">29</span><span class="t">부사절 주어 + be 생략</span><span class="cat">생략</span></summary><div class="body">
+    <p class="ex">Fill in the form <b>where (it is) applicable</b>. → 해당되는 곳에</p>
+    <p class="ex"><b>When (he was) young</b>, he lived in Busan.</p>
+    <p>부사절 주어가 주절 주어(또는 it)와 같고 be동사면 둘을 통째로 빼요. where applicable · if necessary · if possible · when young 같은 덩어리로 자주 보여요.</p>
+  </div></details>
+
+  <details id="j-t30"><summary><span class="no">30</span><span class="t">whatever + 명사 덩어리 = 주어 하나</span><span class="cat">명사절</span></summary><div class="body">
+    <p class="ex">~ imagine that <b>whatever circumstance you are dealing with</b> <b>is</b> not happening now.</p>
+    <p>whatever + 명사부터 절 끝(with)까지가 덩어리 주어예요. 동사가 두 개(are · is) 보이면 덩어리 밖의 동사가 진짜 동사예요.</p>
+  </div></details>
+
+  <details><summary><span class="no">31</span><span class="t">not은 to 바로 앞 · not in order to는 목적 자체 부정</span><span class="cat">부정사</span></summary><div class="body">
+    <p class="ex">I left early <b>in order not to</b> miss the bus. → 놓치지 않으려고</p>
+    <p class="ex">I came <b>not in order to</b> argue <b>but</b> to help. → 싸우려고 온 게 아니라</p>
+    <p>not 바로 뒤에 오는 게 부정되는 대상이에요. to have <span class="x">not</span> p.p. ✕ → not to have p.p.</p>
+  </div></details>
+
+  <details><summary><span class="no">32</span><span class="t">but 뒤 모양으로 뜻 가르기</span><span class="cat">접속사</span></summary><div class="body">
+    <p class="ex">not <b>to punish</b> but <b>to protect</b> → 같은 모양 = ~가 아니라</p>
+    <p class="ex">~ to punish people<b>, but it</b> ended up ~ → 절 = 그러나</p>
+    <p>but 바로 뒤가 앞 not 뒤와 같은 꼴(to V · 명사 · 전명구)이면 짝 but, 주어 + 동사면 그러나.</p>
+  </div></details>
+
+  <details><summary><span class="no">33</span><span class="t">완료 = 기준점까지 기간 / 과거 = 시점 하나</span><span class="cat">시제</span></summary><div class="body">
+    <p class="ex">She <b>has visited</b> Jeju three times. → 지금까지 기간 안에서 센 것</p>
+    <p class="ex">I met him two years <b>ago</b>. → 시점 하나 (have met ✕)</p>
+    <p>경험도 "기간 안에서 몇 번"이라 완료에 들어가요. ago · when · in 2020은 점을 찍는 말이라 기간을 보는 완료와 같이 못 써요.</p>
+  </div></details>
+
+  <details><summary><span class="no">34</span><span class="t">long + 완료 + believed = 뒤에서 뒤집힌다</span><span class="cat">독해</span></summary><div class="body">
+    <p class="ex">Scientists <b>have long believed</b> ~. <b>But</b> new research ~ → 지금 뒤집는 중</p>
+    <p class="ex">People <b>had long believed</b> ~ <b>until</b> the 1990s ~ → 그때 이미 뒤집힘</p>
+    <p>통념 → 반박 구조 신호예요. 주제는 But · However · until 뒤쪽이에요.</p>
+  </div></details>
+
+  <details><summary><span class="no">35</span><span class="t">will be V-ing = 의지를 뺀 부드러운 미래</span><span class="cat">시제 · 대화문</span></summary><div class="body">
+    <p class="ex">I <b>will see</b> you tomorrow. → 단정 (의지)</p>
+    <p class="ex"><b>Will</b> you <b>be using</b> the car tonight? → 계획만 조심스럽게 물음</p>
+    <p>will은 의지가 들어 있어 딱 잘라 말하는 느낌, will be V-ing는 "원래 그렇게 흘러갈 일"이라 쿠션어예요.</p>
+  </div></details>
+
+  <details id="j-t36"><summary><span class="no">36</span><span class="t">that절 → to V = 주어 옮기기 + 시제 떼기</span><span class="cat">부정사 · 수동</span></summary><div class="body">
+    <p class="ex">It is said that he <b>is</b> rich. = He is said <b>to be</b> rich.</p>
+    <p class="ex">It is believed that it <b>was stolen</b>. = It is believed <b>to have been stolen</b>.</p>
+    <p>절 주어를 문장 주어 · 목적어로 올리거나(같으면 지우고, 다르면 for) 동사는 to V로. 같은 때 = to V / 앞 = to have p.p. He is said <span class="x">that</span> ✕</p>
+  </div></details>
+
+  <details><summary><span class="no">37</span><span class="t">발화동사는 수동에서만 to V</span><span class="cat">부정사 · 수동</span></summary><div class="body">
+    <p class="ex">He <b>is said to be</b> rich. <span class="o">○</span> / People say him to be rich. <span class="x">✕</span></p>
+    <p class="ex">I <b>believe him to be</b> honest. <span class="o">○</span> (생각동사는 능동 5형식도 됨)</p>
+    <p>say · report는 수동만, believe · consider · expect · find는 능동 · 수동 둘 다.</p>
+  </div></details>
+
+  <details><summary><span class="no">38</span><span class="t">사역 수동은 make만</span><span class="cat">수동</span></summary><div class="body">
+    <p class="ex">I <b>was made to</b> clean the room. <span class="o">○</span></p>
+    <p class="ex">I <span class="x">was let to</span> ✕ → was allowed to / <span class="x">was had to</span> ✕ → was asked · told to</p>
+    <p>have는 원래 수동이 안 되는 동사이고, 수동 뜻은 have O p.p.가 맡아요 (I had my hair cut).</p>
+  </div></details>
+</section>
+
+<footer>⭐ = 튜터 정리. 강사 칠판 내용은 각 한 장에 있어요. 새 꿀팁은 날짜 칸을 아래로 추가해요.</footer>
+</main>
+<script>
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>
+</body>
+</html>

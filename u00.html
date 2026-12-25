@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>품사 · 성분 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+
+:root{}
+.ex.note{font-style:normal;color:var(--mute)}
+.ex.note b{color:var(--ink)}
+.lad{display:grid;gap:4px}
+.frame li.fx>.ex,.frame tr.fx .ex{display:none}
+.frame li.fx.open>.ex,.frame tr.fx.open .ex{display:block}
+.frame h3.fx.open+p.ex.note{display:block}
+.frame li.fx,.frame tr.fx,.frame h3.fx{cursor:pointer}
+.frame .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.frame .open>.tg,.frame tr.open .tg,.frame h3.open .tg{transform:rotate(90deg)}
+#page.hide-ex .frame li.fx.open>.ex,#page.hide-ex .frame tr.fx.open .ex,#page.hide-ex .frame h3.fx.open+p.ex.note{display:none}
+.frame .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px;font-style:normal}
+.frame .note b{color:var(--ink)}
+.frame p.note{margin:0 0 6px}
+.frame li.fx>.note,.frame h3.fx+p.note{display:none}
+.frame li.fx.open>.note{display:block}
+.frame h3.fx.open+p.note{display:block}
+.termsw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px;color:var(--mute)}
+.termsw button{font:inherit;font-size:13px;border:1px solid var(--edge);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.termsw button small{color:var(--mute);margin-left:4px}
+.termsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.termsw button[aria-pressed="true"] small{color:inherit;opacity:.75}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  
+  <header>
+    <div class="eyebrow">편입 선행반 · 0번 기초 · 문법 4 · 구문 6–8 · 9/7 1교시 · 9/9 1교시 강사 설명 + 11/8–11/10 수업 질문</div>
+    <h1>품사 · 성분 한 장</h1>
+    <div class="termsw" role="group" aria-label="용어 표기"><span>용어 표기</span><button type="button" data-m="mix">섞기 <small>SC · verbal</small></button><button type="button" data-m="ab">약자 <small>조V</small></button><button type="button" data-m="en">영어 <small>auxiliary verb</small></button><button type="button" data-m="ko">한국어 <small>조동사</small></button></div>
+    <p class="rule">품사는 단어의 종류, 성분은 문장 속 자리. 시험은 "이 자리에 이 품사가 올 수 있나"를 묻는다. <small>강사 설명 요약 · 9/7 1교시</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (시험용)</span>
+      <span class="st"><b>1</b>문장의 성분</span>
+      <span class="st"><b>2</b>품사 8</span>
+      <span class="st"><b>3</b>품사 뽀개기</span>
+      <span class="st"><b>4</b>구 · 절</span>
+      <span class="st"><b>5</b>전치사 뒤 · 자리 판정</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">튜터가 짠 판 · 뼈대 = 강사 9/7 1교시 0:46 성분 판서 + 1:16 절 + 1:22 전명구 · 9/9 품사 뽀개기</span></div>
+    <div class="tbl"><table class="bt">
+      <tr class="axis"><td></td><td>정의</td><td>종류</td></tr>
+      <tr><td><i class="br">단어</i></td><td>→ <i class="k">품사</i></td><td><i class="k">명 · 대 · 동 · 형 · 부 · 전 · 접 · 감</i></td></tr>
+      <tr><td><i class="br">구</i></td><td>2단어↑ · <i class="k">S–V ✕</i></td><td>역할 <i class="k">명구 · 형구 · 부구</i> │ 모양 전명구 · to V · Ving · 분사 · 명사 덩어리</td></tr>
+      <tr><td><i class="br">절</i></td><td><i class="k">S–V ○</i> (주술관계 최소 단위)</td><td><i class="k">주절</i> / 종속절 ① <i class="k">N절</i> ② <i class="k">A절</i> ③ <i class="k">AD절</i></td></tr>
+      <tr class="axis"><td></td><td>성분</td><td>오는 품사</td></tr>
+      <tr><td><i class="br">주성분</i></td><td>S · O · 전O</td><td><i class="k">명사 역할만</i> (명 · 대 · to V · Ving · 명사절)</td></tr>
+      <tr><td></td><td>V</td><td><i class="k">동사</i> (시제 있는 동사 = 정형동사)</td></tr>
+      <tr><td></td><td>C (SC · OC)</td><td>N <i class="k">동격</i> · A <i class="k">성질 · 상태</i> · AD <i class="k">✕</i></td></tr>
+      <tr><td><i class="br">보조성분</i></td><td>M 수식어</td><td>형(명사 수식) · <i class="k">부</i> · <i class="k">[전명구]</i> · 부사절 → "날려 읽을 범위"</td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* 명사 <i class="k">3곳</i> (주 · 목 · 보) · 형용사 <i class="k">2곳</i> (보 · 수식) · 부사 <i class="k">1곳</i> (수식)</li>
+      <li>* 덩어리 이름 = <i class="k">중심어</i> : a very tall man → 명사구</li>
+      <li>* 주어가 아무리 길어도 <i class="k">주어 하나 + 동사 하나</i></li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li>논리 빈칸은 <i class="k">보어</i>로 — 사람 주어 + be + ___ → 사람 성질 형용사 · "건대 논리 거의 이렇게" <small>— 9/7</small></li>
+        <li>전명구는 "<i class="k">안 보려고 보는 것</i>" · 보어 자리만 잡는다 <small>— 9/9</small></li>
+        <li>형용사 + 명사 = <i class="k">명사</i> → 덩어리째 S · O · C · 전O 자리 <small>— 9/9</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="4규칙">
+    <h3>0번 4규칙 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">9/7 · 9/9 강사 + 튜터 정리</small></h3>
+    <span class="r"><b>①</b> 품사 = <i class="k">종류</i>(사전) · 성분 = <i class="k">자리</i>(문장)</span>
+    <span class="r"><b>②</b> S · O · 전O = <i class="k">명사 역할만</i></span>
+    <span class="r"><b>③</b> 보어 = 명 · 형 · <i class="k">부사 ✕</i> <span class="ex" style="display:inline">She looks happy. (happily ✕)</span></span>
+    <span class="r"><b>④</b> 구 · 절도 결국 <i class="k">명 · 형 · 부</i> 중 하나</span>
+  </section>
+
+  <div class="root-pill">품사 · 성분</div>
+<section id="m01" class="frame" style="--c:var(--c-root)" aria-label="문장의 성분"><div class="fh"><span class="name">문장의 <i class="br">성분</i></span><span class="gist">교재 4–5 · 예문 = 교재 · 강사 9/7 1교시 판서</span></div><div class="tbl"><table class="big"><tr><th>성분</th><th>정의 (교재)</th><th>오는 품사</th></tr><tr><td>주어 S</td><td>행위 · 상태의 주체</td><td>명사 품사만<span class="ex">The car is small.<span style="font-style:normal;opacity:.78"> → 그 차는 작다</span><br><b>To drive a car</b> requires practice. = <b>Driving a car</b> requires practice.<span style="font-style:normal;opacity:.78"> → 차를 운전하는 것은 연습이 필요하다</span><br><b>What I want</b> is a car.<span style="font-style:normal;opacity:.78"> → 내가 원하는 것은 차다</span></span></td></tr><tr><td>동사 V</td><td>주어의 행위 · 상태</td><td>동사 단독 · 조동사 + 동사<span class="ex">I teach English. / He is English.<span style="font-style:normal;opacity:.78"> → 나는 영어를 가르친다 / 그는 영국인이다</span><br>I <b>can speak</b> English.<span style="font-style:normal;opacity:.78"> → 나는 영어를 할 수 있다</span></span><span class="note">조동사 2갈래 = 기능 (be · have · do) / 서법 (will · can · may …) — 강사 9/7</span></td></tr><tr><td>목적어 O</td><td>동사의 대상 · 직접 / 간접</td><td>명사 품사만<span class="ex">I bought <b>her</b>(IO) <b>a book</b>(DO).<span style="font-style:normal;opacity:.78"> → 그녀에게 책을 사 주었다</span><br>I started <b>studying English</b>. / I decided <b>to study hard</b>.<span style="font-style:normal;opacity:.78"> → 영어 공부를 시작했다 / 열심히 공부하기로 했다</span><br>I think <b>that she is a bookworm</b>.<span style="font-style:normal;opacity:.78"> → 그녀가 책벌레라고 생각한다</span></span><span class="note">독해 땐 I think의 '생각한다'는 날리고 that절부터 (강사 9/7)</span></td></tr><tr><td>보어 C</td><td>주어 · 목적어를 보충 설명 · 주격 / 목적격</td><td>명사 → 동격 · 형용사 → 상태 · 성격 · 부사 ✕<span class="ex">I am <b>a teacher</b>. / We consider him <b>a genius</b>.<span style="font-style:normal;opacity:.78"> → 나는 교사다 / 우리는 그를 천재로 여긴다 — 명사 = 동격</span><br>She is <b>smart</b>.<span style="font-style:normal;opacity:.78"> → 그녀는 똑똑하다 — 형용사 = 성격</span><br>He asked her <b>to go there</b>.<span style="font-style:normal;opacity:.78"> → 그는 그녀에게 거기 가 달라고 했다 — to V OC</span></span><span class="note">교재 I helped her cleaning her room. → 강사는 현재분사 OC로 설명 (9/7) · 일반 문법 표준은 help O (to) V</span></td></tr><tr><td>수식어 M</td><td>보조성분 · 빼도 문장이 선다</td><td>[전치사 + 명사]구 · 부사<span class="ex">A monkey escaped [from the zoo].<span style="font-style:normal;opacity:.78"> → 원숭이가 동물원에서 탈출했다</span><br>Generally, people go to work [in the morning].<span style="font-style:normal;opacity:.78"> → 일반적으로 사람들은 아침에 출근한다</span><br>The boy ran very fast.<span style="font-style:normal;opacity:.78"> → 그 소년은 아주 빨리 달렸다</span></span><span class="note">"날려 읽을 범위" (강사 9/7)</span></td></tr></table></div><div class="card"><ul><li>⭐ 보어 자리에 부사 ✕<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">She looks happily. ✕ → <b>happy</b><span style="font-style:normal;opacity:.78"> → 그녀는 행복해 보인다</span></span><span class="note">"생각보다 잘 틀려요" (강사 9/7 2교시) · "부사는 이게 거의 전부" (10/26)</span></li><li>⭐ 논리 빈칸은 보어로 : 사람 주어 + be + ___<span class="ex">빨간 · 네모난 · 똑똑한 · 높은 중 → <b>똑똑한</b><span style="font-style:normal;opacity:.78"> → 사람의 성질에 맞는 형용사</span></span><span class="note">"건대 논리 거의 이렇게" · 함정 = 주어와 be 사이 긴 수식어 (강사 9/7)</span></li></ul></div></section>
+<section id="m02" class="frame" style="--c:var(--c-func)" aria-label="품사 8"><div class="fh"><span class="name"><i class="br">품사</i> 8</span><span class="gist">단어의 종류 · 이름 뜻 = 하는 일 · 어원은 ⭐ 튜터</span></div><div class="card"><ul><li>명사 noun (← 이름) : 주어 · 목적어 · 보어 · 전치사의 목적어<span class="ex"><b>Love</b> is blind. / I need <b>love</b>.<span style="font-style:normal;opacity:.78"> → 사랑은 눈이 멀었다 / 나는 사랑이 필요하다</span></span><span class="note">명사 역할 = 명사 · 대명사 · to V · Ving · 명사절 · the + 형 (the rich = 부자들)</span></li><li>대명사 pronoun (pro 대신 + noun) : 명사를 대신 · 동사 · 전치사 뒤엔 목적격<i class="gi" role="img" aria-label="중요"></i><span class="ex">with <b>him</b> (with he ✕)<span style="font-style:normal;opacity:.78"> → 그와 함께</span></span></li><li>동사 verb : 문장의 중심 · 시제 · 인칭이 붙은 진짜 동사<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">She <b>wants</b> to study English.<span style="font-style:normal;opacity:.78"> → 그녀는 영어를 공부하고 싶어 한다 — wants = 동사 / to study = 준동사</span></span><span class="note">⭐ 동사 자리 ↔ 준동사 = "항상 나오는 패턴" (강사 10/28)</span></li><li>형용사 adjective (ad 덧붙이다) : 2곳 = 명사 수식 · 보어<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">a <b>beautiful</b> girl / She is <b>beautiful</b>.<span style="font-style:normal;opacity:.78"> → 아름다운 소녀 / 그녀는 아름답다</span></span><span class="note">주어 · 목적어 자리 ✕ : Happy is good. ✕ → Happiness</span></li><li>부사 adverb (ad + verb) : 1곳 = 수식어 → 동사 · 형용사 · 부사 · 문장 전체<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">run <b>quickly</b> / <b>very</b> kind / <b>Fortunately</b>, we won.<span style="font-style:normal;opacity:.78"> → 빨리 달리다 / 매우 친절한 / 다행히 우리가 이겼다</span></span><span class="note">The soup smells <b>good</b>. (수프 상태 = 보어) / He sings <b>well</b>. (동작 수식)</span></li><li>전치사 (pre 앞 + position) : 명사 앞 → [전 + 명] 덩어리로만<span class="ex">the boy [in the room]<span style="font-style:normal;opacity:.78"> → 방 안의 소년</span></span></li><li>접속사 (con 함께 + junction) : 단어 · 구 · 절을 연결 / 감탄사 Wow! — 편입 비중 거의 없음</li></ul></div></section>
+<section id="m03" class="frame" style="--c:var(--c-past)" aria-label="품사 뽀개기"><div class="fh"><span class="name">품사 <i class="br">뽀개기</i> Rule 1–4</span><span class="gist">구문 6–7 · 예문 = 교재 · 강사 9/9 1교시</span></div><div class="card"><ul><li>Rule 1 · 형용사 + 명사 = 명사 (관사 + (부사 +) 형용사 + 명사)<span class="ex"><b>an intellectually stimulating lecture</b><span style="font-style:normal;opacity:.78"> → 지적으로 자극을 주는 강의</span><br><b>the newly introduced species</b><span style="font-style:normal;opacity:.78"> → 새로 들어온 종</span></span><span class="note">관사 · 한정사가 보이면 명사 덩어리 시작 (강사 9/9)</span></li><li>Rule 2 · 나열된 명사 = 명사 (A, B, and C / A, B, or C)<span class="ex">apples, oranges, and grapes<span style="font-style:normal;opacity:.78"> → 사과, 오렌지, 포도</span><br>novels, movies, or dramas<span style="font-style:normal;opacity:.78"> → 소설, 영화, 또는 드라마</span></span><span class="note">길어도 주어 하나 + 동사 하나 · 같은 결 나열은 가장 쉬운 하나만 (강사 9/9)</span></li><li>Rule 3 · 명사 of 명사 = 명사 : -중 · -의 · -라는은 뒤 → 앞 / 단위 of N은 앞 → 뒤<span class="ex">one of the students<span style="font-style:normal;opacity:.78"> → 학생들 중 하나</span><br>the evolution of the humanity<span style="font-style:normal;opacity:.78"> → 인류의 진화</span><br>the city of Seoul<span style="font-style:normal;opacity:.78"> → 서울이라는 도시</span><br>years of studies<span style="font-style:normal;opacity:.78"> → 수년간의 공부 — 단위</span></span><span class="note">N of N of N … 연쇄는 수식어구 → 중심 명사만 잡기 (강사 9/9)</span></li><li>Rule 4 · [전치사 + 명사] ≠ 명사 → 부사구 · 형용사구<span class="ex">He was standing [under the tree].<span style="font-style:normal;opacity:.78"> → 그는 나무 아래 서 있었다 — 부사구</span><br>The man [behind the stage] is Tom.<span style="font-style:normal;opacity:.78"> → 무대 뒤의 남자는 톰이다 — 형용사구</span></span><span class="note">⭐ "안 보려고 보는 것" · 부사면 버림 / 보어 자리만 잡음 : The house is [on fire]. 집이 불타고 있다 (강사 9/9)</span></li></ul></div></section>
+<section id="m04" class="frame" style="--c:var(--c-modal)" aria-label="구 · 절"><div class="fh"><span class="name"><i class="br">구</i> · 절</span><span class="gist">단어 → 구 → 절 → 문장 · 절 정의 = 강사 9/7</span></div><div class="card"><ul><li>구는 역할로 3개 : 명사구 · 형용사구 · 부사구<span class="ex"><b>To read books</b> is fun.<span style="font-style:normal;opacity:.78"> → 책을 읽는 것은 재미있다 — 명사구</span><br>a book <b>to read</b><span style="font-style:normal;opacity:.78"> → 읽을 책 — 형용사구</span><br>I came <b>to read</b>.<span style="font-style:normal;opacity:.78"> → 읽으려고 왔다 — 부사구</span></span><span class="note">모양은 여러 개 (전명구 · to V · Ving · 분사 · 명사 덩어리) → 모양 보고 → 자리 보고 → 역할</span></li><li>이름 = 중심어 · 대명사로 바꿔 보기<span class="ex">A very tall man came in. → He came in.<span style="font-style:normal;opacity:.78"> → 아주 키 큰 남자가 들어왔다 — 명사구</span></span></li><li>절은 3종 : ① 명사절 ② 형용사절 ③ 부사절<span class="ex">I know (that he is honest).<span style="font-style:normal;opacity:.78"> → 그가 정직하다는 것을 안다 — 명사절</span><br>the book (that I bought yesterday)<span style="font-style:normal;opacity:.78"> → 내가 어제 산 책 — 형용사절</span><br>(When I came home), she was sleeping.<span style="font-style:normal;opacity:.78"> → 내가 집에 왔을 때 그녀는 자고 있었다 — 부사절</span></span><span class="note">자세히는 16 절 3종</span></li><li>주절 = 문장의 몸통 (S + V 전체) ≠ 주어 덩어리<span class="ex">[The students (who studied hard)] passed.<span style="font-style:normal;opacity:.78"> → 열심히 공부한 학생들은 합격했다</span></span></li><li>구 안에 절 · 절 안에 구 둘 다 가능<span class="ex">[the man (who lives [in Seoul])]<span style="font-style:normal;opacity:.78"> → 서울에 사는 남자 — 명사구 안 형용사절 안 전명구</span></span></li></ul></div></section>
+<div class="sheet2"><section id="m05" class="frame" style="--c:var(--c-perf)" aria-label="전치사 뒤"><div class="fh"><span class="name">전치사 <i class="br">뒤</i></span><span class="gist">전치사의 목적어 (전O) · ⭐ 튜터 정리</span></div><div class="card"><ul><li>Ving ○ / to V ✕<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I'm interested in <b>reading</b>. (in to read ✕)<span style="font-style:normal;opacity:.78"> → 나는 독서에 관심이 있다</span></span></li><li>의문사 · what절 ○ / that절 ✕<i class="gi" role="img" aria-label="중요"></i><span class="ex">It depends on (<b>what you want</b>).<span style="font-style:normal;opacity:.78"> → 네가 무엇을 원하느냐에 달려 있다</span></span><span class="note">that + 완전문은 전치사의 목적어 ✕ (교재 88)</span></li><li>예외 : but · except · save + to V<span class="ex">He did nothing but <b>cry</b>.<span style="font-style:normal;opacity:.78"> → 그는 울기만 했다</span></span><span class="note">앞에 do가 있으면 원형 · 자세히는 10 관사 · 전치사</span></li><li>전치사가 뒤에 홀로 남는 경우 (목적어가 앞으로 감)<span class="ex">Who did you talk to __?<span style="font-style:normal;opacity:.78"> → 누구랑 얘기했어?</span><br>a house to live in __<span style="font-style:normal;opacity:.78"> → 살 집</span></span></li><li>turn off의 off = 부사 → 대명사는 사이에<span class="ex">turn it off (turn off it ✕)<span style="font-style:normal;opacity:.78"> → 그것을 끄다</span></span></li></ul></div></section><section id="m06" class="frame" style="--c:var(--c-idiom)" aria-label="자리 판정"><div class="fh"><span class="name">자리 <i class="br">판정</i></span><span class="gist">모르는 덩어리를 만나면 · ⭐ 튜터 정리</span></div><div class="card"><ul><li>① S–V가 있나? → 있으면 절, 없으면 구</li><li>② 어느 자리에? S · O · C → 명사 역할 / 명사 뒤 → 형용사 역할 / 나머지 → 부사 역할</li><li>③ 빼도 서나? → 서면 수식어 (날리기), 무너지면 주성분 (잡기)<span class="ex">She looks happy [today].<span style="font-style:normal;opacity:.78"> → 그녀는 오늘 행복해 보인다 — today 빼도 됨 · happy 빼면 ✕</span></span></li><li>주술관계 = "누가 → 어쩐다" · 절 · O–OC · 의미상 주어 · 분사 능동 / 수동의 기준<span class="ex">I saw him <b>cross</b> the street. → he crossed<span style="font-style:normal;opacity:.78"> → 그가 길을 건너는 것을 봤다</span><br>a <b>broken</b> window → 창문이 깨짐을 당함<span style="font-style:normal;opacity:.78"> → 깨진 창문</span></span></li></ul></div></section></div>
+  <section class="signals" aria-label="시험 신호"><h2>⭐ 시험 신호 8</h2><ol><li>보어 자리 부사 → 형용사 ("생각보다 잘 틀린다")</li><li>동사 자리에 준동사 / 준동사 자리에 동사</li><li>논리 빈칸 = 주어 성질에 맞는 보어</li><li>전치사 뒤 to V ✕ → Ving</li><li>전치사 · 동사 뒤 대명사는 목적격</li><li>긴 주어 + 동사 하나 → 수 일치</li><li>보어 자리 전명구는 잡는다 (The house is [on fire].)</li><li>[Despite N] 같은 전명구 = 빈칸 단서</li></ol></section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거: 교재 문법 4–5 (문장의 성분, 예문 = 교재) · 구문 6–7 (품사 뽀개기, 예문 = 교재) · 9/7 1·2교시 · 9/9 1교시 · 10/26 · 10/28 강사 판서 · 자막. 품사 어원 · 전치사 뒤 · 자리 판정 = ⭐ 튜터 정리.</footer>
+</main>
+
+<script>
+/* 용어 표기 3모드: ab 약자 / en 영어 / ko 한국어 (원문) */
+(function(){
+var KEY='hj-term-mode', mode='mix';
+try{ mode=localStorage.getItem(KEY)||'mix'; }catch(e){}
+window.__termMode=mode;
+var M=[ // [한국어, 영어, 약자]
+['명 · 대 · 동 · 형 · 부 · 전 · 접 · 감','noun · pronoun · verb · adjective · adverb · preposition · conjunction · interjection','N · proN · V · a · ad · 전 · 접 · 감','noun · pronoun · verb · adjective · adverb · preposition · conjunction · interjection'],
+['명 · 형 · 부','noun · adjective · adverb','N · a · ad','noun · adjective · adverb'],
+['명 · 대 · ','noun · pronoun · ','N · proN · ','noun · pronoun · '],
+['품사 · 성분','parts of speech · sentence elements','품사 · 성분','parts of speech · elements'],
+['보조성분','modifiers','M','M (modifiers)'],['주성분','core elements','S · V · O · C','core (S · V · O · C)'],['문장 성분','sentence elements','성분','elements'],
+['간접 목적어','indirect object','IO','IO'],['직접 목적어','direct object','DO','DO'],['전치사의 목적어','prepositional object','전O','prepositional object'],['준동사의 목적어','verbal object','toO · VingO','verbal object'],
+['가목적어','dummy object','가O','dummy O'],['진목적어','real object','진O','real O'],['동족목적어','cognate object','동족O','cognate O'],['목적격 보어','object complement','OC','OC'],['주격 보어','subject complement','SC','SC'],
+['주어 덩어리','subject phrase','S 덩어리','S 덩어리'],['가주어','dummy subject','가S','dummy S'],['진주어','real subject','진S','real S'],['의미상 주어','logical subject','의S','logical S'],
+['형용사절','adjective clause','A절','adjective clause'],['명사절','noun clause','N절','noun clause'],['부사절','adverb clause','AD절','adverb clause'],['주절','main clause','주절','main clause'],['종속절','subordinate clause','종속절','subordinate clause'],
+['형용사구','adjective phrase','A구','adjective phrase'],['명사구','noun phrase','N구','noun phrase'],['부사구','adverb phrase','AD구','adverb phrase'],['동명사구','gerund phrase','Ving구','gerund phrase'],['분사구','participle phrase','분사구','participle phrase'],['전명구','prepositional phrase','전명구','prep phrase'],
+['정형동사','finite verb','정형V','finite verb'],['준동사','verbal','준V','verbal'],['동명사','gerund','Ving','gerund'],['현재분사','present participle','V-ing','V-ing'],['과거분사','past participle','p.p.','p.p.'],['분사','participle','분사','participle'],
+['원형부정사','bare infinitive','원V','bare infinitive'],['부정사','infinitive','to V','to V'],['조동사','auxiliary verb','조V','auxiliary'],
+['대명사','pronoun','proN','pronoun'],['명사','noun','N','noun'],['동사','verb','V','verb'],['형용사','adjective','a','adjective'],['부사','adverb','ad','adverb'],['전치사','preposition','전','preposition'],['접속사','conjunction','접','conjunction'],['감탄사','interjection','감','interjection'],['한정사','determiner','한정사','determiner'],
+['관계사','relative','관계사','relative'],['의문사','wh-word','의문사','wh-word'],
+['목적어','object','O','O'],['보어','complement','C','C'],['주어','subject','S','S'],['수식어','modifier','M','modifier'],['서술어','predicate','V','V'],
+['성분','sentence elements','성분','elements'],
+['명구','noun phrase','N구','noun phrase'],['형구','adjective phrase','A구','adjective phrase'],['부구','adverb phrase','AD구','adverb phrase'],
+['to V구','to V phrase','to V구','to V phrase'],['N절','noun clause','N절','noun clause'],['A절','adjective clause','A절','adjective clause'],['AD절','adverb clause','AD절','adverb clause'],
+['목적격','objective case','목적격','objective case'],['전O','prep O','전O','prep O'],['주 · 목 · 보','S · O · C','S · O · C','S · O · C'],['보 · 수식','C · 수식','C · 수식','C · 수식'],
+['the + 형','the + adjective','the + a','the + adjective'],['[전 + 명]','[preposition + noun]','[전 + N]','[preposition + noun]'],['형(','adjective(','a(','adjective('],['품사','parts of speech','품사','parts of speech']
+];
+M.sort(function(a,b){return b[0].length-a[0].length;});
+var idx={}; M.forEach(function(r){idx[r[0]]=r;});
+var re=new RegExp(M.map(function(r){return r[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g');
+var cons=/(noun|verb|adverb|preposition|conjunction|pronoun|N|V|O|S|M|C)$/;
+function conv(t){
+  if(mode==='ko') return t;
+  var k={en:1,ab:2,mix:3}[mode]||3;
+  t=t.replace(re,function(m){return idx[m][k];});
+  if(mode==='en'||mode==='mix'){ t=t.replace(/([1-5])형식/g,'$1V'); t=t.replace(/(^|[^가-힣])구(?![가-힣])/g,'$1phrase').replace(/(^|[^가-힣])절(?![가-힣])/g,'$1clause'); }
+  // 영어 단어 뒤 조사 다듬기 (받침 있는 발음)
+  t=t.replace(/\b(noun|verb|adverb|preposition|conjunction|pronoun)(를|가|는|와|로)(?![가-힣])/g,function(_,w,j){return w+{'를':'을','가':'이','는':'은','와':'과','로':'으로'}[j];});
+  return t;
+}
+window.__termConv=conv;
+window.__termWalk=function(root){
+  if(mode==='ko'||!root) return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return (p==='SCRIPT'||p==='STYLE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  var ns=[],n; while((n=w.nextNode())) ns.push(n);
+  var SP={'부':'adverb','N ':'noun ',' · A ':' · adjective ',' · AD ':' · adverb ',' · 부 · ':' · adverb · '};
+  ns.forEach(function(n){ if(n.parentNode.closest && n.parentNode.closest('.termsw')) return; var v=SP[n.nodeValue]!==undefined&&mode!=='ab'?SP[n.nodeValue]:conv(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v;});
+};
+window.__termWalk(document.getElementById('page'));
+// 제목 중복 정리 (phrase phrase · noun N noun → noun N ← …)
+if(mode!=='ko') document.querySelectorAll('#page h3').forEach(function(h){
+  var first=h.querySelector('i.k,i.br'); if(!first||h.firstElementChild!==first) return;
+  var H=first.textContent.trim(), nx=first.nextSibling;
+  if(nx&&nx.nodeType===3&&nx.nodeValue.trim()===H) nx.nodeValue=' ';
+  if(mode==='ab') return;
+  var sm=h.querySelector('small'); if(!sm) return;
+  var tn=sm.firstChild; if(!tn||tn.nodeType!==3) return;
+  var v=tn.nodeValue, r=v.replace(/^\s+/,'');
+  if(r.indexOf(H)===0 && !/[A-Za-z]/.test(r.charAt(H.length)||'')) tn.nodeValue=r.slice(H.length).replace(/^\s+/,'');
+});
+
+document.querySelectorAll('.termsw button').forEach(function(b){
+  b.setAttribute('aria-pressed', b.dataset.m===mode?'true':'false');
+  b.addEventListener('click',function(){ try{localStorage.setItem(KEY,b.dataset.m);}catch(e){} location.reload(); });
+});
+})();
+</script>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('p0-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('p0-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '✍ 칠판판 (성분 표)',
+  '문장의 성분 5 + 오는 품사',
+  '보어 자리 부사 ✕ · 논리 빈칸',
+  '품사 8의 자리',
+  '품사 뽀개기 Rule 1–4',
+  '구 3 · 절 3',
+  '전치사 뒤 · 자리 판정 3질문'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+apply();
+})();
+// 제목(줄) 누르면 아래 설명·예문 열기
+(function(){
+  const mk = () => { const t = document.createElement('span'); t.className = 'tg'; t.textContent = '▸'; t.setAttribute('aria-hidden','true'); return t; };
+  document.querySelectorAll('.frame li').forEach(li => {
+    const ex = [...li.children].filter(c => c.classList.contains('ex') || c.classList.contains('note'));
+    if (!ex.length) return;
+    li.classList.add('fx'); li.insertBefore(mk(), ex[0]);
+  });
+  document.querySelectorAll('.frame tr').forEach(tr => {
+    if (!tr.querySelector('.ex')) return;
+    tr.classList.add('fx'); const td = tr.querySelector('td'); if (td) td.appendChild(mk());
+  });
+  document.querySelectorAll('.frame h3').forEach(h => {
+    const n = h.nextElementSibling;
+    if (!n || !n.matches('p.note, p.ex.note')) return;
+    h.classList.add('fx'); n.classList.add('fx'); h.appendChild(mk());
+  });
+  let skip = false;
+  document.addEventListener('click', e => { skip = !!e.target.closest('.blank, .vex, .vexrow, button, a'); }, true);
+  document.addEventListener('click', e => {
+    if (skip) return;
+    const host = e.target.closest('.frame li.fx, .frame tr.fx, .frame h3.fx');
+    if (!host || e.target.closest('.ex')) return;
+    host.classList.toggle('open');
+  });
+})();
+
+</script>
+<script>window.__termWalk&&window.__termWalk(document.getElementById("chlist"));</script>
+<script src="find.js"></script>

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부정사 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<style>
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+.blank.vx:not(.hid){cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
+.blank.vx.on{background:color-mix(in srgb,var(--line) 22%,transparent);border-radius:4px}
+.vex{display:block;margin:5px 0 2px;padding:5px 9px;border-left:2px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400}
+.vexrow td{color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400;padding:5px 9px;border-left:2px solid var(--line)}
+.vex .vw,.vexrow .vw{font-weight:600}
+.vex .ve,.vexrow .ve{display:block;font-style:italic}
+.vex .vk,.vexrow .vk{display:block;font-size:12px}
+.board .vex,.board .vexrow td{color:var(--chalk-dim);border-left-color:var(--chalk-dim);font-family:var(--f-body)}
+.board .vex .vw,.board .vexrow .vw{color:#fff}
+.board .blank.vx:not(.hid){text-decoration-color:var(--chalk-dim)}
+.board .blank.vx.on{background:rgba(255,255,255,.12)}
+.board .vexrow td{white-space:normal}
+.board .vex{font-size:13px;line-height:1.55;margin:0}
+button.mo{font:inherit;font-size:11.5px;font-weight:500;color:var(--mute);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:4px;cursor:pointer;vertical-align:2px;line-height:1.6}
+button.mo.on{background:color-mix(in srgb,var(--line) 22%,transparent)}
+h3 button.mo{font-family:var(--f-body)}
+.more{display:block;margin:6px 0 4px;padding:6px 10px;border-left:2px solid var(--line);color:var(--mute);font-size:12.8px;line-height:1.6;font-weight:400;font-family:var(--f-body)}
+.more[hidden]{display:none}
+.more b{color:var(--ink);font-weight:600}
+.more .me{display:block;margin:4px 0;font-style:italic}
+.ex .ko{display:block;font-style:normal;color:var(--ink);opacity:.82;margin:0 0 4px}
+.frame li.fx>.ex,.frame tr.fx .ex{display:none}
+.frame li.fx.open>.ex,.frame tr.fx.open .ex{display:block}
+.frame li.fx,.frame tr.fx{cursor:pointer}
+.frame .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.frame .open>.tg,.frame tr.open .tg{transform:rotate(90deg)}
+#page.hide-ex .frame li.fx.open>.ex,#page.hide-ex .frame tr.fx.open .ex{display:none}
+.frame .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px;font-style:normal}
+.frame .note b{color:var(--ink)}
+.frame li.fx>.note{display:none}
+.frame li.fx.open>.note{display:block}
+.tbl td .ex{white-space:normal}
+/* 추가 공부 (초록 = 이진희) */
+:root{--ljh:#1c7a44}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ljh:#7fd39b}}
+:root[data-theme="dark"]{--ljh:#7fd39b}
+.ljh-sum{margin:0;font-family:var(--f-pen);font-size:22px;line-height:1.25;color:var(--ljh)}
+li.ljh::marker{color:var(--ljh)}
+li.ljh{border-left:2px solid var(--ljh);padding-left:6px;margin-left:-8px}
+
+/* 문제집 대조 칸 */
+:root{--c-wb:#4a5a78}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-wb:#9fb0d0}}
+:root[data-theme="dark"]{--c-wb:#9fb0d0}
+</style>
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 18–26 · 구문 27–30 · 9/21–10/7 강사 설명 반영</div>
+    <h1>부정사 한 장</h1>
+    <p class="rule">to V는 동사 출신인데 동사 자리엔 못 서. 앉은 자리가 용법이고, 용법이 해석이야. <small>강사 설명 요약 · 10/7 2교시</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (시험용)</span>
+      <span class="st"><b>1</b>명사적</span>
+      <span class="st"><b>2</b>형용사적 · be to</span>
+      <span class="st"><b>3</b>부사적 5</span>
+      <span class="st"><b>4</b>의미상 주어</span>
+      <span class="st"><b>5</b>시제 · 태</span>
+      <span class="st"><b>6</b>원형부정사</span>
+      <span class="st"><b>7</b>위치 해석표</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">강사 칠판 10/7 2교시 부정사 도식 그대로 · 이것만 손으로 쓸 수 있으면 통과</span></div>
+    <div class="tbl"><table class="bt">
+      <tr class="axis"><td></td><td>자리</td><td>여기에 오는 것</td></tr>
+      <tr><td><i class="br">명사적</i></td><td>S</td><td>→ 가S <i class="k">it</i> V ~ &lt;toV&gt;</td></tr>
+      <tr><td></td><td>O</td><td><i class="k" data-ex="아직 안 한 일을 바라는 동사 → 목적어로 to V|want · hope · plan · decide · expect · promise · agree · refuse — I decided to go.|강사: 동사 외우지 말고 의미로 · fail 같은 예외 몇 개만">미래지향</i> · 의지 · 계획 · 결심 · 희망V</td></tr>
+      <tr><td></td><td>C</td><td>S와 <i class="k">동격</i> · 기타 동격 : <i class="k" data-ex="사람의 의지를 담은 명사 + to V = 동격 &quot;~하려는 N&quot;|decision · plan · wish · attempt · promise — his decision to quit|강사: 앞 명사가 사람의 의지를 담아야 동격">의지 N</i> + toV</td></tr>
+      <tr class="sub"><td></td><td colspan="2">↘ 해석 : <i class="k">~하는 것</i> (은 · 을 · 이다) · 동격 = <i class="k">~하려는</i> N</td></tr>
+      <tr><td><i class="br">형용사적</i></td><td>한정</td><td>N 직접 수식 (<i class="k" data-ex="명사 뒤에서 꾸밈|a book to read · a city to live in|뒤가 불완전(목적어 빠짐) → 앞 명사가 그 목적어 · 전치사 생략 ✕">후치</i>)</td></tr>
+      <tr><td></td><td>서술</td><td><i class="k">be to V</i> ① <i class="k" data-ex="~할 예정이다|The president is to visit India next month.|대통령은 다음 달 인도를 방문할 예정이다">예정</i> ② <i class="k" data-ex="~해야 한다 (= must) · 명령 어조가 강함|You are not to speak in this room.|이 방에서는 말하면 안 된다">의무</i> ③ <i class="k" data-ex="~하려면 (= intend to) · 주로 if절|If you are to work here, you must have a residence permit.|여기서 일하려면 거주 허가증이 있어야 한다">의도</i> ④ <i class="k" data-ex="~할 수 있다 (= can) · 부정 + 수동이 보통|Happiness is not to be bought with money.|행복은 돈으로 살 수 없다">가능</i> ⑤ <i class="k" data-ex="~할 운명 · never와 · 과거로 가장 많이|They were never to see again.|그들은 다시는 만나지 못할 운명이었다">운명</i></td></tr>
+      <tr class="sub"><td></td><td colspan="2">↘ 해석 : 한정 <i class="k">~할 · ~하는</i> N │ be to ① <i class="k">~할 예정</i> ② <i class="k">~해야 한다</i> ③ <i class="k">~하려면</i> ④ <i class="k">~할 수 있다</i> ⑤ <i class="k">~할 운명</i></td></tr>
+      <tr><td><i class="br">부사적</i></td><td>목적</td><td><i class="k">in order to V</i> / so as to V → <i class="k">~하기 위해</i></td></tr>
+      <tr><td></td><td>판단 근거</td><td><i class="k">cannot / must be ~ to V</i> → <i class="k">~하다니</i></td></tr>
+      <tr><td></td><td>감정 원인</td><td><i class="k" data-ex="기쁨 · 슬픔 · 놀람 등 감정 형용사 뒤 to V = 감정의 원인|glad · happy · sorry · surprised — I&#x27;m glad to see you.|해석 &quot;~해서&quot;">감정형용사</i> + toV → <i class="k">~해서</i></td></tr>
+      <tr><td></td><td>정도</td><td><i class="k">too ~ to V</i> / <i class="k">enough to V</i> → <i class="k">너무 ~해서 …못 하다</i> / <i class="k">…할 만큼 충분히 ~</i></td></tr>
+      <tr><td></td><td>결과</td><td>자V + toV (<i class="k">and</i>) / <i class="k">only to V</i> (<i class="k">but</i>) → <i class="k">그 결과 ~하다</i> / <i class="k">결국 ~하고 말았다</i></td></tr>
+      <tr class="axis"><td></td><td colspan="2">동사의 성질</td></tr>
+      <tr><td><i class="br">의미상 S</i></td><td colspan="2">알 때 생략 ① <i class="k" data-ex="누가 하든 상관없는 일반 사람 → 안 씀|It is important to exercise.|= for people 생략">일반S</i> ② <i class="k" data-ex="to V 하는 사람 = 문장 주어 → 안 씀|I want to go. (go = I)|해석은 그냥 문장 주어가 하는 것으로">문장 S</i> ③ <i class="k" data-ex="to V 하는 사람 = 문장 목적어 (5형식) → 안 씀|I want you to go. (go = you)|O와 to V = 주술관계 (5형식)">문장 O</i> │ 모를 때 표기 <i class="k">for</i> / <i class="k">of</i></td></tr>
+      <tr><td><i class="br">시제 · 태</i></td><td colspan="2">같은 때 &lt;toV&gt; │ 이전 &lt;<i class="k">to have p.p.</i>&gt; │ 수동 &lt;<i class="k">to be p.p.</i>&gt;</td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* 원형부정사 : 조동사 · 사역 <i class="k">make · have · let</i> · 지각 + O + V → 수동이면 <i class="k">to</i> 부활</li>
+      <li>* 5형식 OC to V = <i class="k">형용사적 보어</i> (동격 ✕ · 교재 p19 강사 정정)</li>
+      <li>* 부정 = <i class="k">not / never</i> + toV · 분리 = to + 부사 + V</li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li><i class="k">only to</i> = but — "잊혀질 때쯤 기출에 또 나와 또 틀린다" <small>— 9/28</small></li>
+        <li><i class="k">against N</i> + toV도 N–V 주술이면 의미상 주어 — "밑줄이면 출제 포인트" <small>— 9/28</small></li>
+        <li>부사적 = 수식어 → 독해 땐 "모르면 버려라" <small>— 10/5</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="핵심 원리">
+    <h3>핵심 원리 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 18 · 강사 설명</small></h3>
+    <span class="r"><b>①</b> <i class="k">자리</i> → 용법 → 해석</span>
+    <span class="r"><b>②</b> 명사적 = <i class="k">~하는 것</i> · 형용사적 = <i class="k">~할</i> · 부사적 = <i class="k">~하기 위해 · ~해서</i></span>
+    <span class="r"><b>③</b> 동사 출신 → <i class="k">주어 · 시제 · 태 · 부정</i>을 그대로 가짐</span>
+    <span class="r"><b>④</b> 목적어 고를 땐 동사 암기 ✕ → <i class="k">미래지향</i>이면 to V</span>
+  </section>
+
+  <div class="root-pill">부정사</div>
+
+
+  <div class="sheet2">
+    <section id="m01" class="frame" style="--c:var(--c-past)" aria-label="명사적 형용사적">
+      <div class="fh"><span class="name"><i class="br">명사적</i> · 형용사적</span><span class="gist">~하는 것 / ~할</span></div>
+      <div class="card"><h3>명사적</h3><ul>
+        <li>주어 → 가주어 <i class="k">it</i> ~ &lt;to V&gt; · to V 주어 = <b>단수</b><span class="ex">To dance beneath the stars with her is his only wish.<br>→ It is his only wish to dance beneath the stars with her.<span class="ko">별빛 아래서 그녀와 춤추는 게 그의 유일한 소원이다</span></span><span class="note">영어는 긴 주어를 싫어함 (end-weight) → it(바지사장)을 세우고 진짜는 뒤로 · 교재 p19 · 9/21 3교시 0:18:51</span></li>
+        <li>목적어 → <i class="k">미래지향</i> 동사 (fail 같은 예외 몇 개만)<i class="gi" role="img" aria-label="중요"></i><span class="ex">S decided ___ N → N 있으니 수동 ✕ · 미래 → to V</span></li>
+        <li>목적어 동사 5묶음 (교재 p19 표)<span class="ex">계획 · 목표 : plan · aim<br>결심 · 의지 : decide · determine · choose<br>의견 : agree · refuse<br>희망 · 기대 : expect · hope · wish · desire · want · (would) like<br>요구 · 요청 : ask · beg · demand · offer · need</span><span class="note">전부 "아직 안 한 일"을 향함 → 외우지 말고 <b>미래지향이면 to V</b>로 판단 (9/21 3교시 0:20:06)</span></li>
+        <li>보어 : 주격보어 = <i class="k">동격</i> / 목적격보어 = <i class="k">형용사적</i><span class="ex">The purpose of this class is to understand the culture. <span class="ko">이 수업의 목적은 문화를 이해하는 것이다 (purpose = to understand)</span>They expected me to do better. <span class="ko">me가 do better 하는 주체 → 동격 ✕ · 상태를 설명</span></span><span class="note">교재 p19는 "목적격 보어도 동격"이라고 써 있지만 강사가 정정 (9/21 3교시 0:22:16)</span></li>
+        <li>의문사 + to V = 명사절 ⑤ (what to do · <i class="k">why</i> ✕)</li>
+        <li>전치사 목적어 자리 to V <i class="k">✕</i> (단 but · except + to V는 됨) (9/28)</li>
+        <li>해석 : <i class="k">~하는 것</i> (은 · 을 · 이다)</li>
+      </ul></div>
+      <div class="card"><h3>형용사적</h3><ul>
+        <li>a city to live <i class="k">in</i> — 전치사 생략 ✕ (뒤가 불완전 = 형용사절①과 같은 원리)</li>
+        <li>be to : 예정 <i class="k">~할 예정</i> · 의무 <i class="k">~해야 한다</i> · 의도 <i class="k">~하려면</i> · 가능 <i class="k">~할 수 있다</i> · 운명 <i class="k">~할 운명</i> (세부 ↓)</li>
+        <li>be to는 "가끔" → 있구나 정도</li>
+        <li>be to 빨리 읽기 : <i class="k">will · can · should</i>로 바꿔 읽고, 안 맞으면 운명<span class="ex">We are to meet tomorrow. <span class="ko">= will</span>Nothing was to be seen in the park. <span class="ko">= can</span>If you are to be a lawyer, you must study hard. <span class="ko">= will (의도)</span></span><span class="note">이진희 12/10 2교시 46:01 · 운명은 거의 안 나옴</span></li>
+        <li>명사 + to V = <i class="k">~해야 할 · ~할</i><span class="ex">I have a lot of things to do. <span class="ko">해야 할 일이 많다</span>She didn't have the permission to go. <span class="ko">갈 허락을 못 받았다</span></span><span class="note">교재 p20</span></li><li>결심 · 시도 · 능력 명사 + <i class="k">to V</i> : decision · attempt · plan · effort · ability · desire<i class="gi" role="img" aria-label="중요"></i><span class="ex">her <b>decision to quit</b> / an <b>attempt to escape</b> (of escaping ✕)<span style="font-style:normal;opacity:.78"> → 그만두겠다는 결심 / 달아나려는 시도</span></span><span class="note">to V를 받던 동사(decide · attempt)가 명사로 바뀐 것.</span></li><li>the first · the last · the only + N + <i class="k">to V</i><span class="ex">She was <b>the first</b> woman <b>to win</b> the prize.<span style="font-style:normal;opacity:.78"> → 그 상을 받은 첫 여성</span></span></li>
+        <li>뒤가 불완전 → 앞 명사가 그 목적어<span class="ex">That is not your decision to make. <span class="ko">= the decision that you make · make의 목적어 = decision</span>Jeff is the one to call. <span class="ko">= the one that you call</span></span><span class="note">구문 p27 · 9/23 4교시 0:11:12 "하나씩 보면 재밌다, 처음만 막힘"</span></li>
+      </ul></div>
+    </section>
+
+    <section id="m02" class="frame" style="--c:var(--c-mix)" aria-label="부사적">
+      <div class="fh"><span class="name"><i class="br">부사적</i> 5</span><span class="gist">수식어 → 모르면 버려라</span></div>
+      <div class="tbl"><table>
+        <tr><th>용법</th><th>모양</th><th>해석</th></tr>
+        <tr><td>목적<i class="gi" role="img" aria-label="중요"></i></td><td><i class="k">in order to · so as to</i></td><td>~하기 위해<span class="ex">I got up early <b>so as not to</b> be late for school.<br>I turned on the radio <b>in order not to</b> hear his voice.<span class="ko">부정 not은 to 바로 앞 (교재 p22 · 9/28 1교시 0:36:19)</span></span></td></tr>
+        <tr><td>감정 원인</td><td>감정 형용사 + to V</td><td><i class="k">~해서</i><span class="ex">They were surprised to hear the news.<br>Nice to meet you. = (I feel) nice to meet you.<span class="ko">감정 형용사 뒤일 때만 이 용법 (9/28 1교시 0:37:48)</span></span></td></tr>
+        <tr><td>판단 근거</td><td>must · cannot be ~ to V</td><td><i class="k">~하다니</i><span class="ex">He must be angry to say that. <span class="ko">그런 말을 하다니 화난 게 틀림없다</span>He cannot be angry to say that. <span class="ko">그런 말을 하다니 화났을 리 없다</span>What a fool I was to have expected him to do better!<span class="ko">포인트 = 조동사 추측 강도 (must 틀림없다 · cannot ~일 리 없다) · 9/28 1교시 0:40:35</span></span></td></tr>
+        <tr id="j-tooto"><td>정도<i class="gi" role="img" aria-label="중요"></i></td><td><i class="k">too ~ to · enough to</i></td><td>너무 ~해서 못 / 충분히<span class="ex">She is smart enough to understand it. = She is so smart that she can understand it.<br>You are not old enough to go to school.<br>The students are not so naive as to think ~ <span class="ko">so ~ as to V = ~할 만큼 ~하다 · enough = 긍정 · too = 부정 뉘앙스 (9/28 1교시 0:44:56)</span></span></td></tr>
+        <tr id="j-onlyto"><td>결과</td><td>자V + to V · <i class="k">only to V</i></td><td>그 결과 / 결국 실패<span class="ex">She grew up to be a good teacher. <span class="ko">자라서 좋은 선생님이 되었다 (and)</span>They tried hard only to fail. <span class="ko">열심히 했지만 결국 실패했다 (but) · 무의지 동사 live · grow up · awake 뒤 · ⭐ "잊혀질 때쯤 또 나와"</span></span></td></tr>
+        <tr id="j-adjmod"><td>형용사 수식<i class="gi" role="img" aria-label="중요"></i></td><td>형 + to V · <i class="k">be likely · able · ready · eager · willing to V</i></td><td>~할 (것 같다) · ~하기에<span class="ex">You are less likely to miss the point. <span class="ko">요지를 놓칠 가능성이 낮다 · to V가 likely의 내용을 채움</span>This book is hard to read. <span class="ko">읽기 어렵다 · 난이형용사도 여기</span><span class="ko">감정 형용사 뒤면 위 '감정 원인'(~해서) · 나머지 형용사 뒤 = 형용사 수식 · 튜터 보강 → <a href="#j-adjto">아래 be + 형 + to V 표</a></span></span></td></tr>
+      </table></div>
+    </section>
+  </div>
+
+  <div class="sheet2">
+    <section id="j-uisang" class="frame" style="--c:var(--c-fut)" aria-label="의미상 주어">
+      <div class="fh"><span class="name"><i class="br">의미상</i> 주어</span><span class="gist">강사 트리 · 해석은 주어처럼</span></div>
+      <div class="card"><ul>
+        <li>알 수 있을 때 생략 : ① <i class="k">일반 주어</i> ② 문장 주어와 같음 ③ 문장 목적어와 같음(5형식)</li>
+        <li>모를 때 : <i class="k">for + 목적격</i> + to V</li>
+        <li><i class="k">인성 형용사</i>(kind · wise · foolish) → <i class="k">of</i> + 목적격<span class="ex">It is kind of you to help me.</span></li>
+        <li>구문 표기 &lt;for you to V&gt; — 라벨 없음</li>
+        <li>생략 · 표기 교재 예문<span class="ex">① 일반 주어 : It is wrong to cheat. · It is always a great pleasure to see you. <span class="ko">I · you가 문맥상 뻔해도 생략</span>② 문장 주어 : He wished to be loved by her.<br>③ 문장 목적어 : It allowed them to do what they want.<br>for : There was enough space for them to be. · It took 5 hours for me to complete the task.<br>of : It was adorable of you to do so.</span><span class="note">영어는 간결성을 중시 → 말 안 해도 알면 생략, 모르거나 강조할 때만 씀 (9/28 2교시 0:21:29)</span></li>
+        <li>⭐⭐ for · of 아닌 전치사 + N + to V도 의미상 주어<span class="ex">판서 : It be V SC <b>against N to V</b></span><span class="note">to V 앞 명사와 주술관계가 성립하면 의미상 주어 · be + 보어 뒤 against N to V 꼴이면 "빼박" · "밑줄이면 이런 문제가 나온다 · 이게 출제 포인트" (9/28 2교시 0:28:55–0:30:23)</span></li>
+      </ul></div>
+    </section>
+
+    <section id="m04" class="frame" style="--c:var(--c-wish)" aria-label="시제 태 원형">
+      <div class="fh"><span class="name"><i class="br">동사 성질</i> · 원형부정사</span><span class="gist">to have p.p. = 더 앞</span></div>
+      <div class="card"><ul>
+        <li>같은 때 &lt;to V&gt; │ 더 앞 &lt;<i class="k">to have p.p.</i>&gt; │ 수동 &lt;<i class="k">to be p.p.</i>&gt;<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">She seems to have been rich = It seems that she was rich</span></li><li>to V 뒤에 목적어가 <i class="k">없고</i> 앞 명사가 당하는 쪽이면 → <i class="k">to be p.p.</i><i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">The bridge is <b>to be built</b> next year. (to build ✕)<span style="font-style:normal;opacity:.78"> → 다리는 지어지는 쪽</span></span><span class="note">타동사인데 뒤가 비었나 보기 (분사의 p.p. 고르기와 같은 원리).</span></li><li>have yet to V = <i class="k">아직 ~ 못 했다</i><span class="ex">We <b>have yet to find</b> the answer.<span style="font-style:normal;opacity:.78"> → 아직 답을 못 찾았다</span></span><span class="note">not이 없어도 부정.</span></li>
+        <li id="j-tohave">준동사엔 현재완료가 없음 → to have p.p. = <i class="k">무조건 본동사보다 이전</i> · 이전 + 수동 = <i class="k">to have been p.p.</i> · 부정은 바로 앞 not<span class="ex">to have taught them English <span class="ko">(이전에) 그들에게 영어를 가르쳤던 것</span>for you not to have been taught English <span class="ko">네가 (이전에) 영어를 배우지 않았던 것</span></span><span class="note">이진희 12/10 2교시 28:47–31:41 · "보자마자 탁탁 대야 돼요"</span></li>
+        <li>의미상 주어 <i class="k">for</i> = <i class="k">범위</i> ("~에게 있어서 · ~치고")<span class="ex">It's hot for May. <span class="ko">5월치고 덥다</span>It is easy for me to speak English. <span class="ko">나에게 있어서 → 내가 영어를 말하는 것은 쉽다</span></span><span class="note">이진희 12/10 2교시 34:30–36:30</span></li>
+        <li>원형 자리 4 : 조동사 뒤 · <i class="k" data-ex="(to) V 둘 다 OK · O 있어도 없어도|Visitors can help protect the nature preserve.|방문객들은 자연 보호 구역을 보호하는 데 도움을 줄 수 있다.">help</i> 뒤 · 사역 <i class="k" data-ex="O가 ~하게 시키다 (강제)|She made me wait.|그녀는 나를 기다리게 했다.">make</i> · <i class="k" data-ex="O가 ~하게 하다 (부탁)|I had him call me.|나는 그에게 내게 전화하라고 했다.">have</i> · <i class="k" data-ex="O가 ~하게 두다 (허락)|Let me know.|알려 줘.">let</i> · 지각 <i class="k" data-ex="O가 ~하는 걸 보다|I saw her leave.|나는 그녀가 떠나는 걸 봤다.">see</i> · <i class="k" data-ex="O가 ~하는 걸 듣다|I heard him sing.|나는 그가 노래하는 걸 들었다.">hear</i> · <i class="k" data-ex="O가 ~하는 걸 느끼다|I felt something touch my arm.|뭔가 내 팔에 닿는 걸 느꼈다.">feel</i> · <i class="k" data-ex="O가 ~하는 걸 지켜보다|We watched the kids play.|우리는 아이들이 노는 걸 지켜봤다.">watch</i></li>
+        <li id="j-buhwal">수동이 되면 to 부활 : I was made <i class="k">to cook</i><i class="gi" role="img" aria-label="중요"></i></li>
+        <li>⭐ help는 형식이 두 개 : help <b>(to) V</b> = <i class="k">3형식</i> (O 없음 · to V 덩어리가 목적어) │ help <b>O (to) V</b> = <i class="k">5형식</i> 준사역<span class="ex">Visitors can help <b>protect</b> the nature preserve. <span class="ko">help 바로 뒤가 원형 → 3형식</span><br>Fruit and vegetables help <b>prevent</b> diseases. <span class="ko">이진희 필기노트 50번 예문</span><br>Visitors can help <b>us protect</b> the preserve. <span class="ko">help 뒤 명사 + 원형 → 5형식</span></span><span class="note">판별 = help 바로 뒤가 원형이면 3형식, 명사 + 원형이면 5형식 · "동사를 몇 형식 동사로 외우지 말 것" (이진희)</span></li>
+        <li>형태 6칸 (교재 p18) : 단순 to V · to be V-ing · to be p.p. │ 완료 to have p.p. · to have been V-ing · <i class="k">to have been p.p.</i><span class="ex">She seems to be doing her best. → She seems to have been doing her best.<br>She seems to be invited to the party. → She seems to have been invited to the party.<br>She seemed to have been rich. = It seemed that she <b>had been</b> rich. <span class="ko">본동사가 과거면 한 칸 더 앞 (과거완료)</span></span></li>
+        <li>희망 · 기대 동사 뒤 단순 to V = 사실상 <i class="k">미래</i><span class="ex">I want to buy a car. · I expect him to be a good person.</span><span class="note">want · hope · wish · expect (교재 p24 · 9/28 2교시 0:12:36)</span></li>
+        <li>원형부정사 교재 목록 전체<span class="ex">사역 : make · have · let · bid<br>지각 : feel · listen to · hear · watch · notice · spot · observe · see · perceive<br>I noticed the box move. · They made me cook for dinner.</span></li>
+        <li>독립부정사 <i class="k" data-ex="확실히 · 물론|To be sure, he is smart, but he is lazy.|물론 그는 똑똑하지만 게으르다.">to be sure</i> · <i class="k" data-ex="설상가상으로|To make matters worse, it began to rain.|설상가상으로 비가 오기 시작했다.">to make matters worse</i> · <i class="k" data-ex="말하자면|He is, so to speak, a walking dictionary.|그는 말하자면 걸어 다니는 사전이다.">so to speak</i> · <i class="k" data-ex="말할 필요도 없이|Needless to say, health comes first.|말할 필요도 없이 건강이 먼저다.">needless to say</i> → 논리 빈칸</li>
+        <li>독립부정사 교재 표 나머지<span class="ex">to say nothing of ~은 말할 것도 없고 · to begin with 첫째로 · to be specific 자세히 말하자면<br>To tell the truth, I hate him. · Strange to say, I find it fun to study.<br>To begin with, his words cannot be trusted. <span class="ko">To V + 콤마 = 연결사 (구문 p29)</span></span></li>
+      </ul></div>
+    </section>
+  </div>
+
+  <section id="m05" class="frame" style="--c:var(--c-solve)" aria-label="위치 해석표">
+    <div class="fh"><span class="name"><i class="br">위치</i> → 해석표</span><span class="gist">구문 28 · 독해용</span></div>
+    <div class="tbl"><table class="big">
+      <tr><th>모양</th><th>용법</th><th>해석</th></tr>
+      <tr><td>To V + ,</td><td>독립부정사 / 목적</td><td>~하기 위해<span class="ex">To begin with, his words cannot be trusted. (연결사)<br>To make it happen, we should first try it. (목적)</span></td></tr>
+      <tr><td>To V + 동사</td><td>주어</td><td><i class="k">~하는 것</i>은<span class="ex">To stay healthy takes effort. <span class="ko">동사 takes 앞에서 덩어리 닫기</span></span></td></tr>
+      <tr><td>타V + to V</td><td>목적어</td><td>~하는 것을<span class="ex">I decided to leave as soon as possible.</span></td></tr>
+      <tr><td>명사 + to V</td><td>형용사적 / 의지 명사면 동격</td><td><i class="k">~할</i> N<span class="ex">There were many animals to be protected. (보호받아야 할)<br>My New Year's resolution to lose weight didn't make a success. <span class="ko">resolution(의지 명사) = to lose weight → 동격</span></span></td></tr>
+      <tr><td>~ to V (문장 뒤)</td><td>부사적 : 목적 · 판단 · 감정</td><td>~하려고 · ~하다니 · ~해서<span class="ex">I used binoculars to see the star. (목적)<br>Jay cannot be a gentleman to do such a thing. (판단 근거)<br>I was happy to see you. (감정 원인)</span></td></tr>
+      <tr><td>~ only to V</td><td>결과</td><td>결국 ~하고 말았다<span class="ex">He worked really hard only to fail.</span></td></tr>
+    </table></div>
+  </section>
+
+  <div class="sheet2">
+    <section id="m06" class="frame" style="--c:var(--c-mix)" aria-label="구 절 바꾸기">
+      <div class="fh"><span class="name">구 ↔ <i class="br">절</i> 바꾸기</span><span class="gist">9/21 판서 "to V는 절로 바뀐다"</span></div>
+      <div class="card"><ul>
+        <li>명사적 → <i class="k">that절</i> · 의문사 + to V = 의문사 S <i class="k">should</i> V</li>
+        <li>형용사적 → <i class="k">형용사절</i> : a problem to be dealt with = a problem that should be dealt with</li>
+        <li>목적 → <i class="k">so that S can</i> · in order that · 부정 = <i class="k">so as not to · in order not to</i></li>
+        <li>정도 : too ~ to = so ~ that S <i class="k">can't</i> · enough to = so ~ that S <i class="k">can</i></li>
+        <li>시제 : She seems to have been rich = It seems that she <i class="k">was</i> rich</li>
+      </ul></div>
+    </section>
+
+    <section id="m07" class="frame" style="--c:var(--c-fut)" aria-label="to V 묶기">
+      <div class="fh"><span class="name">&lt;to V&gt; <i class="br">묶기</i></span><span class="gist">구문 9/23 · to V 안에도 형식이 그대로</span></div>
+      <div class="card"><ul>
+        <li>&lt;To be <i class="k">toC</i>&gt; · &lt;To study <i class="k">toO</i>&gt;</li>
+        <li>&lt;To teach <i class="k">toIO toDO</i>&gt; · &lt;To make <i class="k">toO toOC</i>&gt;</li>
+        <li>의미상 주어는 꺾쇠 <i class="k">안</i> : &lt;for me to attend the meeting&gt;</li>
+        <li>초반엔 과정을 다 써라, 안 쓰면 나중에 실수 (9/30)</li>
+      </ul></div>
+    </section>
+  </div>
+
+  <section id="m09" class="frame" style="--c:var(--c-time)" aria-label="수업 함정">
+      <div class="fh"><span class="name">수업에서 짚은 <i class="br">함정</i></span><span class="gist">9/28 · 9/30 · 10/5</span></div>
+      <div class="card"><ul>
+        <li>조동사와 동사 사이 <i class="k">수식어</i>가 끼면 원형을 놓침 → 밑줄 동사가 조동사 바로 뒤인지</li>
+        <li>사역 O + V = O가 <i class="k">하는</i> 관계 · O가 <i class="k">당하는</i> 관계면 p.p.</li>
+        <li>told me &lt;not to worry&gt; = <i class="k">5형식</i> (4형식 ✕) · must be taught &lt;to perform&gt; = 5형식 수동의 OC (9/30)</li>
+        <li>분리부정사 to + 부사 + V : 부사는 없다 치고 읽되 <i class="k">never 같은 부정부사</i>는 반드시</li>
+        <li>형용사적일 때만 to V의 주체가 <i class="k">꾸밈받는 명사</i>로 바뀔 수 있음</li>
+        <li>claims <i class="k">to have met</i> · is alleged <i class="k">to have been written</i> = 본동사보다 앞 (9/28 쉬는 시간)</li>
+        <li>would like 뒤 = <i class="k">to V만</i> (like는 둘 다) (9/14)</li>
+      </ul></div>
+    </section>
+
+  
+
+  <section id="m11" class="frame" style="--c:var(--ljh)" aria-label="추가 공부">
+    <div class="fh"><span class="name">기초반 교재 Part 4</span><span class="gist">다음 진도 미리보기 + 11/24 · 11/26 · 12/01 · 12/03 강조</span></div>
+    <div class="card" style="--c:var(--ljh)"><h3>추가 공부</h3><p class="ljh-sum">for N → not → to → have → been → p.p. 순서로 쌓는다.</p><ul>
+      <li class="ljh">형태 사다리 (교재 Part 4 첫 상자)<span class="ex">to teach them English <span class="ko">그들에게 영어를 가르치는 것</span>to be taught English <span class="ko">영어를 배우는 것 (수동)</span>to have taught them English <span class="ko">이전에 가르쳤던 것 (완료)</span>to have been taught English <span class="ko">이전에 배웠던 것 (완료 + 수동)</span>not to teach them English <span class="ko">가르치지 않는 것 (부정)</span>for James to teach them English <span class="ko">James가 가르치는 것 (의미상 주어)</span>for you not to be taught English <span class="ko">네가 배우지 않는 것</span>for children in poor countries not to have been taught English <span class="ko">빈곤국 아이들이 이전에 영어를 배우지 않았던 것</span></span><span class="note">순서 고정 : 의미상 주어(for N) → 부정(not) → to → 완료(have) → 수동(been / be) → p.p.</span></li>
+      <li class="ljh">⭐⭐ O + to V 동사 12 — "가성비 1위"<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">ask · allow · lead · tell · teach · cause · enable · advise · order · force · want · wish<br>This shape allows you <b>to turn</b> the kite quickly.</span><span class="note">교재 p19 목록(advise · allow · ask · expect · tell · want · enable · force · order)에 lead · teach · cause · wish가 더해짐 · 11/26 · 12/01 · 12/03 세 번 강조</span></li>
+      <li class="ljh">⭐ stop + Ving = 목적어 / stop + to V = ~하려고 (부사)<i class="gi" role="img" aria-label="중요"></i><span class="ex">stop smoking <span class="ko">담배를 끊다 (3형식)</span>stop to smoke <span class="ko">담배 피우려고 멈추다 (1형식 + 부사적 목적)</span></span><span class="note">"시험의 단골인데 많이 잘못 배워요 · 목적어 두 개가 아니라니까" (11/24 1교시 1:05)</span></li>
+      <li class="ljh">교재 Part 4 예문으로 용법 한 바퀴<span class="ex">To study English is fun. → It is fun to study English. (주어 · 가주어)<br>His plan is to go abroad this summer. (보어 = 동격)<br>I want to pass the exam. (목적어)<br>I bought some books to lend you. · I forgot something to do. (형용사적)<br>They are to meet tomorrow. (예정) · You are to finish it by noon. (의무) · She is never to be married. (운명) · No one was to be seen in the park. (가능) · If you are to become a lawyer, ~ (의도)<br>I worked hard to earn a lot of money. · He sang to please his friend. (목적)<br>I'm happy to meet you. · I was surprised to hear that ~ (감정 원인)</span><span class="note">교재 원문은 "on the park" — 보통 <b>in</b> the park</span></li>
+    </ul></div>
+  </section>
+
+<section id="m12" class="frame" style="--c:var(--c-wb)" aria-label="문제집에서 더"><div class="fh"><span class="name">문제집에서 더</span><span class="gist">고교영문법 3300제 114–119쪽 대조 · 한 장 · 조동사 한 장에 없던 것만 · 줄을 누르면 예문</span></div><div class="card"><ul><li>부사 · not 위치 하나로 뜻이 갈림<span class="ex">I agreed to <b>calmly</b> discuss the matter. <span class="ko">침착하게 의논하는 것에 동의했다</span>I <b>calmly</b> agreed to discuss the matter. <span class="ko">의논하는 것에 침착하게 동의했다</span>I told my kids <b>not</b> to worry. <span class="ko">걱정하지 말라고 말했다</span>I did <b>not</b> tell my kids to worry. <span class="ko">걱정하라고 말하지 않았다</span></span></li><li>cannot but + 원형 = ~하지 않을 수 없다<i class="gi" role="img" aria-label="중요"></i><span class="ex">I <b>cannot but</b> feel sorry for her. = I cannot help feeling sorry for her.</span><span class="note">원형부정사 관용 중 조동사 한 장에 없는 것 하나 (had better · would rather · may well · may as well은 조동사 한 장에 있음)</span></li><li>prove · turn out + to V (판명되다)<span class="ex">The rumor proved <b>to have been</b> false. = It proved that the rumor <b>had been</b> false.</span><span class="note">seem과 같은 틀 · that절이 한 시제 앞서면 to have p.p.</span></li><li>come · get · grow + to V = ~하게 되다<span class="ex">She <b>came to know</b> the truth. · You'll <b>get to like</b> it.</span></li><li>too ~ to ↔ so ~ that : 목적어 it을 쓰나 안 쓰나<span class="ex">The baggage is too heavy for you to lift. (lift <b>it</b> ✕)<br>= The baggage is so heavy that you can't lift <b>it</b>. (it 필수)</span><span class="note">to V 목적어가 문장 주어와 같으면 to V 뒤엔 안 씀 · that절로 바꾸면 다시 씀 (내신 빈출) · 난이형용사도 같은 원리</span></li></ul></div></section>
+  <section id="m13" class="frame" style="--c:var(--c-past)" aria-label="튜터 추가">
+    <div class="fh"><span class="name">튜터가 보기에 더 챙길 것</span><span class="gist">수업에서 따로 강조 안 함 · 편입 문법·독해에 자주 나오는 모양</span></div>
+    <div class="tbl"><table>
+      <tr><th>포인트</th><th>모양 · 예</th></tr>
+      <tr><td><b>가목적어 it</b></td><td>S + make · find · think + <i class="k">it</i> + 형/명 + to V<span class="ex">I found it hard to sleep. (found hard to sleep ✕)</span></td></tr>
+      <tr><td><b>대부정사</b></td><td>앞 동사 반복 대신 <i class="k">to</i>만<span class="ex">You can go if you want to.</span></td></tr>
+      <tr><td><b>It takes ~ to V</b></td><td>It takes (사람) <i class="k">시간</i> to V = ~하는 데 시간이 걸리다</td></tr>
+      <tr id="j-adjto"><td><b>be + 형 + to V</b></td><td>be <i class="k">likely · sure · certain · able · willing · reluctant</i> to V — 형용사 뒤 to V 고정</td></tr>
+      <tr><td><b>난이형용사</b></td><td>easy · hard · difficult · impossible + to V → 주어로 올라온 명사를 to V 뒤에 다시 쓰면 ✕<span class="ex">It is hard to please him. = He is hard to please. (please him ✕)</span></td></tr>
+      <tr><td><b>의문사 + to V</b></td><td>which + N + to V = 의문형용사라 명사와 나란히 (which book to read) — 9/21 강사</td></tr>
+    </table></div>
+  </section>
+
+  <details class="rest"><summary>덜 급한 칸 2개 (be to 세부 · 구문 EXERCISE 14 풀이)</summary>
+<section id="m08" class="frame" style="--c:var(--c-wish)" aria-label="be to 세부">
+      <div class="fh"><span class="name">be to <i class="br">세부</i></span><span class="gist">9/21 · "크게 안 나옴, 있구나 정도"</span></div>
+      <div class="card"><ul>
+        <li>예정 = <i class="k">사람이 조정 가능한 일</i>에만</li>
+        <li>의무 = <i class="k">must</i>로 · 의도 = <i class="k">intend to</i>로 바꿔 보기 (주로 if절)</li>
+        <li>가능 = <i class="k">can</i>으로 · 부정 + 수동이 보통<span class="ex">Not a soul was to be seen. 한 사람도 안 보였다</span></li>
+        <li>운명 = <i class="k">never</i>와 가장 많이 · still to come = yet to come</li>
+        <li>교재 예문 더<span class="ex">They are to be married next month. (예정)<br>Not a soul was to be seen on the street. (가능)<br>The worst is still to come. (운명 · 최악은 아직 오지 않았다)<br>The letter was to announce their engagement. (의도)<br>At the end of the course, all students are to take the test. (의무)</span></li>
+      </ul></div>
+    </section>
+<section id="m10" class="frame" style="--c:var(--c-time)" aria-label="구문 EXERCISE">
+    <div class="fh"><span class="name">구문 EXERCISE <i class="br">14</i></span><span class="gist">구문 p30 · 9/30 1교시 강사 풀이 · 줄을 누르면 풀이</span></div>
+    <div class="tbl"><table class="big">
+      <tr><th>#</th><th>문장</th><th>판정</th></tr>
+      <tr><td>01</td><td>It was too dark to see anything.</td><td>정도 (too ~ to)<span class="ex">to see anything은 수식 → 괄호로 닫고 It was dark부터 · "너무 어두워서 아무것도 볼 수 없었다"</span></td></tr>
+      <tr><td>02</td><td>My teacher told me not to worry about that.</td><td><b>5형식</b> (O + not to V)<span class="ex">4형식처럼 보여도 me–worry가 주술관계 → 5형식 · not은 to 바로 앞</span></td></tr>
+      <tr><td>03</td><td>I'd be glad to go there with you.</td><td>감정 원인<span class="ex">glad(감정 형용사) + to V = "~해서" · "같이 가게 되면 기쁘겠다"</span></td></tr>
+      <tr><td>04</td><td>The capacity to store information has increased greatly.</td><td>형용사적 (명사 수식)<span class="ex">첫 명사 capacity = 주어 · &lt;to store information&gt; 괄호 · 본동사 has increased (increase는 자 · 타 둘 다)</span></td></tr>
+      <tr><td>05</td><td>We watched the full moon rise yesterday.</td><td>5형식 · 지각 + O + 원형<span class="ex">moon–rise 주술관계 · "보름달이 뜨는 것을 봤다"</span></td></tr>
+      <tr><td>06</td><td>Fire fighters arrived too late to save the kids in the house.</td><td>정도 (too ~ to)<span class="ex">"너무 늦게 도착해서 아이들을 구하지 못했다" — 부정 뉘앙스</span></td></tr>
+      <tr><td>07</td><td>The car was small enough to enter the narrow road.</td><td>정도 (enough to)<span class="ex">"좁은 길에 들어갈 만큼 충분히 작았다" — 긍정</span></td></tr>
+      <tr><td>08</td><td>To have class early in the morning is so painful to me.</td><td>명사적 · 주어<span class="ex">&lt;To have class early in the morning&gt;을 동사 is 앞에서 닫기 · 단수</span></td></tr>
+      <tr><td>09</td><td>Sometimes the only way to get what you want is to take active control.</td><td>형용사적 + 보어 to V<span class="ex">the only way &lt;to get (what you want)&gt; / is / &lt;to take active control&gt; · what절 = to get의 목적어 (명사절②)</span></td></tr>
+      <tr><td>10</td><td>She saw the children take a walk around the lake with their parents.</td><td>5형식 · 지각<span class="ex">saw가 3형식인지 5형식인지는 <b>뒤 성분</b>으로 판단 · children–take 주술 → 5형식 (동사 외우지 말 것 · 0:26:08)</span></td></tr>
+      <tr><td>11</td><td>To understand the true meaning of love, you should love yourself first.</td><td>목적 (To V + 콤마)<span class="ex">위치 해석표 첫 줄 · "사랑의 참뜻을 이해하려면"</span></td></tr>
+      <tr><td>12</td><td>Children must be taught to perform good deeds for their own sake.</td><td>5형식 수동의 OC<span class="ex">teach children to perform → 수동 · 판서는 OC · "스스로를 위해 선행을 하도록 배워야 한다"</span></td></tr>
+      <tr><td>13</td><td>The students are not so naive as to think that what we said are all true.</td><td>정도 (so ~ as to)<span class="ex">not so ~ as to V = ~할 만큼 ~하지는 않다 · what we said <b>are</b> → 강사 "비문" (what절 주어는 단수 → is)</span></td></tr>
+      <tr><td>14</td><td>To make plans for the future, the brain must have an ability to take ~ and reconfigure in a way.</td><td>목적 + 형용사적<span class="ex">ability &lt;to take ~ and (to) reconfigure&gt; · and 뒤 to 생략 병렬</span></td></tr>
+    </table></div>
+  </section>
+  </details>
+
+  <section class="signals" aria-label="시험 신호">
+    <h2>⭐ 시험 신호 12</h2>
+    <ol>
+      <li>only to = but (결과) — 또 나온다</li>
+      <li>against N + to V — N–V 주술이면 의미상 주어</li>
+      <li>too ~ to / enough to 어순 빈칸 (세종 · 단대)</li>
+      <li>인성 형용사 앞 for → of</li>
+      <li>미래지향 동사 + V-ing → to V</li>
+      <li>사역·지각 + O + to V → 원형 / 수동이면 to</li>
+      <li>a city to live (in 빠짐)</li>
+      <li>시간 차이 → to have p.p.</li>
+      <li>조동사 + 수식어 + 동사 → 원형인지</li>
+      <li>전치사 + to V ✕</li>
+      <li>부정 not은 to 바로 앞 (in order not to · so as not to)</li>
+      <li>tell · ask · want + O + not to V = 5형식 (4형식 ✕)</li>
+    </ol>
+  </section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거: 문법 18–26 · 구문 27–30 (교재 원본 대조) · 9/21 3교시 · 9/23 4교시 · 9/28 1–2교시 · 9/30 1교시 · 10/5 · 10/7 강사 판서·자막 · 초록 = 이진희 기초반. 회색 칸 = 고교영문법 3300제 대조. ⭐ = 강사가 "나온다 · 출제됨"이라고 한 것. 강사 말은 자막 기준이라 표현이 조금 다를 수 있음. 12/25에 김영 기출 1단계 6장 · 이진희 교재 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('m3-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('m3-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  if (el.dataset.ex){ b.dataset.ex = el.dataset.ex; b.classList.add('vx'); }
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '✍ 칠판판 명사적 S · O · C 줄',
+  '✍ 형용사적 한정 / 서술(be to 5)',
+  '✍ 부사적 5 (목적 · 판단 · 감정 · 정도 · 결과)',
+  '✍ 의미상 주어 생략 3 / 표기 2',
+  '✍ 시제 · 태 (to have p.p. · to be p.p.)',
+  '원형부정사 자리 4 (조동사 · help · 사역 · 지각) + 수동 to 부활',
+  '목적어 to V 고르는 기준 (미래지향)',
+  'for vs of (인성 형용사)',
+  '위치 해석표 5줄',
+  'only to = but',
+  '형태 6칸 (진행 · 완료 · 수동 · 완료수동)',
+  '구문 EXERCISE 14 판정 (특히 02 · 10 · 12 · 13)'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+// 동사 누르면 예문 (뜻 · 예문 · 해석)
+let vxSkip = false;
+document.addEventListener('click', e => { const b = e.target.closest('.blank'); vxSkip = !!(b && b.classList.contains('hid')); }, true);
+function vxClear(){ document.querySelectorAll('.vex, .vexrow').forEach(x => x.remove()); document.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on')); }
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', vxClear));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.blank.vx');
+  if (!b || vxSkip) return;
+  let host = b.closest('li, tr');
+  if (!host) return;
+  // 칠판판 표 안이면 표 아래에 설명 칸 하나 (표가 가로로 길어서)
+  if (host.tagName === 'TR' && host.closest('.board')) host = host.closest('.tbl');
+  const isRow = host.tagName === 'TR';
+  let box = isRow ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vexrow') ? host.nextElementSibling : null)
+                  : host.classList.contains('tbl') ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vex') ? host.nextElementSibling : null)
+                  : host.querySelector(':scope > .vex');
+  if (box && box.dataset.for === b.dataset.id){ box.remove(); b.classList.remove('on'); return; }
+  host.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on'));
+  if (!box){
+    if (isRow){ box = document.createElement('tr'); box.className = 'vexrow'; const td = document.createElement('td'); td.colSpan = host.children.length; box.appendChild(td); host.after(box); }
+    else { box = document.createElement('div'); box.className = 'vex'; if (host.classList.contains('tbl')) host.after(box); else host.appendChild(box); }
+  }
+  const t = isRow ? box.firstChild : box;
+  const [m, en, ko] = b.dataset.ex.split('|');
+  t.innerHTML = '<span class="vw"></span> <span class="vm"></span><span class="ve"></span><span class="vk"></span>';
+  t.querySelector('.vw').textContent = b.dataset.answer;
+  t.querySelector('.vm').textContent = m || '';
+  t.querySelector('.ve').textContent = en || '';
+  t.querySelector('.vk').textContent = ko || '';
+  box.dataset.for = b.dataset.id; b.classList.add('on');
+});
+// 풀이 버튼 (추가 설명 + 예문)
+function moTarget(btn){ return btn.parentElement.tagName === 'H3' ? btn.parentElement.nextElementSibling : btn.nextElementSibling; }
+document.querySelectorAll('button.mo').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const t = moTarget(btn); if (!t || !t.classList.contains('more')) return;
+  t.hidden = !t.hidden; btn.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); btn.classList.toggle('on', !t.hidden);
+}));
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', () => {
+  document.querySelectorAll('.more').forEach(m => m.hidden = true);
+  document.querySelectorAll('button.mo').forEach(b => { b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
+}));
+
+apply();
+})();
+// 줄 누르면 아래 설명·예문 열기
+(function(){
+  const mk = () => { const t = document.createElement('span'); t.className = 'tg'; t.textContent = '▸'; t.setAttribute('aria-hidden','true'); return t; };
+  document.querySelectorAll('.frame li').forEach(li => {
+    const ex = [...li.children].filter(c => c.classList.contains('ex') || c.classList.contains('note'));
+    if (!ex.length) return;
+    li.classList.add('fx'); li.insertBefore(mk(), ex[0]);
+  });
+  document.querySelectorAll('.frame tr').forEach(tr => {
+    if (!tr.querySelector('.ex')) return;
+    tr.classList.add('fx'); const td = tr.querySelector('td'); if (td) td.appendChild(mk());
+  });
+  let skip = false;
+  document.addEventListener('click', e => { skip = !!e.target.closest('.blank, .vex, .vexrow, button, a'); }, true);
+  document.addEventListener('click', e => {
+    if (skip) return;
+    const host = e.target.closest('.frame li.fx, .frame tr.fx');
+    if (!host || e.target.closest('.ex')) return;
+    host.classList.toggle('open');
+  });
+})();
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문장형식 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+
+:root{}
+.ex.note{font-style:normal;color:var(--mute)}
+.ex.note b{color:var(--ink)}
+.lad{display:grid;gap:4px}
+.blank.vx:not(.hid){cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
+.blank.vx.on{background:color-mix(in srgb,var(--line) 22%,transparent);border-radius:4px}
+.vex{display:block;margin:5px 0 2px;padding:5px 9px;border-left:2px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400}
+.vexrow td{color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400;padding:5px 9px;border-left:2px solid var(--line)}
+.vex .vw,.vexrow .vw{font-weight:600}
+.vex .ve,.vexrow .ve{display:block;font-style:italic}
+.vex .vk,.vexrow .vk{display:block;font-size:12px}
+.board .vex,.board .vexrow td{color:var(--chalk-dim);border-left-color:var(--chalk-dim);font-family:var(--f-body)}
+.board .vex .vw,.board .vexrow .vw{color:#fff}
+.board .blank.vx:not(.hid){text-decoration-color:var(--chalk-dim)}
+.board .blank.vx.on{background:rgba(255,255,255,.12)}
+.board .vexrow td{white-space:normal}
+.board .vex{font-size:13px;line-height:1.55;margin:0}
+button.mo{font:inherit;font-size:11.5px;font-weight:500;color:var(--mute);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:4px;cursor:pointer;vertical-align:2px;line-height:1.6}
+button.mo.on{background:color-mix(in srgb,var(--line) 22%,transparent)}
+h3 button.mo{font-family:var(--f-body)}
+.more{display:block;margin:6px 0 4px;padding:6px 10px;border-left:2px solid var(--line);color:var(--mute);font-size:12.8px;line-height:1.6;font-weight:400;font-family:var(--f-body)}
+.more[hidden]{display:none}
+.more b{color:var(--ink);font-weight:600}
+.more .me{display:block;margin:4px 0;font-style:italic}
+.board tr.sub.folded{display:none}
+.board button.fold{font:inherit;font-size:13px;color:var(--chalk-dim);background:transparent;border:1px solid var(--chalk-dim);border-radius:6px;padding:0 6px;margin-left:6px;cursor:pointer;line-height:1.4;vertical-align:2px}
+.frame li.fx>.ex,.frame tr.fx .ex{display:none}
+.frame li.fx.open>.ex,.frame tr.fx.open .ex{display:block}
+.frame h3.fx.open+p.ex.note{display:block}
+.frame li.fx,.frame tr.fx,.frame h3.fx{cursor:pointer}
+.frame .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.frame .open>.tg,.frame tr.open .tg,.frame h3.open .tg{transform:rotate(90deg)}
+#page.hide-ex .frame li.fx.open>.ex,#page.hide-ex .frame tr.fx.open .ex,#page.hide-ex .frame h3.fx.open+p.ex.note{display:none}
+.frame .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px;font-style:normal}
+.frame .note b{color:var(--ink)}
+.frame p.note{margin:0 0 6px}
+.frame li.fx>.note,.frame h3.fx+p.note{display:none}
+.frame li.fx.open>.note{display:block}
+.frame h3.fx.open+p.note{display:block}
+
+/* 추가 공부 (초록 = 12월 수업) */
+:root{--ljh:#1c7a44}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ljh:#7fd39b}}
+:root[data-theme="dark"]{--ljh:#7fd39b}
+.ljh-sum{margin:0;font-family:var(--f-pen);font-size:22px;line-height:1.25;color:var(--ljh)}
+li.ljh::marker{color:var(--ljh)}
+/* 해석 줄바꿈 */
+.ex .ko{display:block;font-style:normal;color:var(--ink);opacity:.82;margin:0 0 4px}
+li.ljh{border-left:2px solid var(--ljh);padding-left:6px;margin-left:-8px}
+
+/* 문제집 대조 칸 */
+:root{--c-wb:#4a5a78}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-wb:#9fb0d0}}
+:root[data-theme="dark"]{--c-wb:#9fb0d0}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 4–11 · 구문 6–16 · 9/7–9/16 강사 설명 반영</div>
+    <h1>문장형식 한 장</h1>
+    <p class="rule">동사가 뒤에 뭘 데려오나만 보면 형식이 나와. 형식은 외우지 말고 뒤 구성으로. <small>강사 설명 요약 · 9/7 · 9/30</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (동사 도식)</span>
+      <span class="st"><b>1</b>4규칙</span>
+      <span class="st"><b>2</b>자동사 1 · 2</span>
+      <span class="st"><b>3</b>타동사 3 + O 뒤 전치사</span>
+      <span class="st"><b>4</b>4 → 3형식</span>
+      <span class="st"><b>5</b>5형식 OC</span>
+      <span class="st"><b>6</b>형식 판정</span>
+      <span class="st"><b>7</b>해석 · 동사 찾기</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">강사 칠판 그대로 · 9/14 1교시 0:31:30 동사 도식 + 5형식 판 · 이것만 손으로 쓸 수 있으면 통과</span></div>
+    <div class="tbl"><table class="bt foldable">
+      <tr class="axis"><td></td><td>구조</td><td>해석 틀</td><td>동사</td><td>여기에 오는 것</td></tr>
+      <tr><td><i class="br">1형식</i></td><td>S + V</td><td>S가 <i class="k">V하다</i></td><td><i class="k" data-ex="완전자동사 = 뒤에 아무것도 없어도 문장이 끝나는 동사 (S + V)|Birds fly. / The sun rises.|목적어 ✕ → 수동태 ✕ · 뒤에 붙는 건 전부 수식어">완전자V</i></td><td><i class="k" data-ex="나타나다 · 사라지다 류|appear · disappear · emerge · arise — A problem arose.|강사: 1형식 동사는 외우지 말고 의미로 묶기 · was appeared ✕">출현</i> · <i class="k" data-ex="있다 · 없다 류|exist · be(있다) · remain — Ghosts don&#x27;t exist.|There is ~ 도 존재의 be · 수동 ✕">존재</i> · <i class="k" data-ex="일어나다 류|happen · occur · take place · break out — The war broke out.|was happened ✕ · was broken out ✕ — &quot;안 내는 학교 없다&quot;">발생</i> · <i class="k" data-ex="살다 류|live · dwell · reside (in) — He lives in Seoul.|강사 판서 9/14에 같이 있음">거주</i> · <i class="k" data-ex="가다 · 오다 · 떠나다 · 도착하다|go · come · leave · arrive · return — I leave tomorrow.|강사: 이 용어는 시제·부사에서 또 나옴 → 왕래발착 + 미래 어구 = 현재형이 미래 대신">왕래발착</i> · 수동 ✕</td></tr>
+      <tr><td><i class="br">2형식</i></td><td>S + V + <i class="k">SC</i></td><td>S는 <i class="k">SC이다 · SC가 되다</i></td><td><i class="k" data-ex="불완전자동사 = 뒤에 보어(SC)가 있어야 완성되는 동사|He became a doctor. / She looks happy.|SC를 빼면 말이 안 됨 (He became. ✕)">불완전자V</i></td><td>SC = ① <i class="k" data-ex="명사 보어 = 주어와 같은 대상 (S = SC)|He is a teacher. → He = a teacher|해석 &quot;S는 SC이다&quot;">n(동격)</i> ② <i class="k" data-ex="형용사 보어 = 주어의 성질 · 상태|She is kind. / It smells good.|부사 ✕ (kindly ✕ · well ✕) · 논리 빈칸 = 주어 성질에 맞는 형용사">a(성질)</i> · 부사 ✕</td></tr>
+      <tr class="sub"><td></td><td colspan="4">↘ 2V = be · <i class="k" data-ex="~이 되다|become · turn · go · grow · get — It got dark.|go는 주로 나쁜 쪽 (go bad · go wrong)">변화</i> · <i class="k" data-ex="계속 ~이다|stay · remain · keep — Keep calm.|be와 같은 상태 동사">유지</i> · <i class="k" data-ex="~하게 보이다 · 들리다 · 느껴지다 · 냄새 · 맛|look · sound · feel · smell · taste — It tastes sweet.|뒤에 형용사만 (sweetly ✕) · 명사면 like N">감각</i> · <i class="k" data-ex="~로 판명되다 · 드러나다|prove · turn out (+ to be) — It proved (to be) true.|결과가 밝혀짐">판단</i> · <i class="k" data-ex="~인 것 같다 · ~처럼 보이다|seem · appear (+ to V) — He seems tired.|It seems that ~ 으로도 씀">외견</i> · 감각V + a / <i class="k" data-ex="감각동사 뒤에 명사가 오면 like가 필요|It sounds like a good plan. (sounds a good plan ✕)|like / alike 구분 — like 뒤엔 명사">like n</i></td></tr>
+      <tr><td><i class="br">3형식</i></td><td>S + V + <i class="k">O</i></td><td>S가 <i class="k">O를 V하다</i></td><td><i class="k" data-ex="완전타동사 = 목적어 하나로 완성되는 동사 (S + V + O)|I love her. / He wants to go.|O 자리 = 명사 · 준V · 재귀대명사 · that절">완전타V</i></td><td>O = <i class="k" data-ex="목적어 자리에 &lt;to V&gt; 또는 &lt;Ving&gt;|I want to go. / I enjoy swimming.|어느 쪽인지 = 미래·의지면 to V · 과거·사실이면 Ving (부정사·동명사 장)">준V</i> · <i class="k" data-ex="-self / -selves · 주어와 목적어가 같은 사람일 때|She loves herself. (her = 다른 사람)|강사 &quot;실제로 굉장히 많이 나온다&quot; · 강조용법(직접 · 스스로)은 빼도 되는 수식어">재귀대명사</i> · <i class="k" data-ex="목적어 자리의 that + 완전문 = 명사절①|I think (that) he is right.|think · believe · say · know 같은 인지 · 발화 동사 뒤 · that 생략 가능">that절</i></td></tr>
+      <tr class="sub"><td></td><td colspan="4">↘ O + 전 : <i class="k" data-ex="방해 · 금지 : O가 ~하지 못하게|prevent · keep · stop · prohibit — The rain prevented us from going out.|from 뒤 V-ing · from 자리에 against 등 → 오류">from</i>(방해·금지) · <i class="k" data-ex="분리 · 제거 · 박탈 (+ 알림 · 상기)|rob · deprive · inform · remind — He robbed her of her bag.|rob 사람 of 물건 (rob her bag ✕)">of</i>(분리·제거·박탈) · <i class="k" data-ex="칭찬 · 감사 · 처벌 · 비난의 이유|thank · praise · punish · blame — Thank you for coming.|for 뒤 = 이유">for</i>(칭찬·감사·처벌·비난) · <i class="k" data-ex="책임 · 탓 · 덕분으로 돌리기|attribute · owe — He attributed his success to luck.|A를 B 탓(덕)으로">to</i>(책임·탓) · <i class="k" data-ex="공급 · 대체|provide · supply · replace — They provided us with food.|provide 사람 with 물건 = provide 물건 for 사람">with</i>(공급·대체)</td></tr>
+      <tr><td><i class="br">4형식</i></td><td>S + V + <i class="k">IO + DO</i></td><td>S가 <i class="k">IO에게 DO를</i> V하다</td><td><i class="k" data-ex="수여동사 = 목적어 두 개(IO 사람 + DO 물건)를 받는 &quot;주다&quot; 류|She gave me a book.|3형식으로 바꾸면 IO 앞에 to · for · of">수여V</i></td><td>→ 3형식 S V DO [<i class="k">to · for · of</i> + IO]</td></tr>
+      <tr><td><i class="br">5형식</i></td><td>S + V + <i class="k">O + OC</i></td><td>S가 <i class="k">O가 OC하게</i> V하다 · 명사 OC = O를 <i class="k">OC라고</i></td><td><i class="k" data-ex="불완전타동사 = 목적어 + 목적격보어(OC)가 있어야 완성|They made him happy. / I saw him cross the road.|OC를 빼면 뜻이 달라지거나 안 됨">불완전타V</i></td><td>OC에 준V → <i class="k" data-ex="OC가 O를 설명 → O를 주어처럼, OC를 동사처럼 읽으면 됨 (주술관계)|I saw him cross the road. → he crossed|해석 &quot;O가 OC하게 · 하도록&quot; · 이 관계로 능동 원형 / 수동 p.p. 고름">O–OC = S–V</i></td></tr>
+      <tr class="sub"><td></td><td colspan="4">↘ 사역·지각 OC : 능동 <i class="k">(to)V</i> / <i class="k">V-ing</i>(지각) · 수동 <i class="k">p.p.</i></td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* 판정 = <i class="k">동사 뒤</i>만 : 없음 1 · 주어 설명 2 · 을/를 3 · 에게+을/를 4 · O + O 설명 5</li>
+      <li>* 명사 = 주·목·보 <i class="k">3곳</i> · 형용사 = 보·수식 <i class="k">2곳</i> · 부사 = 수식 <i class="k">1곳</i></li>
+      <li>* get = <i class="k">to V</i> (원형 ✕) · help = <i class="k">(to) V</i></li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li><i class="k">보어 자리 부사</i> = 오류 — "생각보다 잘 틀려요" <small>— 9/7 · 10/26</small></li>
+        <li>문법 최다 출제 = <i class="k">동사 자리 ↔ 준동사</i> <small>— 9/9 · 10/28</small></li>
+        <li>think of / regard O as N → is thought of <i class="k">as</i> (as 빠짐 함정) <small>— 9/16 · 9/21</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="4규칙">
+    <h3>문장형식 4규칙 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 6 · 9/7 · 9/14 강사</small></h3>
+    <span class="r"><b>①</b> 형식은 동사 <i class="k">뒤 모양</i>으로 — 한국어 해석 ✕ <span class="ex" style="display:inline">make = 3 · 4 · 5형식 다 됨</span></span>
+    <span class="r"><b>②</b> 자동사 = 목적어 ✕ → <i class="k">수동 ✕</i></span>
+    <span class="r"><b>③</b> 보어 자리 <i class="k">부사 ✕</i> (수식어 부사는 OK)</span>
+    <span class="r"><b>④</b> 5형식 O–OC = <i class="k">주술관계</i></span>
+  </section>
+
+  <div class="root-pill">문장형식</div>
+
+
+
+  <div class="sheet2">
+    <section id="m01" class="frame" style="--c:var(--c-past)" aria-label="자동사">
+      <div class="fh"><span class="name"><i class="br">자동사</i> 1 · 2형식</span><span class="gist">목적어 ✕ · 수동 ✕</span></div>
+      <div class="card">
+        <h3>1형식 <small>칠판 5묶음 · 동사를 누르면 예문</small></h3><p class="note">1형식 = S + V로 문장이 끝남. 뒤에 붙는 건 전부 <b>수식어</b>(부사 · 전명구) → 괄호 치고 지우면 S V만 남는다. 목적어가 없으니 <b>수동태 ✕</b>.<br>교재 7 : 1형식 대표 = <b>출현 · 존재 · 발생 · 거주 · 왕래발착</b> (강사 9/14 칠판 순서 · 교재 7은 거주 빼고 넷) → 전부 저절로 일어나는 일이라 누가 당하는 게 아님 → 수동 ✕<br>시험 : 1형식 동사를 be p.p.로 바꿔 놓고 고르기 → was happened ✕ · was occurred ✕ · was disappeared ✕</p>
+        <ul>
+          <li>출현 · 소멸 <i class="k" data-ex="나타나다|A rainbow appeared after the rain.|비 온 뒤 무지개가 나타났다.">appear</i> · <i class="k" data-ex="나타나다 · 드러나다|New problems emerged during the test.|시험 중에 새 문제들이 드러났다.">emerge</i> · <i class="k" data-ex="생기다 · 발생하다|A problem arose.|문제가 생겼다.">arise</i> · <i class="k" data-ex="사라지다|The cat disappeared into the dark.|고양이가 어둠 속으로 사라졌다.">disappear</i> · <i class="k" data-ex="사라지다|The ship vanished at sea.|그 배는 바다에서 사라졌다.">vanish</i><span class="note">없던 것이 <b>나타남</b> / 있던 것이 <b>없어짐</b>. He disappeared. (교재 7) · was disappeared ✕. arise는 교재 11 rise / arise / raise 짝에도 나옴.</span></li>
+          <li>존재 <i class="k" data-ex="존재하다|Ghosts don&#x27;t exist.|유령은 존재하지 않는다.">exist</i> · <i class="k" data-ex="있다 · 존재하다 (1형식)|The book is on the desk. / To be or not to be.|책은 책상 위에 있다. / 사느냐 죽느냐.">be</i> · <i class="k" data-ex="남아 있다 (1형식)|Some problems remain.|몇 가지 문제가 남아 있다.">remain</i> · There be<span class="note"><b>있음</b>. remain은 "남아 있다"면 1형식, + 형용사(remain calm)면 2형식 유지. be가 "있다 · 존재하다"면 1형식 : The book <b>is</b> on the desk. (on the desk는 수식어) · 강사 9/7 판서 "존재의 beV" : To be(1V) or not to be(1V) · I think; therefore, I am(1V).<br>be 뒤에 형용사 · 명사(~이다)가 오면 2형식 : The book <b>is</b> red.<br>There are many people. (교재 7) → 동사 수는 뒤 주어에 맞춤.</span></li>
+          <li>발생 <i class="k" data-ex="일어나다|What happened last night?|어젯밤 무슨 일이 있었니?">happen</i> · <i class="k" data-ex="발생하다 · (생각이) 떠오르다|The accident occurred at noon.|사고는 정오에 발생했다.">occur</i> · <i class="k" data-ex="일어나다 · 개최되다|The meeting takes place every Monday.|회의는 매주 월요일에 열린다. (was taken place ✕)">take place</i> · <i class="k" data-ex="(전쟁 · 화재가) 일어나다|A fire broke out last night.|어젯밤 화재가 발생했다.">break out</i><i class="gi hi" role="img" aria-label="꼭"></i><span class="note">일이 <b>일어남</b>. 시험 단골 : was happened ✕ · was occurred ✕ · was taken place ✕ · was broken out ✕ — "안 내는 학교 없다"<br>take place는 계획된 행사 · 일정에 주로 (회의 · 결혼식), happen · occur는 우연한 일에 주로</span></li>
+          <li>거주 <i class="k" data-ex="살다|They live in Seoul.|그들은 서울에 산다.">live</i> · <i class="k" data-ex="거주하다 (격식)|He resides in Canada.|그는 캐나다에 거주한다.">reside</i> · <i class="k" data-ex="살다 · 머물다 (문어)|People once dwelt in caves.|사람들은 한때 동굴에 살았다.">dwell</i> · <i class="k" data-ex="머물다 (1형식)|We stayed at a hotel.|우리는 호텔에 머물렀다.">stay</i><span class="note"><b>어딘가에 삶 · 머묾</b>. 뒤에 장소 전명구가 붙어도 수식어라 1형식. stay는 + 형용사면 2형식(stay calm).</span></li>
+          <li>왕래발착 <i class="k" data-ex="떠나다 (leave for + 목적지)|She leaves for Seoul this evening.|그녀는 오늘 저녁 서울로 떠난다.">leave</i> · <i class="k" data-ex="도착하다 (arrive in / at)|The train arrived at the station.|기차가 역에 도착했다.">arrive</i> · <i class="k" data-ex="오다|Spring has come.|봄이 왔다.">come</i> · <i class="k" data-ex="가다|He went to school.|그는 학교에 갔다.">go</i> · <i class="k" data-ex="돌아오다 · 돌아가다|He returned home late.|그는 늦게 집에 돌아왔다.">return</i><span class="note">오고 가고 떠나고 도착함. 왕래발착 동사는 현재형으로 가까운 미래도 나타냄(She leaves for Seoul this evening.).</span></li>
+          <li class="ljh">leave <b>for</b> 장소 ↔ leave 장소<span class="ex">She left <b>for</b> Seoul. <span class="ko">→ 서울을 향해 떠났다</span>She left Seoul. <span class="ko">→ 서울을 떠났다 (벗어났다)</span></span><span class="note">for 하나로 방향이 반대가 됨 · 은근히 중요</span></li>
+          <li>뜻 주의 : matter <i class="k">중요하다</i> · count <i class="k">중요하다</i> · work <i class="k">효과 있다</i> · last <i class="k">지속되다</i> · do <i class="k">충분하다</i> · pay <i class="k">이익이 되다</i><span class="note">평소 뜻과 다른 1형식 뜻. 뒤에 목적어 없이 혼자 쓰임.<br>교재 7 : It doesn't matter. (상관없다) / That is not how it works. (그렇게 되는 게 아니다) / Nothing lasts forever. (영원한 건 없다) · This will do. (이거면 충분해) · Crime doesn't pay. (범죄는 이득이 안 된다)</span></li>
+          <li>유도부사 There / 장소 부사 문두 → <i class="k">V + S 도치</i><span class="ex">There are many books. / Here comes the bus.</span><span class="note">There / Here나 장소 부사구가 문장 맨 앞 → 동사가 주어 앞으로(도치). <b>동사 수는 뒤에 오는 주어</b>에 맞춘다. 단 주어가 대명사면 도치 ✕.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>자동사 + <i class="k">전치사 필수</i><i class="gi" role="img" aria-label="중요"></i> <small>교재 8 · 해석상 타동사 같지만 자동사</small></h3><p class="note">자동사라 목적어를 바로 못 받음 → 전치사가 다리. 시험은 전치사를 빼거나 다른 걸로 바꿔 냄. <b>object to</b>의 to는 전치사라 뒤에 <b>Ving</b>.<br>교재 8 표의 reply for는 표준 표현이 reply to.</p>
+        <ul>
+          <li>말하기 · 반응 <i class="k" data-ex="~에게 말하다 / ~에 대해 말하다|I spoke to the girl next to me.|나는 옆에 있는 여자아이에게 말을 걸었다.">speak to / about</i> · <i class="k" data-ex="~와 이야기하다 / ~에 대해 이야기하다|Can I talk to you about the plan?|그 계획에 대해 너랑 얘기할 수 있을까?">talk to / about</i> · <i class="k" data-ex="~와 대화하다|She conversed with the guests.|그녀는 손님들과 대화를 나눴다.">converse with</i> · <i class="k" data-ex="~에 대해 불평하다|He complained about the noise.|그는 소음에 대해 불평했다.">complain about</i> · <i class="k" data-ex="~에 답하다|She didn&#x27;t reply to my email.|그녀는 내 이메일에 답하지 않았다.">reply to</i> · <i class="k" data-ex="~에 반대하다|They objected to the plan.|그들은 그 계획에 반대했다.">object to</i> · <i class="k" data-ex="~에게 사과하다|I apologized to her for my rudeness.|무례했던 것을 그녀에게 사과했다.">apologize to</i> · <i class="k" data-ex="(제안 · 계획에) 동의하다 / (사람 · 의견에) 동의하다|I won&#x27;t agree to your proposal. / I agree with you.|네 제안에 찬성하지 않겠다. / 네 말에 동의해.">agree to / with</i> · <i class="k" data-ex="~을 동정하다 · 공감하다|We sympathized with those who lost their homes.|우리는 집을 잃은 사람들을 동정했다.">sympathize with</i><span class="note"><b>agree to</b> 제안 · 계획 / <b>agree with</b> 사람 · 의견 — 시험 단골 짝. apologize to 사람 for 이유.</span></li>
+          <li>참여 · 소속 · 고수 <i class="k" data-ex="~에 참여하다|Everyone participated in the game.|모두가 게임에 참여했다. (participated the game ✕)">participate in</i> · <i class="k" data-ex="~을 졸업하다|He graduated from a university in Seoul.|그는 서울에 있는 대학을 졸업했다.">graduate from</i> · <i class="k" data-ex="~을 고수하다 · 지키다|We must adhere to the rules.|우리는 규칙을 지켜야 한다.">adhere to</i></li>
+          <li class="ljh">succeed <b>in</b> 성공하다 / succeed <b>to</b> 계승하다<span class="ex">She succeeds <b>in</b> whatever she undertakes. <span class="ko">→ 무엇을 맡든 성공한다</span>He succeeded <b>to</b> the throne. <span class="ko">→ 왕위를 계승했다</span></span><span class="note">전치사가 뜻을 가른다</span></li>
+          <li>이동 · 대기 <i class="k" data-ex="~에 도착하다|We arrived at the airport. (arrived the airport ✕)|우리는 공항에 도착했다.">arrive in / at</i> · <i class="k" data-ex="~을 기다리다|I&#x27;m waiting for the bus.|버스를 기다리는 중이다.">wait for</i> · <i class="k" data-ex="~을 바라다|Did you get what you were hoping for?|바라던 걸 얻었니?">hope for</i></li>
+          <li>설명 · 차지 · 영향 <i class="k" data-ex="설명하다 · (비율을) 차지하다|Women account for 60% of the staff.|여성이 직원의 60%를 차지한다.">account for</i> · <i class="k" data-ex="~을 늘리다 (= increase)|This will add to your interest.|이것이 네 흥미를 더해 줄 거야.">add to</i> · <i class="k" data-ex="~을 방해하다 · 간섭하다|I have never interfered with his decision.|나는 그의 결정에 간섭한 적이 없다.">interfere with</i></li><li>그 밖 : insist <b>on</b> · concentrate <b>on</b> · cope <b>with</b> · suffer <b>from</b> · benefit <b>from</b> · resort <b>to</b><span class="ex">She <b>insisted on</b> paying.<span style="font-style:normal;opacity:.78"> → 자기가 내겠다고 고집했다</span><br>He is <b>coping with</b> stress.<span style="font-style:normal;opacity:.78"> → 스트레스를 이겨 내고 있다</span></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2형식 무리 6<i class="gi hi" role="img" aria-label="꼭"></i> <small>SC = 형 / 명 · 강사 칠판 순서</small></h3><p class="note">2형식 = S + V + SC. SC(주격보어)가 주어를 설명 → <b>S = SC</b>(명사) 또는 <b>S의 성질</b>(형용사). 보어를 빼면 문장이 안 됨. 보어 자리에 <b>부사 ✕</b>.<br><b>부사 ✕ = 보어 "자리"에 못 온다</b>는 뜻. 수식어로 뒤에 붙는 부사는 OK. 판별 = 빼 보기 → 빼도 문장이 되면 수식어, 안 되면 보어 자리.<br>강사 : 보어 자리 부사 고르기 = "생각보다 잘 틀린다" · 논리 빈칸도 보어(주어 성질)로 푼다</p>
+        <ul>
+          <li>상태 <i class="k" data-ex="~이다|She is a doctor.|그녀는 의사이다.">be</i><span class="note">강사 칠판은 be를 따로 "상태"로 둠 · 교재 7 표는 be · stay · remain · keep을 한 줄로 묶음. be + 장소면 "있다" = 1형식.</span></li>
+          <li>변화 <i class="k" data-ex="~이 되다|He became a teacher.|그는 교사가 되었다.">become</i> · <i class="k" data-ex="~으로 변하다|The leaves turned red.|나뭇잎이 붉게 변했다.">turn</i> · <i class="k" data-ex="~하게 되다 (주로 나쁜 쪽)|The milk went bad.|우유가 상했다.">go</i> · <i class="k" data-ex="점점 ~해지다|It grew dark.|날이 점점 어두워졌다.">grow</i> · <i class="k" data-ex="~하게 되다|It got dark.|날이 어두워졌다.">get</i> · <i class="k" data-ex="~하게 되다 (주로 좋은 쪽)|Dreams come true.|꿈은 이루어진다.">come</i> · <i class="k" data-ex="(자질을 갖춰) ~가 되다|She will make a good teacher.|그녀는 좋은 선생님이 될 것이다.">make</i><span class="note">상태가 <b>바뀜</b> "~이 되다". become은 명사 · 형용사 둘 다, 나머지는 주로 형용사. <b>go = 나쁜 쪽</b>(go bad · go wrong) · come = 좋은 쪽(come true) · grow = 점점(grow old) · turn = 색 · 나이(turn red · turn 30) · make = 자질이 있어 ~가 되다(make a good teacher) · get은 강사 슬라이드 목록(교재 표엔 없음). 강사 9/14 : 변화동사 = 독해 주제 신호.</span></li>
+          <li>유지 <i class="k" data-ex="~인 채로 있다|Stay calm.|침착하게 있어.">stay</i> · <i class="k" data-ex="여전히 ~이다|The door remained open.|문은 열린 채로 있었다.">remain</i> · <i class="k" data-ex="계속 ~하다|Keep quiet in the library.|도서관에서는 조용히 해.">keep</i><i class="gi" role="img" aria-label="중요"></i><span class="note">상태가 <b>계속</b>됨. 보어에 형용사 · 분사가 자주 옴. 자동사라 <b>was remained ✕</b></span></li>
+          <li id="j-gamgak">감각 <i class="k" data-ex="~해 보이다|You look tired. (tiredly ✕)|너 피곤해 보여.">look</i> · <i class="k" data-ex="~하게 들리다|That sounds great.|그거 좋게 들린다.">sound</i> · <i class="k" data-ex="~하게 느껴지다|This blanket feels soft.|이 담요는 부드럽다.">feel</i> · <i class="k" data-ex="~한 냄새가 나다|The bread smells good.|빵 냄새가 좋다.">smell</i> · <i class="k" data-ex="~한 맛이 나다|This soup tastes salty.|이 수프는 짜다.">taste</i> + 형 · 명사면 <i class="k">like</i> + N<span class="note">감각동사 뒤 = <b>형용사</b>(부사 ✕). 명사가 오면 <b>like + 명사</b> (강사 : like = 전치사적 형용사). 우리말 "~하게"에 끌려 부사를 쓰면 오답.</span></li>
+          <li>판단 <i class="k" data-ex="~로 판명되다|The rumor proved (to be) false.|그 소문은 거짓으로 판명되었다.">prove</i> · <i class="k" data-ex="~로 드러나다|The test turned out (to be) easy.|시험은 쉬운 것으로 드러났다.">turn out</i> + <i class="k">(to be) 형 · 명</i><span class="note">결과가 <b>~로 드러남</b>. to be는 빼도 됨 : The rumor proved (to be) false.</span></li>
+          <li>외견 <i class="k" data-ex="~인 것 같다|He seems (to be) tired.|그는 피곤한 것 같다.">seem</i> · <i class="k" data-ex="~처럼 보이다|She appears (to be) happy.|그녀는 행복해 보인다.">appear</i> + <i class="k">(to be) 형 · 명</i><span class="note">겉보기에 <b>~인 것 같음</b>. to be는 빼도 됨 : She seems (to be) happy.<br>seem · appear만 <b>일반 to V</b>도 가능 : He seems to know the answer. (그는 답을 아는 것 같다) → It seems that he knows the answer.로 바꿔 쓰기</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="m02" class="frame" style="--c:var(--c-mix)" aria-label="타동사">
+      <div class="fh"><span class="name"><i class="br">타동사</i> 3형식</span><span class="gist">O 뒤 전치사 짝 · 전치사 ✕ 동사</span></div>
+      <div class="card">
+        <h3>3형식 O 자리 <small>강사 9/14 판서 · O의 종류 3</small></h3><p class="note">완전타동사 = 동사 뒤에 목적어가 반드시 오고 전치사 ✕ (교재 8). O 자리엔 명사 말고도 아래 셋이 온다. 교재 예문 : They are wearing their masks. / I like what I do.</p>
+        <ul>
+          <li>① 준동사 <i class="k">&lt;to V&gt;</i> · <i class="k">&lt;Ving&gt;</i><i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I decided to go. → 가기로 했다 / I enjoy reading. → 독서를 즐긴다</span><span class="note">to V = <b>미래</b> 지향 (의지 · 계획 · 희망) / Ving = <b>과거</b> 지향 (사실 · 선호 · 강한 감정) — 강사 9/14. 둘 다 되는데 뜻이 갈리는 동사 : remember · forget · stop · regret · mean · try (Ving = 이미 한 일 / to V = 할 일). ⭐ 준동사의 목적어 "문제에 나온다"</span></li>
+          <li>② <i class="k">재귀대명사</i><span class="ex">He hurt himself. → 그는 다쳤다 (S = O) / I made it myself. → 내가 직접 만들었다 (강조)</span><span class="note">재귀용법 = S와 O가 같은 사람 → -self · -selves / 강조용법 = 빼도 되는 수식어. themself ✕ → themselves. ⭐ "실제로 굉장히 많이 나온다" (강사 10/7)</span></li>
+          <li>③ <i class="k">that절</i><span class="ex">I think (that) he is right. → 그가 옳다고 생각한다</span><span class="note">인지 · 발화 동사(think · believe · know · say) 뒤. 독해 땐 "생각한다"는 날리고 that절부터.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O + 전치사 <small>전치사 = 한 단어 이미지 · S V O 전 N</small></h3><p class="note">3형식 = S + V + O(~을/를). 수동태 가능. 그중 <b>S V O + 전치사 + N</b> 꼴로 쓰는 동사는 전치사가 정해져 있음 → 뜻으로 5분류 (작은 글씨). 외울 땐 전치사마다 한 단어 : from 떨어뜨림 · of 떼어 냄 / ~에 관해 · for 대가 · to 향함 · with 갖춤. 해석은 O → V 순서(S가 O를 V하다).</p>
+        <ul>
+          <li><b>from</b> <i class="k">떨어뜨림</i> <small style="color:var(--mute);font-weight:400">방해 · 금지</small> : <i class="k" data-ex="막다|The rain prevented us from going out.|비 때문에 우리는 나가지 못했다.">prevent</i> · <i class="k" data-ex="못 하게 하다|Noise kept me from sleeping.|소음 때문에 잠을 못 잤다.">keep</i> · <i class="k" data-ex="멈추게 하다 · 막다|Nothing can stop him from trying.|아무것도 그가 도전하는 걸 막을 수 없다.">stop</i> · <i class="k" data-ex="금지하다|The law prohibits children from smoking.|법은 아이들의 흡연을 금지한다.">prohibit</i> O from V-ing<i class="gi" role="img" aria-label="중요"></i><span class="note">"O를 행동<b>에서 떨어뜨려</b> 놓다" = O가 ~하지 <b>못하게</b> 하다. from 뒤 = <b>Ving</b>. 비슷 : discourage · deter · ban O from Ving. 수동도 그대로 from.</span></li>
+          <li><b>of</b> <i class="k">떼어 냄</i> <small style="color:var(--mute);font-weight:400">분리 · 제거 · 박탈</small> : <i class="k" data-ex="(사람에게서) 빼앗다|A man robbed her of her bag.|한 남자가 그녀에게서 가방을 빼앗았다.">rob</i> · <i class="k" data-ex="박탈하다|The war deprived them of their homes.|전쟁이 그들에게서 집을 빼앗았다.">deprive</i> · <i class="k" data-ex="없애 주다 (rid A of B)|We must rid the house of mice.|집에서 쥐를 없애야 한다.">rid</i> · <i class="k" data-ex="치우다 (clear A of B)|They cleared the road of snow.|그들은 도로에서 눈을 치웠다.">clear</i><span class="note">"O<b>에게서</b> B를 떼어 내다" → O = <b>잃는 쪽</b> (사람 · 장소). <b>rob 사람 of 물건</b> ↔ <b>steal 물건 from 사람</b> · remove 물건 from 장소 (O가 떼어 낼 것이면 from). 같은 꼴 고급 : strip · relieve (빈출) · divest · bereave · denude (독해). 속여서 빼앗기 cheat · swindle은 <b>out of</b>.</span><ul style="margin:4px 0 0;padding-left:14px;list-style:none"><li><span style="color:var(--mute)">└</span> <i class="k">~에 관해</i> <small style="color:var(--mute);font-weight:400">알림 · 상기</small> : <i class="k" data-ex="알리다|Please inform me of any changes.|변경 사항이 있으면 알려 주세요.">inform</i> · <i class="k" data-ex="떠올리게 하다|This song reminds me of my school days.|이 노래는 내 학창 시절을 떠올리게 한다.">remind</i> · <i class="k" data-ex="확신시키다 (convince A of B)|She convinced me of her innocence.|그녀는 자기가 결백하다고 나를 확신시켰다.">convince</i><span class="note">of = <b>about</b>. 떼어 내는 뜻이 아니라 같은 A of B 꼴이라 헷갈리는 무리. 뒤에 that절이면 of 빠짐 : inform A <b>that</b> ~ (전치사 + that절 ✕).</span></li></ul></li>
+          <li><b>for</b> <i class="k">대가</i> <small style="color:var(--mute);font-weight:400">칭찬 · 감사 · 처벌 · 비난</small> : <i class="k" data-ex="감사하다|Thank you for your help.|도와줘서 고마워.">thank</i> · <i class="k" data-ex="칭찬하다|The teacher praised him for his effort.|선생님은 그의 노력을 칭찬했다.">praise</i> · <i class="k" data-ex="탓하다 · 비난하다|Don&#x27;t blame me for the mistake.|그 실수를 내 탓으로 돌리지 마.">blame</i> · <i class="k" data-ex="벌주다|They punished him for lying.|그들은 거짓말했다고 그를 벌줬다.">punish</i><span class="note">"B<b>에 대한 값</b>으로 O를 ~하다" = B 때문에. 칭찬도 벌도 한 일의 대가. for 뒤 = 이유(명사 · Ving). blame A for B = blame B <b>on</b> A (to ✕).</span></li>
+          <li><b>to</b> <i class="k">향함</i> <small style="color:var(--mute);font-weight:400">책임 · 탓</small> : <i class="k" data-ex="~의 탓(덕)으로 돌리다|He attributed his success to luck.|그는 자기 성공을 운 덕분으로 돌렸다.">attribute</i> · <i class="k" data-ex="~ 덕분이다 · 빚지다|I owe my success to my parents.|내 성공은 부모님 덕분이다.">owe</i><span class="note">"A를 B <b>쪽으로 향하게</b> 하다" → 결과를 B의 탓 · 덕으로 = B의 탓 · 덕으로 돌리다. O = <b>결과</b> (사람 아님). attribute = ascribe. owe는 4형식도 됨 : owe him $10. 형용사 꼴 : be indebted <b>to</b> 사람 <b>for</b> 받은 것.</span><ul style="margin:4px 0 0;padding-left:14px;list-style:none"><li><span style="color:var(--mute)">├</span> <i class="k">헌신</i> <small style="color:var(--mute);font-weight:400">바침</small> : <i class="k" data-ex="바치다 (devote A to B)|She devoted her life to helping others.|그녀는 남을 돕는 데 일생을 바쳤다.">devote</i> · <i class="k" data-ex="헌신하다 (dedicate A to B)|He dedicated himself to teaching.|그는 가르치는 일에 헌신했다.">dedicate</i> · <i class="k" data-ex="전념시키다 (commit A to B)|We are committed to reducing waste.|우리는 쓰레기 줄이기에 전념한다.">commit</i><span class="note">to = 전치사 → 뒤에 <b>Ving</b> (to help ✕). 수동 be devoted · dedicated · committed to Ving로도 자주 나옴.</span></li><li><span style="color:var(--mute)">└</span> <i class="k">붙임</i> <small style="color:var(--mute);font-weight:400">더함 · 적용 · 맞춤 · 한정</small> : <i class="k" data-ex="더하다 (add A to B)|Add some salt to the soup.|수프에 소금을 좀 넣어.">add</i> · <i class="k" data-ex="적용하다 (apply A to B)|Apply the rule to this case.|이 경우에 그 규칙을 적용해.">apply</i> · <i class="k" data-ex="맞추다 (adapt A to B)|She adapted herself to the new job.|그녀는 새 일에 적응했다.">adapt</i> · <i class="k" data-ex="노출시키다 (expose A to B)|Don&#x27;t expose the plant to direct sunlight.|식물을 직사광선에 노출하지 마.">expose</i> · <i class="k" data-ex="제한하다 (limit A to B)|Limit your speech to five minutes.|발표를 5분으로 제한해.">limit</i><span class="note">A를 B 쪽에 붙이거나 B 범위에 맞춤. 비슷 : attach · adjust · confine · restrict.</span></li></ul></li>
+          <li><b>with</b> <i class="k">갖춤</i> <small style="color:var(--mute);font-weight:400">공급 · 대체</small> : <i class="k" data-ex="제공하다|The school provides students with lunch.|학교는 학생들에게 점심을 제공한다.">provide</i> · <i class="k" data-ex="공급하다|The farm supplies the city with milk.|그 농장은 도시에 우유를 공급한다.">supply</i> · <i class="k" data-ex="(A를 B로) 바꾸다|We replaced the old chair with a new one.|우리는 낡은 의자를 새것으로 바꿨다.">replace</i><span class="note">"O가 B를 <b>갖게</b> 하다". provide · supply A(사람) <b>with</b> B = provide B <b>for / to</b> A · supply B <b>to</b> A (사람 뒤 for ✕). 같은 꼴 : present · entrust A with B = B to A. replace A with B = A 자리를 B로 채움 (뒤집은 꼴 없음 → substitute B for A).</span></li>
+          <li><b>as</b>로 봄 : regard · view · see · describe · define · think of · refer to <b>A as B</b><i class="gi" role="img" aria-label="중요"></i><span class="ex">They <b>view</b> him <b>as</b> a hero. = He <b>is viewed as</b> a hero.<span style="font-style:normal;opacity:.78"> → 그를 영웅으로 여긴다</span></span><span class="note">수동으로 바꿔도 as는 그대로 남음 (빠지면 ✕).</span></li><li><b>그 밖의 짝</b> : <i class="k" data-ex="A를 B 대신 쓰다 (substitute A for B)|You can substitute honey for sugar.|설탕 대신 꿀을 써도 된다.">substitute</i> <small>for 대신</small> · <i class="k" data-ex="A를 B와 비교하다 (compare A with B)|The book compares zooplankton with phytoplankton.|그 책은 동물성 플랑크톤을 식물성 플랑크톤과 비교한다.">compare</i> <small>with 나란히</small> · <i class="k" data-ex="B보다 A를 선호하다 (prefer A to B)|I prefer tea to coffee.|나는 커피보다 차를 좋아한다.">prefer</i> <small>to ~보다</small><span class="note">substitute <b>A for B</b> = B 대신 A를 넣다 (replace B with A와 순서가 반대). prefer A <b>to</b> B의 to는 전치사 → prefer Ving to Ving (than ✕).</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>타동사인데 전치사 ✕<i class="gi hi" role="img" aria-label="꼭"></i></h3><p class="note">우리말 "~와 · ~에 · ~에 대해"에 끌려 전치사를 넣는 함정. 동사 바로 뒤에 목적어. 전치사를 붙이면 <b>다른 뜻</b>이 되는 것도 있음.<br>비슷한 동사 : mention · answer · contact · oppose · survive<br>교재 11 표 그대로 묶음 (provide는 O + 전치사 카드의 with 무리). 교재 11 제목 "의미상 타동사 같지만 자동사"는 반대로 적힌 것 — 전치사 ✕니까 타동사.</p>
+        <ul>
+          <li>다가감 · 도착 <i class="k" data-ex="~에 다가가다|A stranger approached me.|낯선 사람이 내게 다가왔다.">approach</i> · <i class="k" data-ex="~에 도착하다 · 닿다|We reached the station at six. (reached to ✕)|우리는 6시에 역에 도착했다.">reach</i> · <i class="k" data-ex="~에 들어가다|He entered the room quietly. (entered into ✕)|그는 조용히 방에 들어갔다.">enter</i> · <i class="k" data-ex="~에 접근하다 · 접속하다|You can access the file online. (access to ✕)|온라인으로 그 파일에 접근할 수 있다.">access</i> · <i class="k" data-ex="~에 참석하다|I attended the meeting.|나는 회의에 참석했다.">attend</i> · <i class="k" data-ex="~에 살다 (in ✕)|Polar bears inhabit the Arctic region.|북극곰은 북극 지역에 산다.">inhabit</i><span class="note">우리말 "~에"에 끌림 → approach to ✕ · reach at ✕ · enter into(시작하다 뜻이면 따로) · access to ✕ · attend at ✕ · inhabit in ✕</span></li>
+          <li>관계 <i class="k" data-ex="~와 결혼하다|She married a doctor. (married with ✕)|그녀는 의사와 결혼했다.">marry</i> · <i class="k" data-ex="~를 닮다|He resembles his father.|그는 아버지를 닮았다.">resemble</i> · <i class="k" data-ex="~와 동행하다|She accompanied me to the hospital. (accompanied with ✕)|그녀가 나와 병원에 동행했다.">accompany</i> · <i class="k" data-ex="~에 따르다 (to ✕)|Drivers must obey the traffic rules.|운전자는 교통 법규를 따라야 한다.">obey</i><span class="note">우리말 "~와"에 끌림 → marry with ✕ · resemble with ✕ · accompany with ✕ · obey to ✕ (우리말 "~에")</span></li>
+          <li>말 · 정보 <i class="k" data-ex="~을 논의하다|We discussed the problem. (discussed about ✕)|우리는 그 문제를 논의했다.">discuss</i> · <i class="k" data-ex="~을 설명하다|I explained the meaning of the term. (explained about ✕)|그 용어의 뜻을 설명했다.">explain</i> · <i class="k" data-ex="~에게 알리다|I informed him about the accident. (informed to him ✕)|그에게 사고에 대해 알렸다.">inform</i> · <i class="k" data-ex="~을 심문하다 · 의문을 제기하다|The police questioned him.|경찰이 그를 심문했다.">question</i> · <i class="k" data-ex="~에게 연설하다 · 말을 걸다 (to ✕)|The man addressed us in Spanish.|그 남자는 우리에게 스페인어로 말했다.">address</i> · <i class="k" data-ex="~에 대해 언급하다 (about ✕)|Don&#x27;t mention it.|별말씀을요. (그 얘기 꺼내지 마)">mention</i> · <i class="k" data-ex="~에 대해 고려하다 (about ✕)|We must consider your proposal.|우리는 네 제안을 고려해야 한다.">consider</i><span class="note">우리말 "~에 대해"에 끌림 → discuss about ✕ · explain about ✕ · mention about ✕ · consider about ✕ · address to ✕</span></li>
+          <li>마음 · 기다림 <i class="k" data-ex="~의 관심을 끌다|The story interested me.|그 이야기는 내 관심을 끌었다.">interest</i> · <i class="k" data-ex="~을 후회하다|I regret my decision. (regret about ✕)|나는 내 결정을 후회한다.">regret</i> · <i class="k" data-ex="~을 기다리다|We await your reply. (await for ✕)|답장을 기다립니다.">await</i> · <i class="k" data-ex="~보다 낫다 (over ✕)|The young students excel us in learning English.|어린 학생들이 영어 배우기에서 우리보다 낫다.">excel</i> · <i class="k" data-ex="~을 비웃다 (at ✕)|Those men ridiculed him.|그 남자들이 그를 비웃었다.">ridicule</i><span class="note">await for ✕ (wait for ○ — 자동사 wait만 for) · excel over ✕ · ridicule at ✕ (laugh at과 헷갈림)</span></li>
+          <li>그 밖 : join · visit · confront · outlive<span class="ex">I <b>joined</b> the club. (joined to ✕) / She <b>visited</b> Jeju. (visited to ✕)<br>She <b>outlived</b> her husband. (outlived than ✕)<span style="font-style:normal;opacity:.78"> → 남편보다 오래 살았다</span></span><span class="note">outlive는 뜻에 "~보다"가 이미 들어 있음.</span></li><li>구동사 = 하나의 타동사 : <i class="k" data-ex="~을 비웃다|They laughed at my idea.|그들은 내 생각을 비웃었다.">laugh at</i> · <i class="k" data-ex="미루다 (= postpone)|I don&#x27;t put off my work.|나는 내 일을 미루지 않는다.">put off</i> · <i class="k" data-ex="존경하다 (= respect)|She looks up to her father.|그녀는 아버지를 존경한다.">look up to</i> · <i class="k" data-ex="돌보다 · 처리하다|I&#x27;ll take care of it.|내가 처리할게.">take care of</i><span class="note">교재 8 : 완전타동사 중 일부는 뒤에 전치사가 붙는데, 동사와 전치사를 따로 보지 않고 <b>한 덩어리 동사</b>로 본다 → 수동도 통째로 : He was laughed at.<br>강사 9/14 : <b>이어동사</b> (자V + 전 look at / 타V + 부사 pick up) · <b>삼어동사</b> (자V + 부사 + 전 look forward to / 타V + N + 전 take care of)</span></li>
+          <li>구동사 + 대명사 : turn <i class="k">it</i> off (turn off it ✕)<span class="note">구동사(동사 + 부사)의 목적어가 <b>대명사</b>면 반드시 사이에. 명사면 둘 다 OK. 전치사 동사(look at)는 항상 뒤.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>자 · 타 헷갈리는 짝 + 주의 동사<i class="gi hi" role="img" aria-label="꼭"></i> <small>교재 기준</small></h3><p class="note">뒤에 <b>목적어가 있나</b>로 고름 → 있으면 lay · raise(타), 없으면 lie · rise(자). 함정 : lie의 과거 <b>lay</b> = lay(놓다)의 현재와 철자 같음. lie(거짓말하다)–lied–lied는 별개.</p>
+        <ul>
+          <li>자 <i class="k" data-ex="눕다 · 놓여 있다 (lie–lay–lain)|He lay on the sofa.|그는 소파에 누웠다.">lie</i> ↔ 타 <i class="k" data-ex="놓다 · 눕히다 · 낳다 (lay–laid–laid)|She laid the baby on the bed.|그녀는 아기를 침대에 눕혔다.">lay</i></li>
+          <li>자 <i class="k" data-ex="오르다 · 뜨다 (rise–rose–risen)|The sun rises in the east.|해는 동쪽에서 뜬다.">rise</i> ↔ 타 <i class="k" data-ex="올리다 · 기르다 (raise–raised–raised)|Raise your hand.|손을 들어.">raise</i></li><li>자 arise (문제가 생기다) ≠ rise (오르다) · 자 sit ↔ 타 seat (앉히다)<span class="ex">A problem <b>arose</b>. / Prices <b>rose</b>.<span style="font-style:normal;opacity:.78"> → 문제가 생겼다 / 물가가 올랐다</span><br>Please <b>be seated</b>. = Please <b>sit</b> down.</span><span class="note">arise–arose–arisen · sit–sat–sat · seat–seated–seated</span></li><li>모양이 비슷한 동사 : affect 영향을 주다 ≠ effect 영향(명사) · fall–fell–fallen 떨어지다 ≠ fell–felled–felled 베어 넘기다<span class="ex">Sleep <b>affects</b> memory. = Sleep has an <b>effect</b> on memory.<span style="font-style:normal;opacity:.78"> → 잠은 기억에 영향을 준다</span></span><span class="note">effect를 동사로 쓰면 "이뤄 내다"라 다른 말.</span></li>
+          <li><i class="k" data-ex="~로 구성되다|My family consists of four.|우리 가족은 넷이다.">consist of</i> = be composed of = be made up of<span class="note">consist는 자동사 → <b>수동 ✕</b> : is consisted of ✕</span></li>
+          <li><i class="k" data-ex="설립하다 (found–founded–founded)|The charity was founded to support children.|그 자선단체는 아이들을 돕기 위해 설립되었다.">found</i> ↔ find–found–found<span class="note">"설립되다" = be <b>founded</b> (be found ✕ = 발견되다)</span></li>
+          <li><i class="k" data-ex="어울리다 (타동사)|Her hairpin becomes her hair style.|머리핀이 그녀의 머리 모양에 어울린다.">become</i> = 어울리다<span class="note">이 뜻이면 타동사 → become with ✕</span></li>
+          <li><i class="k" data-ex="개최하다|The Asian Games are held every four years.|아시안게임은 4년마다 열린다.">hold</i> = 개최하다<span class="note">행사가 주어면 <b>be held</b> (holds ✕)</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section id="m03" class="frame" style="--c:var(--c-fut)" aria-label="4형식">
+    <div class="fh"><span class="name"><i class="br">4형식</i> → 3형식</span><span class="gist">바꾸기 자체는 시험 ✕ (강사) · 동사별 전치사를 보려고 바꿔 보는 것</span></div>
+    <div class="card"><h3>바꾸는 법 3단계</h3><p class="note">4형식 = "누구에게 무엇을". IO(사람)가 앞에 있으면 전치사 없음, 뒤로 가면 전치사 필요. <b>to</b> = 상대에게 <b>도착</b>해야 성립(give · send) · <b>for</b> = 상대 없이도 할 수 있는 일을 <b>위해</b> 해 줌(buy · make · cook) · <b>of</b> = 상대<b>에게서</b> 얻어 냄(ask).<br>시험 : 바꾸기가 아니라 announce · explain · suggest 뒤에 사람을 바로 붙인 것(✕) 찾기</p><ul>
+      <li>① S V <u>IO</u> DO → ② <i class="k">IO(사람)를 DO 뒤로</i> → ③ 앞에 <i class="k">to · for · of</i></li>
+      <li>DO가 대명사(it · them)면 <i class="k">3형식만</i> : Give it to me. (Give me it ✕)</li>
+    </ul></div>
+    <div class="tbl"><table>
+      <tr><th>전치사</th><th>뜻</th><th>동사 (누르면 예문) · 바꾸기 예</th></tr>
+      <tr><td><i class="k">to</i></td><td>이동·전달<br><small>상대에게 도착</small></td><td><i class="k" data-ex="주다|She gave me a book. = She gave a book to me.|그녀는 내게 책을 줬다.">give</i> · <i class="k" data-ex="말해 주다|Tell me the truth. = Tell the truth to me.|사실을 말해 줘.">tell</i> · <i class="k" data-ex="가져다주다|Bring me some water. = Bring some water to me.|물 좀 가져다줘.">bring</i> · <i class="k" data-ex="가르쳐 주다|He teaches us English. = He teaches English to us.|그는 우리에게 영어를 가르친다.">teach</i> · <i class="k" data-ex="보내 주다|I sent her a letter. = I sent a letter to her.|나는 그녀에게 편지를 보냈다.">send</i> · <i class="k" data-ex="보여 주다|Show me your ticket. = Show your ticket to me.|표를 보여 주세요.">show</i> · <i class="k" data-ex="제안하다 · 제공하다|They offered him a job. = They offered a job to him.|그들은 그에게 일자리를 제안했다.">offer</i> · <i class="k" data-ex="빌려주다|He lent me his car. = He lent his car to me.|그가 내게 차를 빌려줬다.">lend</i> · <i class="k" data-ex="써 주다 · 써 보내다|She wrote me a letter. = She wrote a letter to me.|그녀가 내게 편지를 썼다.">write</i><span class="ex">She gave <u>me</u> a book.<br>→ She gave a book <b>to me</b>.</span></td></tr>
+      <tr><td><i class="k">for</i></td><td>혜택<br><small>상대를 위해</small></td><td><i class="k" data-ex="사 주다|Mom bought me a bike. = Mom bought a bike for me.|엄마가 내게 자전거를 사 줬다.">buy</i> · <i class="k" data-ex="요리해 주다|He cooked us dinner. = He cooked dinner for us.|그는 우리에게 저녁을 해 줬다.">cook</i> · <i class="k" data-ex="만들어 주다|She made me a cake. = She made a cake for me.|그녀는 내게 케이크를 만들어 줬다.">make</i> · <i class="k" data-ex="구해 주다|Can you get me a ticket? = Can you get a ticket for me?|표 좀 구해 줄래?">get</i> · <i class="k" data-ex="찾아 주다|He found me a seat. = He found a seat for me.|그가 내게 자리를 찾아 줬다.">find</i> · <i class="k" data-ex="남겨 주다|Leave me some pizza. = Leave some pizza for me.|피자 좀 남겨 줘.">leave</i> · <i class="k" data-ex="주문해 주다|I ordered him a coffee. = I ordered a coffee for him.|나는 그에게 커피를 주문해 줬다.">order</i> · <i class="k" data-ex="아껴 주다 · 맡아 두다|Save me a seat. = Save a seat for me.|내 자리 좀 맡아 줘.">save</i><span class="ex">He bought <u>me</u> a cake.<br>→ He bought a cake <b>for me</b>.</span></td></tr>
+      <tr><td><i class="k">of</i></td><td>요구<br><small>상대에게서</small></td><td><i class="k" data-ex="묻다 · 부탁하다|Can I ask you a question? = Can I ask a question of you?|질문 하나 해도 될까?">ask</i> · <i class="k" data-ex="문의하다 (격식)|He inquired of me where the station was.|그는 내게 역이 어디인지 물었다.">inquire</i> · <i class="k" data-ex="요구하다|What does the job require of me?|그 일은 내게 무엇을 요구하나?">require</i><span class="ex">May I ask <u>you</u> a favor?<br>→ May I ask a favor <b>of you</b>?</span><span class="note">4형식이 되는 건 <b>ask만</b>. inquire · require는 사람을 목적어로 못 받음 → <b>of 사람</b>으로만 (inquired <s>me</s> ✕ · required <s>me</s> a fee ✕). 성질은 아래 "3형식만" 줄과 같음.</span></td></tr>
+      <tr><td><span class="warn">4형식만</span></td><td>바꾸기 ✕<br><small>IO를 뒤로 못 보냄</small></td><td><i class="k" data-ex="(비용 · 대가를) 치르게 하다|The mistake cost him his job.|그 실수로 그는 일자리를 잃었다.">cost</i> · <i class="k" data-ex="부러워하다|I envy you your success.|네 성공이 부럽다.">envy</i> · <i class="k" data-ex="용서하다|Forgive us our sins.|우리 죄를 용서하소서.">forgive</i> · <i class="k" data-ex="용서하다|Pardon me my rudeness.|무례를 용서해 주세요.">pardon</i> · <i class="k" data-ex="(수고 · 시간을) 덜어 주다|It saved me a lot of time.|그 덕에 시간이 많이 절약됐다.">save</i><span class="ex">I envy you your success. ○<br>→ I envy your success <b>to you</b>. ✕</span><span class="note">save는 뜻에 따라 갈림 : 자리를 맡아 주다 = save a seat <b>for</b> me ○ (위 for 줄) / 수고를 덜어 주다 = save me the trouble → 3형식 ✕.</span></td></tr>
+      <tr><td><span class="warn">3형식만</span><i class="gi" role="img" aria-label="중요"></i></td><td>사람 앞 <i class="k">to</i><br><small>"문제에 종종"</small></td><td><i class="k" data-ex="발표하다|He announced the news to us. (announced us the news ✕)|그는 우리에게 그 소식을 발표했다.">announce</i> · <i class="k" data-ex="설명하다|She explained the rule to me. (explained me the rule ✕)|그녀는 내게 규칙을 설명했다.">explain</i> · <i class="k" data-ex="제안하다|He suggested a new plan to me. (suggested me ✕)|그는 내게 새 계획을 제안했다.">suggest</i> · <i class="k" data-ex="묘사하다 · 설명하다|Describe the man to me. (describe me ✕)|그 남자를 내게 묘사해 봐.">describe</i> · <i class="k" data-ex="소개하다|Let me introduce my friend to you. (introduce you my friend ✕)|내 친구를 너에게 소개할게.">introduce</i> · <i class="k" data-ex="말하다|He said nothing to me. (said me ✕)|그는 내게 아무 말도 안 했다.">say</i> · <i class="k" data-ex="언급하다|She mentioned the plan to me. (mentioned me ✕)|그녀는 내게 그 계획을 언급했다.">mention</i><span class="ex">She explained <s>me</s> the rule.<br>→ She explained the rule <b>to me</b>.</span></td></tr>
+    </table></div>
+  </section>
+
+  <section id="m04" class="frame" style="--c:var(--c-wish)" aria-label="5형식">
+    <div class="fh"><span class="name"><i class="br">5형식</i> OC 모양</span><span class="gist">O–OC = 주술관계 · 동사를 누르면 예문</span></div>
+    <div class="tbl"><table>
+      <tr><th>동사</th><th>OC</th></tr>
+      <tr><td>명명 <i class="k" data-ex="O를 ~라고 부르다|We call him Tom.|우리는 그를 톰이라고 부른다.">call</i> · <i class="k" data-ex="O를 ~라고 이름 짓다|They named the baby Mia.|그들은 아기 이름을 미아라고 지었다.">name</i> · <i class="k" data-ex="O를 ~로 뽑다|They chose him captain.|그들은 그를 주장으로 뽑았다.">choose</i> / 판단 <i class="k" data-ex="O를 ~라고 생각하다|I think him honest.|나는 그가 정직하다고 생각한다.">think</i> · <i class="k" data-ex="O가 ~라고 믿다|I believe him (to be) honest.|나는 그가 정직하다고 믿는다.">believe</i> · <i class="k" data-ex="O가 ~라는 걸 알게 되다|I found the book interesting.|나는 그 책이 재미있다는 걸 알게 됐다.">find</i> / 상태 <i class="k" data-ex="O를 ~하게 유지하다|Keep the door open.|문을 열어 둬.">keep</i> · <i class="k" data-ex="O를 ~한 채로 두다|Leave me alone.|날 혼자 내버려 둬.">leave</i> · <i class="k" data-ex="O를 ~하게 만들다|I got my hands dirty.|손이 더러워졌다.">get</i></td><td><i class="k">명사 / 형용사</i></td></tr>
+      <tr><td>바람 <i class="k" data-ex="O가 ~하길 원하다|I want you to come.|나는 네가 오길 원해.">want</i> · <i class="k" data-ex="O가 ~하길 바라다|I wish you to stay.|네가 머물러 주길 바란다.">wish</i> · <i class="k" data-ex="O가 ~하길 기대하다|We expect him to win.|우리는 그가 이기길 기대한다.">expect</i> / 요청 · 명령 <i class="k" data-ex="O에게 ~하라고 말하다|She told me to wait.|그녀는 내게 기다리라고 했다.">tell</i> · <i class="k" data-ex="O에게 ~해 달라고 하다|He asked me to help him.|그는 내게 도와 달라고 했다.">ask</i> · <i class="k" data-ex="O에게 ~하라고 명령하다|He ordered them to leave.|그는 그들에게 떠나라고 명령했다.">order</i> · <i class="k" data-ex="O에게 ~하라고 조언하다|The doctor advised me to rest.|의사가 내게 쉬라고 조언했다.">advise</i> / 허락 · 강요 <i class="k" data-ex="O가 ~하게 허락하다|My parents allowed me to go.|부모님이 내가 가는 걸 허락했다.">allow</i> · <i class="k" data-ex="O가 ~하도록 격려하다|She encouraged me to try again.|그녀는 내게 다시 해 보라고 격려했다.">encourage</i> · <i class="k" data-ex="O가 ~하게 강요하다|They forced him to sign.|그들은 그에게 서명하라고 강요했다.">force</i> · <i class="k" data-ex="O가 ~하게 만들다 (원인)|The rain caused the river to rise.|비 때문에 강물이 불어났다.">cause</i><i class="gi hi" role="img" aria-label="꼭"></i></td><td><i class="k">to V</i></td></tr><tr><td>그 밖의 O + to V : enable · permit · require · urge · persuade · forbid · entitle<span class="ex">The app <b>enables</b> users <b>to share</b> files. (enables share ✕)<span style="font-style:normal;opacity:.78"> → 사용자가 파일을 공유하게 해 준다</span></span></td><td><i class="k">to V</i></td></tr>
+      <tr><td>사역 <i class="k" data-ex="O가 ~하게 시키다 (강제)|He made me clean the room.|그는 내게 방을 청소하게 했다.">make</i> · <i class="k" data-ex="O가 ~하게 하다 (부탁 · 지시)|I had him fix my car. / I had my car fixed.|그에게 차를 고치게 했다. / 차를 수리받았다.">have</i> · <i class="k" data-ex="O가 ~하게 두다 (허락)|Let me go.|나를 보내 줘.">let</i><i class="gi hi" role="img" aria-label="꼭"></i></td><td><i class="k">원형</i> · 수동 관계 <i class="k">p.p.</i></td></tr>
+      <tr><td>준사역 <i class="k" data-ex="O가 ~하게 하다 (설득)|I got him to help me. (got him help ✕)|나는 그를 설득해 나를 돕게 했다.">get</i> / <i class="k" data-ex="O가 ~하는 걸 돕다|She helped me (to) carry the box.|그녀는 내가 상자 옮기는 걸 도왔다.">help</i><i class="gi" role="img" aria-label="중요"></i></td><td><i class="k">to V</i> · p.p. / <i class="k">(to) V</i></td></tr>
+      <tr id="j-jigak"><td>지각 <i class="k" data-ex="O가 ~하는 걸 보다|I saw him cross the road.|나는 그가 길을 건너는 걸 봤다.">see</i> · <i class="k" data-ex="O가 ~하는 걸 듣다|I heard someone calling my name.|누군가 내 이름을 부르는 걸 들었다.">hear</i> · <i class="k" data-ex="O가 ~하는 걸 느끼다|I felt the ground shake.|나는 땅이 흔들리는 걸 느꼈다.">feel</i> · <i class="k" data-ex="O가 ~하는 걸 듣다|I listened to her sing.|그녀가 노래하는 걸 들었다.">listen to</i> · <i class="k" data-ex="O가 ~하는 냄새를 맡다|I smelled something burning.|뭔가 타는 냄새가 났다.">smell</i> · <i class="k" data-ex="O가 ~하는 걸 관찰하다|We observed the birds building a nest.|새들이 둥지 짓는 걸 관찰했다.">observe</i> · <i class="k" data-ex="O가 ~하는 걸 발견하다|I spotted the child kidnapped.|아이가 납치되는 걸 목격했다. (수동 → p.p.)">spot</i><i class="gi" role="img" aria-label="중요"></i><span class="ex note"><b>지각동사(知覺) = 감각으로 알아차리는 동사</b> · 10개 안팎<br>보다 see · watch · look at · notice · observe / 듣다 hear · listen to / 느끼다 feel · perceive / 냄새 smell (주로 + Ving) / 발견 spot<br>O + <b>원형</b> = 처음부터 끝까지 다 봄 : I saw him <b>cross</b> the street. → 그가 길을 건너는 걸 (다) 봤다<br>O + <b>Ving</b> = 진행 중인 장면 : I saw him <b>crossing</b> the street. → 그가 길을 건너고 있는 걸 봤다<br>헷갈리는 짝 = 감각동사 (2형식) look · sound · smell · taste · feel + <b>형용사</b> : She looks happy. → 뒤에 O + 동사면 지각, 형용사면 감각</span></td><td><i class="k">원형 · V-ing · p.p.</i></td></tr>
+    </table></div>
+  </section>
+
+  <section id="m05" class="frame" style="--c:var(--c-modal)" aria-label="형식 판정">
+    <div class="fh"><span class="name">형식 <i class="br">판정</i> = 동사 뒤 모양</span><span class="gist">11/8–11/10 수업 질문 정리 · 한국어 해석에 속지 않기</span></div>
+    <div class="cards">
+      <div class="card"><h3>1형식 vs 3형식</h3><ul>
+        <li>동사 바로 뒤 · 전치사 없이 · <i class="k">명사 덩어리</i>(명사절 · to V · Ving 포함) → O → <i class="k">3형식</i><span class="ex">I wonder. (1) / I'm wondering [about it]. (1) / I wonder (if he will come). (3)</span></li>
+        <li>한국어는 "를"을 빼서 목적어가 안 보임 → 덩어리에 <i class="k">"을/를"</i> 넣어 읽어 보기<span class="ex">그가 올지(를) 궁금해한다 → 목적어</span></li>
+        <li>1형식 뒤 절 : 부사절 ○ · 전치사 뒤 명사절 ○ · 바로 붙은 명사절 = 목적어 → 3형식<span class="ex">He came (when I called). / It depends [on (what you want)].</span></li>
+        <li>1형식 + 형 · p.p. = <i class="k">유사보어</i> (그때 주어의 상태)<span class="ex">Every trainee arrived well prepared. / He died young. / She came home tired.</span><span class="note">= arrived and was well prepared · 부사 ✕ (arrived preparedly ✕)</span></li>
+      </ul></div>
+      <div class="card"><h3>같은 동사 · 다른 형식</h3><ul>
+        <li>look + <i class="k">형</i> 2형식 ~해 보이다 / + <i class="k">at N</i> 1형식 보다 / + <i class="k">like N</i> 2형식 ~처럼 보이다<span class="ex">She looks happy. / She looked carefully at the map. / She looks like a doctor.</span></li>
+        <li>grow : 1 자라다 / 3 키우다 / 2 ~해지다 · run : 1 달리다 / 3 운영하다<span class="ex">He grew quickly. / He grew tomatoes. / He grew tall.</span></li>
+        <li>동족목적어 = 1형식 동사가 <i class="k">3형식</i>으로 (뜻은 그대로)<span class="ex">She lived a happy life.</span></li>
+      </ul></div>
+      <div class="card"><h3>보어 vs 수식어 · 빼 보기</h3><ul>
+        <li>빼도 서면 수식어 · 무너지면 보어<span class="ex">She looks happy today. (today = 수식어) / She looks happily. ✕</span></li>
+        <li>부사 자리 : 빈도부사 be 뒤 · 일반V 앞 · 조V 뒤 / 타V + 부사 + O <i class="k">✕</i> / 방식 → 장소 → 시간<span class="ex">She read the book carefully. (read carefully the book ✕)</span></li>
+        <li>자동사 + 목적어 ✕ → 전치사<span class="ex">She carefully looked at the map. (looked the map ✕)</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <div class="sheet2">
+    <section id="m06" class="frame" style="--c:var(--c-time)" aria-label="해석 순서">
+      <div class="fh"><span class="name"><i class="br">해석</i> 순서</span><span class="gist">9/16 강사</span></div>
+      <div class="card"><ul>
+        <li>3형식 : S → (수식어) → O → <i class="k">V 마지막</i></li>
+        <li>4형식 : DO가 길면 <i class="k">IO 먼저</i></li>
+        <li>5형식 : O가 OC<i class="k">하게 / 하도록</i> V · 명사 OC = "~라고"</li>
+        <li>사역 : "만들었다" 어색 → "<i class="k">~하게 했다</i>"</li>
+        <li>독해 : I think that의 "생각한다"는 날리고 <i class="k">that절부터</i></li>
+      </ul></div>
+    </section>
+
+    <section id="m07" class="frame" style="--c:var(--c-solve)" aria-label="동사 찾기">
+      <div class="fh"><span class="name"><i class="br">동사</i> 찾기 5단계</span><span class="gist">구문 6–8</span></div>
+      <div class="card"><ul>
+        <li>① <i class="k">명사 덩어리</i> 묶기 (관사 + 형 + 명 = 하나 · N of N)</li>
+        <li>② <i class="k">[전치사 + 명사]</i> 괄호 → 수식어</li>
+        <li>③ <i class="k">&lt;준동사&gt;</i> 꺾쇠</li>
+        <li>④ 남은 <i class="k">시제 있는 동사</i> = 진짜 동사 → ⑤ 뒤 보고 형식</li><li>절 하나에 시제 있는 동사는 <i class="k">하나</i> · 둘이면 접속사나 관계사가 있어야 함<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">He opened the door, <b>walked</b> in. ✕ → opened the door <b>and walked</b> in / opened the door, <b>walking</b> in<span style="font-style:normal;opacity:.78"> → 문을 열고 들어왔다</span></span><span class="note">동사가 하나도 없는 문장(준동사만 있음)도 같은 원리로 ✕.</span></li>
+      </ul></div>
+    </section>
+  </div>
+
+<section id="m08" class="frame" style="--c:var(--c-wb)" aria-label="문제집에서 더"><div class="fh"><span class="name">문제집에서 더</span><span class="gist">고교영문법 3300제 14–27쪽 대조 · 한 장에 없던 것만 · 줄을 누르면 예문</span></div><div class="card"><ul><li>have + O + Ving · make oneself p.p.<span class="ex">The movie had me <b>laughing</b> from start to finish. <span class="ko">have + Ving = 진행 강조</span>I couldn't make <b>myself understood</b> in English. <span class="ko">영어로 내 말을 이해시키지 못했다 (수동 → p.p.)</span></span></li><li>get + O : p.p. (수동) · to V (설득) · Ving (시작)<span class="ex">I'm getting my new building <b>built</b>. · I got him <b>to fix</b> [<b>fixing</b>] my car.</span><span class="note">원형 ✕ · to V = 설득해서 시킴 / Ving = 시작 · 상태 변화 강조</span></li><li>keep · leave + O + Ving / p.p. (5형식)<span class="ex">I'm sorry I have kept you <b>waiting</b>. · Keep the door <b>closed</b>.<br>Don't leave the baby <b>crying</b>. · The accident left his leg <b>paralyzed</b>.</span><span class="note">O가 하는 쪽 = Ving / 당하는 쪽 = p.p. · O + to V 목록엔 persuade · compel · urge도 추가</span></li></ul></div></section>
+  <section class="signals" aria-label="시험 신호">
+    <h2>⭐ 시험 신호 10</h2>
+    <ol>
+      <li>보어 자리 부사 → 형용사로</li>
+      <li>동사 자리에 준동사 / 준동사 자리에 동사</li>
+      <li>자동사인데 be p.p. → 능동으로</li>
+      <li>participate in · reply to — 자동사 뒤 전치사</li>
+      <li>discuss about · marry with — 타동사 뒤 전치사 ✕</li>
+      <li>prevent O from V-ing — from 자리에 다른 전치사</li>
+      <li>is thought of as — as 빠짐</li>
+      <li>announce · explain + 사람 → to 필요</li>
+      <li>get + O + to V (원형 ✕)</li>
+      <li>I forgot(생각났다) vs I forget(지금 생각 안 남)</li>
+    </ol>
+  </section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거:  문법 4–11 · 구문 6–16 · 9/7 · 9/9 · 9/14 · 9/16 강사 판서·자막. 회색 칸 = 고교영문법 3300제 대조. ⭐ = 강사가 "나온다 · 출제됨"이라고 한 것. 강사 말은 자막 기준이라 표현이 조금 다를 수 있음. 12/25에 김영 기출 1단계 1장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('p1-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('p1-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  if (el.dataset.ex){ b.dataset.ex = el.dataset.ex; b.classList.add('vx'); }
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '문장형식 4규칙',
+  '✍ 칠판판 5형식 줄을 백지에 (구조 · 해석 틀 · 동사 이름)',
+  '4→3형식 예문 3개 (to · for · of) 바꿔 쓰기',
+  '✍ O + 전치사 한 단어 (from 떨어뜨림 · of 떼어 냄 / ~에 관해 · for 대가 · to 향함 · with 갖춤)',
+  '✍ 4→3형식 전치사 to · for · of',
+  '✍ 사역 · 지각 OC 능동 / 수동',
+  '2형식 무리 6 (상태 · 변화 · 유지 · 감각 · 판단 · 외견)',
+  '1형식 5묶음 (출현 · 존재 · 발생 · 거주 · 왕래발착)',
+  '3형식 O 자리 3 (준동사 · 재귀대명사 · that절)',
+  '자동사 + 전치사 필수 (말하기 · 참여 · 이동 · 설명)',
+  '타동사인데 전치사 ✕ (다가감 · 관계 · 말 · 마음)',
+  '5형식 OC 모양 5줄',
+  '해석 순서 (3 · 4 · 5형식 · 사역)',
+  '동사 찾기 5단계',
+  '1형식 vs 3형식 판정 (wonder · "을/를" 넣기)',
+  'look · grow 형식별 뜻',
+  '빼 보기 · 부사 위치'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+// 동사 누르면 예문 (뜻 · 예문 · 해석)
+let vxSkip = false;
+document.addEventListener('click', e => { const b = e.target.closest('.blank'); vxSkip = !!(b && b.classList.contains('hid')); }, true);
+function vxClear(){ document.querySelectorAll('.vex, .vexrow').forEach(x => x.remove()); document.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on')); }
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', vxClear));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.blank.vx');
+  if (!b || vxSkip) return;
+  let host = b.closest('li, tr');
+  if (!host) return;
+  // 칠판판 표 안이면 표 아래에 설명 칸 하나 (표가 가로로 길어서)
+  if (host.tagName === 'TR' && host.closest('.board')) host = host.closest('.tbl');
+  const isRow = host.tagName === 'TR';
+  let box = isRow ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vexrow') ? host.nextElementSibling : null)
+                  : host.classList.contains('tbl') ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vex') ? host.nextElementSibling : null)
+                  : host.querySelector(':scope > .vex');
+  if (box && box.dataset.for === b.dataset.id){ box.remove(); b.classList.remove('on'); return; }
+  host.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on'));
+  if (!box){
+    if (isRow){ box = document.createElement('tr'); box.className = 'vexrow'; const td = document.createElement('td'); td.colSpan = host.children.length; box.appendChild(td); host.after(box); }
+    else { box = document.createElement('div'); box.className = 'vex'; if (host.classList.contains('tbl')) host.after(box); else host.appendChild(box); }
+  }
+  const t = isRow ? box.firstChild : box;
+  const [m, en, ko] = b.dataset.ex.split('|');
+  t.innerHTML = '<span class="vw"></span> <span class="vm"></span><span class="ve"></span><span class="vk"></span>';
+  t.querySelector('.vw').textContent = b.dataset.answer;
+  t.querySelector('.vm').textContent = m || '';
+  t.querySelector('.ve').textContent = en || '';
+  t.querySelector('.vk').textContent = ko || '';
+  box.dataset.for = b.dataset.id; b.classList.add('on');
+});
+// 풀이 버튼 (추가 설명 + 예문)
+function moTarget(btn){ return btn.parentElement.tagName === 'H3' ? btn.parentElement.nextElementSibling : btn.nextElementSibling; }
+document.querySelectorAll('button.mo').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const t = moTarget(btn); if (!t || !t.classList.contains('more')) return;
+  t.hidden = !t.hidden; btn.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); btn.classList.toggle('on', !t.hidden);
+}));
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', () => {
+  document.querySelectorAll('.more').forEach(m => m.hidden = true);
+  document.querySelectorAll('button.mo').forEach(b => { b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
+}));
+// 칠판판 ↘ 줄 접기 (foldable 표만)
+document.querySelectorAll('table.bt.foldable tr.sub').forEach(sub => {
+  let par = sub.previousElementSibling;
+  while (par && par.classList.contains('sub')) par = par.previousElementSibling;
+  if (!par) return;
+  sub.classList.add('folded');
+  let tg = par.querySelector('button.fold');
+  if (!tg){
+    tg = document.createElement('button'); tg.type = 'button'; tg.className = 'fold'; tg.textContent = '▸';
+    tg.setAttribute('aria-expanded','false'); tg.setAttribute('aria-label','아래 줄 펼치기');
+    par.firstElementChild.appendChild(tg);
+    tg.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = tg.getAttribute('aria-expanded') !== 'true';
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.textContent = open ? '▾' : '▸';
+      let n = par.nextElementSibling;
+      while (n && (n.classList.contains('sub') || n.classList.contains('vexrow'))){ if (n.classList.contains('sub')) n.classList.toggle('folded', !open); n = n.nextElementSibling; }
+    });
+  }
+});
+
+apply();
+})();
+// 제목(줄) 누르면 아래 설명·예문 열기
+(function(){
+  const mk = () => { const t = document.createElement('span'); t.className = 'tg'; t.textContent = '▸'; t.setAttribute('aria-hidden','true'); return t; };
+  document.querySelectorAll('.frame li').forEach(li => {
+    const ex = [...li.children].filter(c => c.classList.contains('ex') || c.classList.contains('note'));
+    if (!ex.length) return;
+    li.classList.add('fx'); li.insertBefore(mk(), ex[0]);
+  });
+  document.querySelectorAll('.frame tr').forEach(tr => {
+    if (!tr.querySelector('.ex')) return;
+    tr.classList.add('fx'); const td = tr.querySelector('td'); if (td) td.appendChild(mk());
+  });
+  document.querySelectorAll('.frame h3').forEach(h => {
+    const n = h.nextElementSibling;
+    if (!n || !n.matches('p.note, p.ex.note')) return;
+    h.classList.add('fx'); n.classList.add('fx'); h.appendChild(mk());
+  });
+  let skip = false;
+  document.addEventListener('click', e => { skip = !!e.target.closest('.blank, .vex, .vexrow, button, a'); }, true);
+  document.addEventListener('click', e => {
+    if (skip) return;
+    const host = e.target.closest('.frame li.fx, .frame tr.fx, .frame h3.fx');
+    if (!host || e.target.closest('.ex')) return;
+    host.classList.toggle('open');
+  });
+})();
+
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>

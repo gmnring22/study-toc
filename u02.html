@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시제 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.signals li.fx{cursor:pointer}
+.signals li.fx>.ex,.signals li.fx>.note{display:none}
+.signals li.fx.open>.ex,.signals li.fx.open>.note{display:block}
+.signals .ex{margin-top:4px}
+.signals .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin:2px 0 6px;font-style:normal}
+.signals .note b{color:var(--ink)}
+.signals .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.signals li.open>.tg{transform:rotate(90deg)}
+.sig-hint{font:500 12px var(--f-body,inherit);color:var(--mute);margin-left:6px}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<style>
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+.blank.vx:not(.hid){cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
+.blank.vx.on{background:color-mix(in srgb,var(--line) 22%,transparent);border-radius:4px}
+.vex{display:block;margin:5px 0 2px;padding:5px 9px;border-left:2px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400}
+.vexrow td{color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400;padding:5px 9px;border-left:2px solid var(--line)}
+.vex .vw,.vexrow .vw{font-weight:600}
+.vex .ve,.vexrow .ve{display:block;font-style:italic}
+.vex .vk,.vexrow .vk{display:block;font-size:12px}
+.board .vex,.board .vexrow td{color:var(--chalk-dim);border-left-color:var(--chalk-dim);font-family:var(--f-body)}
+.board .vex .vw,.board .vexrow .vw{color:#fff}
+.board .blank.vx:not(.hid){text-decoration-color:var(--chalk-dim)}
+.board .blank.vx.on{background:rgba(255,255,255,.12)}
+.board .vexrow td{white-space:normal}
+.board .vex{font-size:13px;line-height:1.55;margin:0}
+button.mo{font:inherit;font-size:11.5px;font-weight:500;color:var(--mute);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:4px;cursor:pointer;vertical-align:2px;line-height:1.6}
+button.mo.on{background:color-mix(in srgb,var(--line) 22%,transparent)}
+h3 button.mo{font-family:var(--f-body)}
+.more{display:block;margin:6px 0 4px;padding:6px 10px;border-left:2px solid var(--line);color:var(--mute);font-size:12.8px;line-height:1.6;font-weight:400;font-family:var(--f-body)}
+.more[hidden]{display:none}
+.more b{color:var(--ink);font-weight:600}
+.more .me{display:block;margin:4px 0;font-style:italic}
+.frame li.fx>.ex,.frame tr.fx .ex,.frame tr.fx .note{display:none}
+.frame li.fx.open>.ex,.frame tr.fx.open .ex,.frame tr.fx.open .note{display:block}
+.frame li.fx,.frame tr.fx{cursor:pointer}
+.frame .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.frame .open>.tg,.frame tr.open .tg{transform:rotate(90deg)}
+#page.hide-ex .frame li.fx.open>.ex,#page.hide-ex .frame tr.fx.open .ex{display:none}
+.frame .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px;font-style:normal}
+.frame .note b{color:var(--ink)}
+.frame li.fx>.note{display:none}
+.frame li.fx.open>.note{display:block}
+.frame tr.rx{cursor:pointer}
+.frame tr.rx .tg,.frame tr.rx.open .tg{transform:none}
+.frame tr.exrow td{background:color-mix(in srgb,var(--card) 92%,var(--ink) 8%);padding:8px 12px 10px}
+.frame tr.exrow .ex,.frame tr.exrow .note{display:block}
+.frame tr.exrow .rxin{position:sticky;left:12px;max-width:min(760px,calc(100vw - 116px));white-space:normal}
+.frame .ten{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+.frame .tko{display:block;font-weight:600;color:var(--ink);margin-bottom:1px}
+.frame th small{font-weight:400;color:var(--mute)}
+.ex .ko{display:block;font-style:normal;color:var(--ink);opacity:.82;margin:0 0 4px}
+.ex b{font-style:normal;color:var(--ink)}
+.frame td.cx{cursor:pointer;border-radius:6px}
+.frame td.cx:hover .tko{text-decoration:underline dotted;text-underline-offset:3px}
+.frame td.cx.on{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.frame tr.cxrow td{background:color-mix(in srgb,var(--c) 6%,var(--card));padding:8px 12px 10px;border-left:3px solid var(--c)}
+.frame tr.cxrow .cxin{position:sticky;left:12px;max-width:min(760px,calc(100vw - 116px));white-space:normal;display:grid;gap:6px}
+.frame tr.cxrow .cxh{font-size:12px;font-weight:600;color:var(--c)}
+.frame tr.cxrow .cxe{font-family:"Times New Roman",Georgia,serif;font-size:15px;line-height:1.45}
+.frame tr.cxrow .cxk{display:block;font-family:var(--f-body);font-size:12.5px;color:var(--mute)}
+</style>
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 12–17 · 구문 20–26 · 9/14–9/21 강사 설명 반영</div>
+    <h1>시제 한 장</h1>
+    <p class="rule">기준점부터 잡아. 과거냐 지금이냐 미래냐 — 그다음에 그 전부터 이어졌나만 봐. <small>강사 설명 요약 · 9/14 · 9/21</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (시험용)</span>
+      <span class="st"><b>1</b>12시제 격자</span>
+      <span class="st"><b>2</b>단순 · 진행</span>
+      <span class="st"><b>3</b>현재가 미래 대신</span>
+      <span class="st"><b>4</b>완료 4용법</span>
+      <span class="st"><b>5</b>since · for · during</span>
+      <span class="st"><b>6</b>헷갈리는 짝</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">강사 칠판 9/14 · 9/21 + 12시제 격자 · 이것만 손으로 쓸 수 있으면 통과</span></div>
+    <div class="tbl"><table class="bt">
+      <tr class="axis"><td></td><td>← <b>과거</b></td><td><b>현재</b> (지금)</td><td><b>미래</b> →</td></tr>
+      <tr><td><i class="br">단순</i></td><td><i class="k">V-ed</i></td><td><i class="k">V(-s)</i></td><td><i class="k">will V</i></td></tr>
+      <tr><td><i class="br">진행</i></td><td><i class="k">was V-ing</i></td><td><i class="k">is V-ing</i></td><td><i class="k">will be V-ing</i></td></tr>
+      <tr class="sub"><td></td><td colspan="3">↘ 해석 : <i class="k">~하는 중이었다 · ~하는 중이다 · ~하고 있을 것이다</i></td></tr>
+      <tr><td><i class="br">완료</i></td><td><i class="k">had p.p.</i></td><td><i class="k">have p.p.</i></td><td><i class="k">will have p.p.</i></td></tr>
+      <tr class="sub"><td></td><td colspan="3">↘ have 뒤 V-ing ✕ → 반드시 <i class="k">p.p.</i></td></tr>
+      <tr><td><i class="br">완료진행</i></td><td>had been V-ing</td><td>have been V-ing</td><td>will have been V-ing</td></tr>
+      <tr class="axis"><td></td><td colspan="3">완료 = <b>기준점</b>까지 이어짐</td></tr>
+      <tr><td>X ~~~→ |</td><td colspan="3"><i class="k" data-ex="과거부터 기준점까지 이어지는 것 (how long)|I have lived here for ten years.|계속 · 완료 · 결과 = 이어짐 → 현재완료">지속성</i> (how long) → ① <i class="k">계속</i> ~해 왔다 ② <i class="k">완료</i> 막 ~했다 ③ <i class="k">결과</i> ~해 버렸다 (그래서 지금)</td></tr>
+      <tr><td>X · · · |</td><td colspan="3"><i class="k" data-ex="특정 시점 하나 (when · ago · yesterday)|I met him two years ago. (have met ✕)|점이면 단순과거 · ago + 현재완료 ✕">점</i> (when · ago) → ④ <i class="k">경험</i> ~한 적 있다 · when · ago 붙으면 단순과거</td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* since + <i class="k">과거시점</i> "~부터" · <i class="k">Since S 과거V</i>, S <i class="k">have p.p.</i> · for + <i class="k">기수</i> · during + <i class="k">기간</i></li>
+      <li>* 현재가 미래 대신 : ① <i class="k" data-ex="가다 · 오다 · 떠나다 · 도착하다 류 (go · come · leave · arrive · start · return)|The train leaves at 7 tomorrow.|미래 어구가 있어도 현재형으로 미래 표현 — 문장형식 1형식 동사와 같은 무리">왕래발착V</i> + 미래 어구 ② <i class="k" data-ex="when · before · after · until · as soon as · if · unless 로 시작하는 부사절|When he comes (will come ✕), I will tell him.|부사절 안 = 현재 · 주절 = will · 단 know if / when 같은 명사절이면 will 그대로">시간·조건 부사절</i> → 주절 <i class="k">will</i></li>
+      <li>* used to V (상태·행위) │ would V (<i class="k">행위만</i>) · will be V-ing = <i class="k" data-ex="will be V-ing = 부드럽게 돌려 말하기 (쿠션어)|Will you be using the car tonight?|강사: 대화문에 나옴">완곡</i></li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li><i class="k">ago</i> = 단순과거만 · 현재완료 ✕ · 앞에 얼마만큼 필수 <small>— 9/21 · 10/26</small></li>
+        <li>교재 13 If weather is fine, I would → <i class="k">will</i> (강사 판서 정정) <small>— 9/14</small></li>
+        <li>just · yet · already 암기 ✕ · 완료진행 "따로 안 배움" · 대과거 고치기 안 나옴 <small>— 9/14 · 9/21</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="핵심 원리">
+    <h3>핵심 원리 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 12 · 강사 설명</small></h3>
+    <span class="r"><b>①</b> 먼저 <i class="k">기준점</i> (과거 · 지금 · 미래)</span>
+    <span class="r"><b>②</b> 완료 = 기준점 <i class="k">앞에서 시작</i> → 기준점까지 영향</span>
+    <span class="r"><b>③</b> <i class="k">지속성</i>(how long) = 완료 · <i class="k">점</i>(when · ago) = 과거</span>
+    <span class="r"><b>④</b> 시험은 <i class="k">형태</i>를 본다 — have 뒤 · ago · since</span>
+  </section>
+
+  <div class="root-pill">시제</div>
+
+
+  <div class="sheet2">
+    <section id="m01" class="frame" style="--c:var(--c-past)" aria-label="단순시제">
+      <div class="fh"><span class="name"><i class="br">단순</i>시제</span><span class="gist">현재 = 습관·진리 · 과거 = 한 번</span></div>
+      <div class="tbl"><table>
+        <tr><th>시제</th><th>쓰임</th></tr>
+        <tr><td>현재<i class="gi" role="img" aria-label="중요"></i></td><td>① <i class="k">습관</i> ② 성향·성질 ③ <i class="k">사실·진리</i> ④ 줄거리 ⑤ <i class="k">속담·격언</i> ⑥ 미래 대용 (9/16 판서)<span class="ex">I always <b>get up</b> at 6.<span class="ko">→ 나는 항상 6시에 일어난다. (습관)</span>Water <b>consists</b> of hydrogen and oxygen.<span class="ko">→ 물은 수소와 산소로 이루어져 있다. (진리)</span>A friend in need <b>is</b> a friend indeed.<span class="ko">→ 어려울 때 친구가 진짜 친구다. (속담)</span>Here <b>comes</b> Mr. Kim.<span class="ko">→ 저기 김 선생님이 오신다. (눈앞 동작)</span></span><span class="note">진리 · 속담은 주절이 과거여도 현재 그대로 → 시제 일치 예외 (일치와 화법 한 장 ③).</span></td></tr>
+        <tr><td>과거</td><td><i class="k">한 번 일어남</i> (지속성 ✕) · 과거 습관<span class="ex">I <b>got up</b> at 6 this morning.<span class="ko">→ 나는 오늘 아침 6시에 일어났다. (한 번)</span>I often <b>went</b> shopping to New York.<span class="ko">→ 나는 뉴욕으로 쇼핑을 자주 가곤 했다. (과거 습관)</span>World War II <b>ended</b> in 1945.<span class="ko">→ 2차 세계대전은 1945년에 끝났다. (역사적 사실)</span>All the guests <b>(had) left</b> before he arrived.<span class="ko">→ 그가 도착하기 전에 손님들은 모두 떠났다. (before가 순서를 보여 줌 → 과거도 ○)</span></span><span class="note">역사적 사실 = 항상 과거 (시제 일치 예외). before · after가 순서를 보여 주면 과거완료 대신 과거도 ○.</span></td></tr>
+        <tr><td>미래</td><td>will = 의지 · 예정 / be going to<span class="ex">I <b>will</b> be 18 next birthday.<span class="ko">→ 나는 다음 생일에 18살이 된다. (단순 미래)</span>I <b>will</b> go home at all costs.<span class="ko">→ 나는 무슨 일이 있어도 집에 갈 거야. (의지)</span>I'm <b>going to</b> study at the university.<span class="ko">→ 나는 대학에서 공부할 예정이다. (미리 세운 계획)</span>It's cold here. I'<b>ll</b> close the door.<span class="ko">→ 여기 춥네. 내가 문 닫을게. (말하는 순간 결정 → will)</span>I am <b>about to</b> leave.<span class="ko">→ 나 막 나가려던 참이야. (be about to = 막 ~하려 함)</span>He <b>is taking</b> his test next Friday.<span class="ko">→ 그는 다음 주 금요일에 시험을 본다. (정해진 예정 = 현재진행)</span></span><span class="note">미리 정한 계획 = be going to / 말하는 순간 결정 = will.</span></td></tr>
+      </table></div>
+      <div class="card"><ul>
+        <li><b>현재가 미래 대신</b> ① <i class="k">왕래발착</i> <i class="k" data-ex="가다|I go to Busan tomorrow.|나는 내일 부산에 간다.">go</i> · <i class="k" data-ex="오다|He comes back next week.|그는 다음 주에 돌아온다.">come</i> · <i class="k" data-ex="떠나다|The train leaves at 7 tonight.|기차는 오늘 밤 7시에 떠난다.">leave</i> · <i class="k" data-ex="도착하다|She arrives tomorrow morning.|그녀는 내일 아침 도착한다.">arrive</i> + 미래 어구<i class="gi" role="img" aria-label="중요"></i></li>
+        <li>② <i class="k">시간·조건 부사절</i> (when · before · after · if · by the time) 안 → 주절은 will<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I'll call you when I <b>get</b> the email.<span class="ko">→ 이메일 받으면 전화할게. (when절 안 will get ✕)</span>I will help her if you <b>accept</b> my offer.<span class="ko">→ 네가 내 제안을 받아들이면 그녀를 도울게. (if절 안 현재)</span></span><span class="note">왕래발착 동사 + 미래 어구도 현재로 미래 : He <b>goes</b> to Europe tomorrow morning.</span></li>
+        <li>단 know <b>if / when</b> = <i class="k">명사절</i>이면 will 그대로<span class="ex">I don't know if he <b>will</b> come. ○<span class="ko">→ 그가 올지 모르겠다. (if절 = know의 목적어 → will 그대로)</span>Do you know the day when he <b>will</b> visit us?<span class="ko">→ 그가 우리를 찾아올 날을 아니? (when절이 the day를 꾸밈 → will ○)</span></span><span class="note">부사절만 현재. if · when 절이 <b>명사절(목적어)</b>이나 <b>형용사절(the day를 꾸밈)</b>이면 will 그대로.</span></li><li>주절이 과거면 종속절도 <i class="k">과거 쪽</i> (was · had p.p. · would)<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">He <b>said</b> he <b>would</b> come. (will ✕)<span style="font-style:normal;opacity:.78"> → 온다고 말했다</span></span><span class="note">예외(진리 · 역사 · 비교 · 가정법 · must)는 일치와 화법 한 장 ③에 모음.</span></li>
+      </ul></div>
+    </section>
+
+    <section id="m02" class="frame" style="--c:var(--c-mix)" aria-label="진행형">
+      <div class="fh"><span class="name"><i class="br">진행</i> · 진행 ✕ 동사</span><span class="gist">의지 없는 상태는 진행 ✕</span></div>
+      <div class="card"><ul>
+        <li>현재진행 = 지금 진행 + 습관·특징<span class="ex">I <b>am having</b> dinner now.<span class="ko">→ 나 지금 저녁 먹는 중이야.</span>I <b>am leaving</b> for London next Wednesday.<span class="ko">→ 나는 다음 주 수요일에 런던으로 떠난다. (정해진 가까운 미래)</span>Mary <b>is always complaining</b> about the class.<span class="ko">→ 메리는 맨날 수업 불평만 해. (always + 진행 = 못마땅함)</span></span><span class="note">be always V-ing = 너무 자주 해서 못마땅함.</span></li><li>while 절엔 진행이 자주 : 주절 과거 → while S <i class="k">was Ving</i><i class="gi" role="img" aria-label="중요"></i><span class="ex">The phone rang <b>while</b> I <b>was cooking</b>. (am cooking ✕)<span style="font-style:normal;opacity:.78"> → 요리하는데 전화가 울렸다</span></span></li>
+        <li>과거진행 · 미래진행 · will be V-ing = <i class="k">완곡(쿠션어)</i> — 대화문<span class="ex">She <b>was listening</b> to music when I got home.<span class="ko">→ 내가 집에 왔을 때 그녀는 음악을 듣고 있었다.</span>Mom <b>will be cooking</b> when you arrive home.<span class="ko">→ 네가 집에 도착할 때쯤 엄마는 요리하고 계실 거야.</span>Will you <b>be using</b> the car tonight?<span class="ko">→ 오늘 밤에 차 쓰실 건가요? (돌려 묻기)</span></span></li>
+      </ul></div>
+      <div class="tbl"><table>
+        <tr><th>진행 ✕</th><th>동사</th></tr>
+        <tr><td>상태</td><td><i class="k" data-ex="존재하다|Ghosts do not exist. (are not existing ✕)|유령은 존재하지 않는다.">exist</i> · <i class="k" data-ex="~에 속하다|This bag belongs to me. (is belonging ✕)|이 가방은 내 것이다.">belong</i> · <i class="k" data-ex="남아 있다 · 여전히 ~이다|The problem remains unsolved.|문제는 여전히 풀리지 않았다.">remain</i> · <i class="k" data-ex="닮다|She resembles her mother. (is resembling ✕)|그녀는 엄마를 닮았다.">resemble</i></td></tr>
+        <tr><td>지각</td><td><i class="k" data-ex="보이다|I see a ship. (am seeing ✕)|배가 보인다.">see</i> · <i class="k" data-ex="들리다|I hear a strange sound.|이상한 소리가 들린다.">hear</i> · <i class="k" data-ex="냄새가 나다|It smells good.|좋은 냄새가 난다.">smell</i> · <i class="k" data-ex="느끼다 · 느껴지다|I feel cold.|추워.">feel</i></td></tr>
+        <tr><td>생각</td><td><i class="k" data-ex="알다|I know the answer. (am knowing ✕)|나는 답을 안다.">know</i> · <i class="k" data-ex="이해하다|I understand you.|네 말 이해해.">understand</i> · <i class="k" data-ex="믿다|I believe him.|나는 그를 믿는다.">believe</i> · <i class="k" data-ex="기억하다|I remember his name. (am remembering ✕)|그의 이름이 기억난다.">remember</i> · <i class="k" data-ex="잊다|I forget her phone number.|그녀 번호를 잊었다.">forget</i></td></tr>
+        <tr><td>감정·소유</td><td><i class="k" data-ex="좋아하다|I like this song.|나는 이 노래를 좋아한다.">like</i> · <i class="k" data-ex="사랑하다|She loves her job.|그녀는 자기 일을 사랑한다.">love</i> · <i class="k" data-ex="가지고 있다|He has two cars. (is having two cars ✕)|그는 차가 두 대 있다.">have(가지다)</i> · <i class="k" data-ex="싫어하다|I hate waiting.|기다리는 게 싫다.">hate</i> · <i class="k" data-ex="소유하다|She owns a small shop. (is owning ✕)|그녀는 작은 가게를 갖고 있다.">own · possess</i><span class="ex">He <b>has</b> two cars. ○ / He <b>is having</b> two cars. ✕<span class="ko">→ 그는 차가 두 대 있다. (소유 have = 진행 ✕)</span>I <b>am having</b> lunch. ○<span class="ko">→ 나 점심 먹는 중이야. (have = 먹다 → 진행 ○)</span></span></td></tr>
+      </table></div>
+      <div class="card"><ul><li>의지 동작 뜻이면 진행 O : have(<i class="k">먹다</i>) · think(생각 중)</li></ul></div>
+    </section>
+  </div>
+
+  <section id="m03" class="frame" style="--c:var(--c-fut)" aria-label="완료">
+    <div class="fh"><span class="name"><i class="br">완료</i> 4용법 × 기준점 3</span><span class="gist">강사 시간선 · 어색하면 그냥 과거처럼 해석</span></div>
+    <div class="tbl"><table class="big">
+      <tr><th>용법</th><th>현재완료 <b>have / has p.p.</b><br><small>과거 → 지금까지</small></th><th>과거완료 <b>had p.p.</b><br><small>과거 이전 → 과거 기준점까지</small></th><th>미래완료 <b>will have p.p.</b><br><small>과거 · 지금 → 미래 기준점까지</small></th><th>신호</th></tr>
+      <tr class="rx" data-rx="계속"><td><b>계속</b> <span class="tg">▸</span></td><td><span class="tko">~해 왔다 (지금도)</span><span class="ten"><i class="k">has lived</i> here for 2 years</span></td><td><span class="tko">(그때까지) ~해 왔었다</span><span class="ten"><i class="k">had lived</i> there for 2 years</span></td><td><span class="tko">(그때가 되면) ~해 온 셈이다</span><span class="ten"><i class="k">will have lived</i> here for 10 years</span></td><td><i class="k" data-ex="~부터 (since + 과거 시점 / Since S 과거V)|I have lived here since 2020.|2020년부터 여기 살고 있다.">since</i> · <i class="k" data-ex="~ 동안 (for + 숫자 기간)|I have known him for ten years.|그를 안 지 10년 됐다.">for</i> · <i class="k" data-ex="~ 동안 (during + 기간 명사)|I have visited three cities during the vacation.|방학 동안 도시 세 곳을 가 봤다.">during</i> · <i class="k" data-ex="지금까지 (현재완료 신호)|We have sold 500 copies so far.|지금까지 500부를 팔았다.">so far</i> · <i class="k" data-ex="지난 ~ 동안|Prices have risen over the past five years.|지난 5년 동안 물가가 올랐다.">over the past</i></td></tr><tr class="exrow" hidden><td colspan="5"><div class="rxin"><span class="ex">I <b>have lived</b> in Seoul for two years.<span class="ko">→ 나는 서울에서 2년째 살고 있다. (지금도 삶)</span>I <b>have been</b> interested in soccer since 2024.<span class="ko">→ 나는 2024년부터 축구에 관심이 있어 왔다.</span>He <b>had worked</b> there for 7 years when I joined.<span class="ko">→ 내가 입사했을 때 그는 거기서 7년째 일하고 있었다. (과거완료)</span>I <b>will have lived</b> here for ten years next year.<span class="ko">→ 내년이면 여기 산 지 10년이 된다. (미래완료)</span></span><span class="note"><b>기준점 이전에 시작 → 기준점까지 계속.</b> 질문 신호 = <b>How long</b> have you ~?<br>since + <b>과거 시점</b> "~부터" (이래로 ✕) · <b>Since S 과거V</b>, S have p.p. — 출제 포인트 ⭐<br>for + <b>기수</b>(two years) · during + <b>기간 명사</b>(the vacation) · so far · over the past ~ · recently · lately<br>진행 ✕ 동사는 완료로 계속 : I <b>have known</b> him for 10 years. (have been knowing ✕)<br>과거완료 계속은 "해 왔었다"보다 단순과거처럼 해석하는 게 자연스러움</span></div></td></tr>
+      <tr class="rx" data-rx="완료"><td><b>완료</b> <span class="tg">▸</span></td><td><span class="tko">막 ~했다</span><span class="ten"><i class="k">has just finished</i></span></td><td><span class="tko">(그때) 막 ~했었다</span><span class="ten"><i class="k">had just finished</i> (when ~)</span></td><td><span class="tko">(그때쯤) 다 ~해 있을 것이다</span><span class="ten"><i class="k">will have finished</i> (by ~)</span></td><td><i class="k" data-ex="막 · 방금 (just now는 과거)|I have just finished my homework.|숙제를 막 끝냈다.">just</i> · <i class="k" data-ex="벌써 · 이미 (긍정문)|She has already left.|그녀는 벌써 떠났다.">already</i> · <i class="k" data-ex="아직 (부정) · 벌써 (의문)|I haven&#x27;t finished it yet. / Have you finished yet?|아직 못 끝냈다. / 벌써 끝냈니?">yet</i></td></tr><tr class="exrow" hidden><td colspan="5"><div class="rxin"><span class="ex">I <b>have just finished</b> the work. / I haven't finished it <b>yet</b>.<span class="ko">→ 방금 일을 끝냈다. / 아직 못 끝냈다.</span>We <b>had just finished</b> lunch when Donna entered.<span class="ko">→ 도나가 들어왔을 때 우리는 막 점심을 다 먹은 참이었다. (과거완료)</span>The pond <b>will have frozen</b> by tomorrow morning.<span class="ko">→ 내일 아침쯤이면 연못이 다 얼어 있을 것이다. (미래완료)</span></span><span class="note"><b>기준점(또는 그 가까이)에 끝남.</b> just · already · yet — 신호어 암기는 필요 없음<br><b>just</b> = 현재완료 · <b>just now</b> = 과거 (방금 전 한 시점) : I <b>finished</b> it just now.<br>already = 긍정 "벌써" · yet = 부정 "아직" / 의문 "벌써"</span></div></td></tr>
+      <tr class="rx" data-rx="결과"><td><b>결과</b> <span class="tg">▸</span></td><td><span class="tko">~해 버렸다 → 그래서 지금 없다</span><span class="ten"><i class="k">has gone</i> to Japan</span></td><td><span class="tko">~해 버리고 없었다</span><span class="ten"><i class="k">had gone</i> (when I visited)</span></td><td><span class="tko">(그때쯤) ~해 있을 것이다</span><span class="ten"><i class="k">will have come</i> home (by ~)</span></td><td><i class="k" data-ex="가 버리다 → 지금 없음|He has gone to Busan.|그는 부산에 가 버렸다. (지금 여기 없음)">go</i> · <i class="k" data-ex="와 있다|Spring has come.|봄이 왔다. (지금 봄이다)">come</i> · <i class="k" data-ex="떠나 버리다 · 두고 오다|I have left my phone at home.|휴대폰을 집에 두고 왔다. (지금 없음)">leave</i> · <i class="k" data-ex="잃어버리다 → 지금 없음|I have lost my key.|열쇠를 잃어버렸다. (지금 없음)">lose</i></td></tr><tr class="exrow" hidden><td colspan="5"><div class="rxin"><span class="ex">She <b>has gone</b> to Japan.<span class="ko">→ 그녀는 일본에 가 버렸다. (그래서 지금 여기 없음)</span>I <b>have lost</b> my ring. = I lost it and don't have it now.<span class="ko">→ 반지를 잃어버렸다. (그래서 지금 없음)</span>He <b>had gone</b> to Europe when I visited.<span class="ko">→ 내가 찾아갔을 때 그는 유럽에 가 버리고 없었다. (과거완료)</span>They <b>will have come</b> home by the time you start.<span class="ko">→ 네가 출발할 때쯤이면 그들은 집에 와 있을 것이다. (미래완료)</span></span><span class="note"><b>이전 사건이 기준점까지 영향</b> → "그래서 지금 ~이다"까지 읽힘. "~해 버렸다"가 어색하면 굳이 안 씀<br>자주 쓰는 동사 : go · come · leave · lose · buy · break<br>have <b>gone</b> = 가고 없다 (I have gone ✕) ↔ have <b>been</b> = 가 본 적 있다 · 갔다 왔다</span></div></td></tr>
+      <tr class="rx" data-rx="경험"><td><b>경험</b> <span class="tg">▸</span></td><td><span class="tko">~한 적 있다</span><span class="ten"><i class="k">has been</i> to Paris</span></td><td><span class="tko">(그 전에) ~한 적 없었다</span><span class="ten"><i class="k">had never seen</i> (before ~)</span></td><td><span class="tko">(그때쯤이면) 몇 번은 ~해 봤을 것이다</span><span class="ten"><i class="k">will have read</i> it twice</span></td><td><i class="k" data-ex="(의문문) 한 번이라도|Have you ever seen a ghost?|귀신 본 적 있어?">ever</i> · <i class="k" data-ex="한 번도 ~ 않다|I have never been to Japan.|일본에 가 본 적이 없다.">never</i> · <i class="k" data-ex="한 번|I have met him once.|그를 한 번 만난 적 있다.">once</i> · <i class="k" data-ex="전에 (부사)|I have seen this movie before.|이 영화 전에 본 적 있다.">before</i> · <i class="k" data-ex="두 번 · ~번|I have been to Paris twice.|파리에 두 번 가 봤다.">twice · ~ times</i></td></tr><tr class="exrow" hidden><td colspan="5"><div class="rxin"><span class="ex"><b>Have</b> you ever <b>been</b> to England?<span class="ko">→ 영국에 가 본 적 있니?</span>I <b>had never met</b> him until last year.<span class="ko">→ 작년 전까지 나는 그를 만난 적이 없었다. (과거완료)</span>I <b>will have been</b> there twice if I go again.<span class="ko">→ 한 번 더 가면 거기 두 번 가 보게 된다. (미래완료 · if절은 현재)</span></span><span class="note"><b>이전에 해 본 적 · 지속성 ✕(점).</b> ever · never · once · before · twice · many times<br>점이라서 <b>When · ago</b>가 붙으면 단순과거 : I <b>saw</b> it two years ago. (have seen ✕)<br>⭐ 미래완료 경험 = "그때쯤이면 몇 번은 해 봤을 것" (여러 차례)<br>Had you ever ~ <b>before you became</b> ~? → 경험 범위를 became 이전으로 한정</span></div></td></tr><tr class="rx" data-rx="완료진행"><td><b>완료진행</b> <span class="tg">▸</span></td><td><span class="tko">~해 오고 있다 (지금도 하는 중)</span><span class="ten"><i class="k">has been raining</i> for 2 hours</span></td><td><span class="tko">(그때까지) ~하고 있었다</span><span class="ten"><i class="k">had been running</i> all morning</span></td><td><span class="tko">(그때까지) ~하고 있을 것이다</span><span class="ten"><i class="k">will have been studying</i> for 2 years</span></td><td><i class="k" data-ex="~ 동안 (계속 하는 중)|It has been raining for two hours.|두 시간째 비가 오고 있다.">for</i> · <i class="k" data-ex="~부터 (계속 하는 중)|She has been studying since 9 a.m.|그녀는 오전 9시부터 공부하고 있다.">since</i> · <i class="k" data-ex="~ 내내|He had been running all morning.|그는 아침 내내 달리고 있었다.">all morning · all day</i> + 동작 동사</td></tr><tr class="exrow" hidden><td colspan="5"><div class="rxin"><span class="ex">It <b>has been raining</b> for two hours.<span class="ko">→ 두 시간째 비가 오고 있다. (지금도 오는 중)</span>He <b>has been working</b> as a consultant for 20 years.<span class="ko">→ 그는 20년째 컨설턴트로 일하고 있다.</span>He was exhausted. He <b>had been running</b> all morning.<span class="ko">→ 그는 녹초였다. 아침 내내 달리고 있었기 때문이다. (과거완료진행)</span>We <b>had been living</b> in Daegu for five years before we moved to Seoul.<span class="ko">→ 서울로 이사 오기 전까지 우리는 대구에서 5년째 살고 있었다.</span>Next year we <b>will have been living</b> in London for 10 years.<span class="ko">→ 내년이면 런던에서 산 지 10년째가 된다. (미래완료진행)</span></span><span class="note"><b>= 완료의 계속 + 진행 느낌.</b> 동작이 그 시점까지 <b>쉬지 않고 이어지는 중</b>임을 강조<br>I have lived here for 3 years. (사실) ↔ I have been living here for 3 years. (지금도 살고 있는 중 · 생생함)<br>진행 ✕ 동사는 완료진행도 ✕ : I have been knowing him ✕ → have known<br>시험 비중 낮음 — 모양(have been V-ing)만 알아보면 충분</span></div></td></tr>
+    </table></div>
+    
+    <div class="card"><h3>⭐ 완료 시험 포인트 <small>줄을 누르면 예문 · 해석</small></h3><ul><li><b>have</b> 뒤는 반드시 <b>p.p.</b> ⭐<i class="gi" role="img" aria-label="중요"></i><span class="ex">Prices <b>have</b> recently <b>risen</b>. (have recently rising ✕)<span class="ko">→ 물가가 최근 올랐다. (have와 p.p. 사이 부사로 눈 돌리기)</span></span><span class="note">have와 p.p. 사이에 부사가 끼거나, 뒤에 관계사절이 붙어 have를 놓치게 만드는 꼴로 나옴.</span></li><li>과거 시점 부사 + 현재완료 ✕ ⭐<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I <b>met</b> him two years <b>ago</b>. (have met ✕)<span class="ko">→ 나는 2년 전에 그를 만났다.</span><b>When did</b> you <b>arrive</b>? (When have you arrived ✕)<span class="ko">→ 언제 도착했니?</span></span><span class="note">ago · yesterday · last ~ · in 2020 · When ~? · just now → 단순과거. ago는 단독 ✕, 앞에 "얼마만큼"(two years) 필수.</span></li><li>끝난 기간도 과거 : in the last century · from 1990 to 1995 · throughout his school days<i class="gi" role="img" aria-label="중요"></i><span class="ex">They <b>lived</b> there <b>from 1990 to 1995</b>. (have lived ✕)<span style="font-style:normal;opacity:.78"> → 그때부터 그때까지 살았다</span><br>They <b>have lived</b> there <b>for the past five years</b>.<span style="font-style:normal;opacity:.78"> → 지난 5년 동안 살아 왔다 (지금까지)</span></span><span class="note">the past ~ years 앞에 for · over가 붙으면 지금까지라 현재완료.</span></li><li>since 두 모양 ⭐<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I have lived here <b>since 2020</b>.<span class="ko">→ 2020년부터 여기 살고 있다. (since + 시점 = 전치사)</span><b>Since</b> I <b>moved</b> here, I <b>have lived</b> alone.<span class="ko">→ 여기 이사 온 뒤로 혼자 살아 왔다. (Since S 과거V, S have p.p.)</span></span><span class="note">since절 안은 <b>과거</b>, 주절은 <b>현재완료</b>. since절에 현재완료 · 주절에 과거를 넣으면 ✕.</span></li><li>It has been ~ since<span class="ex">It <b>has been</b> five years <b>since</b> he <b>left</b>.<span class="ko">→ 그가 떠난 지 5년이 됐다.</span>= It <b>is</b> five years since he left. = Five years <b>have passed</b> since he left.<span class="ko">→ 같은 뜻 (구어는 It is도 씀)</span></span><span class="note">since 뒤 = 과거V. "~한 지 ~ 됐다" 해석.</span></li><li>by the time → 완료 짝<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">By the time you <b>arrive</b>, I <b>will have finished</b>.<span class="ko">→ 네가 도착할 때쯤이면 다 끝내 놓았을 것이다.</span>By the time he <b>arrived</b>, the train <b>had left</b>.<span class="ko">→ 그가 도착했을 때 기차는 이미 떠나 있었다.</span></span><span class="note">by the time + 현재 → will have p.p. / + 과거 → had p.p. 부사절 안 will ✕.</span></li><li>미래완료 신호<i class="gi" role="img" aria-label="중요"></i><span class="ex"><b>By the end of</b> this year, I <b>will have read</b> 50 books.<span class="ko">→ 올해 말이면 책을 50권 읽게 될 것이다.</span>I <b>will have lived</b> here for ten years <b>next year</b>.<span class="ko">→ 내년이면 여기 산 지 10년이 된다.</span></span><span class="note">by + 미래 시점 · by the end of ~ · next year + for 기간 → will have p.p.</span></li><li>과거완료 = 대과거<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I <b>lost</b> the watch my father <b>had given</b> me.<span class="ko">→ 아버지가 주셨던 시계를 잃어버렸다. (준 게 먼저)</span>I <b>had never seen</b> snow <b>before</b> I <b>moved</b> to Seoul.<span class="ko">→ 서울로 이사 오기 전까지 눈을 본 적이 없었다.</span></span><span class="note">과거 두 사건 중 먼저 일어난 쪽 = had p.p. before · after가 순서를 보여 주면 과거로도 ○ — 강사는 "대과거 고치기는 잘 안 나옴"이라 했지만 김영 기출에선 자주 물음 → 두 과거 중 먼저인 쪽 확인.</span></li><li>the first time (that) S <i class="k">have p.p.</i> = 이번이 처음<span class="ex">This is <b>the first time</b> I <b>have tried</b> it. (I try ✕)<span style="font-style:normal;opacity:.78"> → 이번에 처음 해 본다</span></span><span class="note">was로 시작하면 had p.p. : It was the first time I had tried it.</span></li></ul></div>
+    <div class="cards">
+      <div class="card"><h3>기준점 3</h3><ul>
+        <li>have p.p. : 과거 → <i class="k">지금</i>까지</li>
+        <li>had p.p. : 과거 이전 → <i class="k">과거</i> 기준점까지</li>
+        <li>will have p.p. : 과거 · 지금 → <i class="k">미래</i> 기준점까지</li>
+      </ul></div>
+      <div class="card"><h3>since · for · during <small>9/21 판서</small></h3><ul>
+        <li>since + <i class="k">과거 시점</i> "~부터" (이래로 ✕)<span class="ex">I have been interested in soccer <b>since 2024</b>.<span class="ko">→ 2024년부터 축구에 관심이 있어 왔다. (since + 시점)</span><b>Since</b> he <b>moved</b> here, he <b>has made</b> many friends.<span class="ko">→ 여기로 이사 온 뒤로 그는 친구를 많이 사귀었다. (Since S 과거V, S have p.p.)</span></span></li>
+        <li><i class="k">Since S + 과거V</i>, S + have p.p.</li>
+        <li>for + <i class="k">숫자 기간</i> · during + <i class="k">기간 명사</i></li>
+      </ul></div>
+      <div class="card"><h3>과거완료 읽기</h3><ul>
+        <li>had p.p. = 과거보다 <i class="k">더 먼저</i><span class="ex">He lost the bicycle he <b>had bought</b> the day before.<span class="ko">→ 그는 전날 산 자전거를 잃어버렸다. (산 게 먼저 = 대과거)</span></span></li>
+        <li>before / after로 순서 뻔하면 과거도 OK<span class="ex">All the guests <b>(had) left</b> before he arrived.<span class="ko">→ 그가 도착하기 전에 손님들은 모두 떠났다. (before가 순서를 보여 줌 → 과거도 ○)</span></span></li>
+        <li>완료진행 = 계속 + 진행 느낌만<span class="ex">It <b>has been raining</b> for two hours.<span class="ko">→ 두 시간째 비가 오고 있다.</span>He was exhausted. He <b>had been running</b> all morning.<span class="ko">→ 그는 녹초였다. 아침 내내 달리고 있었기 때문이다.</span>By the end of this year I <b>will have been studying</b> English for 2 years.<span class="ko">→ 올해 말이면 영어를 공부한 지 2년이 된다.</span></span><span class="note">진행 ✕ 동사(know · have 가지다)는 완료진행도 ✕ → have known.</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="m04" class="frame" style="--c:var(--c-solve)" aria-label="능동 수동 완료 비교"><div class="fh"><span class="name">능동 · 수동 · 완료 <i class="br">한 판 비교</i></span><span class="gist">have = 시제 담당 · be = 태 담당 · p.p. 앞 / been 뒤 한 단어로 판별</span></div><div class="tbl"><table class="big"><tr><th>시제</th><th>능동 <small>주어가 한다</small></th><th>수동 be p.p. <small>주어가 당한다</small></th></tr><tr><td><b>현재</b></td><td><span class="tko">분류한다</span><span class="ten">sort(s)</span></td><td><span class="tko">분류된다</span><span class="ten">is <b>sorted</b></span></td></tr><tr><td><b>과거</b></td><td><span class="tko">분류했다</span><span class="ten">sorted</span></td><td><span class="tko">분류되었다</span><span class="ten">was <b>sorted</b></span></td></tr><tr><td><b>⭐ 현재완료</b></td><td><span class="tko">분류했다 (그래서 지금)</span><span class="ten"><b>has</b> sorted</span></td><td><span class="tko">분류되었다 (그래서 지금)</span><span class="ten"><b>has been</b> sorted</span></td></tr><tr><td><b>과거완료</b></td><td><span class="tko">(그때까지) 분류했었다</span><span class="ten"><b>had</b> sorted</span></td><td><span class="tko">(그때까지) 분류되었었다</span><span class="ten"><b>had been</b> sorted</span></td></tr><tr><td><b>미래완료</b></td><td><span class="tko">(그때쯤) 분류해 놓았을 것이다</span><span class="ten"><b>will have</b> sorted</span></td><td><span class="tko">(그때쯤) 분류되어 있을 것이다</span><span class="ten"><b>will have been</b> sorted</span></td></tr><tr><td><b>⭐ 진행</b></td><td><span class="tko">분류하고 있다</span><span class="ten">is <b>sorting</b></span></td><td><span class="tko">분류되고 있다</span><span class="ten">is <b>being</b> sorted</span></td></tr><tr><td><b>⭐ 완료진행</b></td><td><span class="tko">(전부터) 계속 분류하고 있다</span><span class="ten"><b>has been</b> sorting</span></td><td><span class="tko">— 거의 안 씀</span><span class="ten">(has been being sorted)</span></td></tr><tr><td><b>조동사류</b></td><td><span class="tko">분류해야 한다</span><span class="ten">must · have to <b>sort</b></span></td><td><span class="tko">분류되어야 한다</span><span class="ten">must · have to <b>be</b> sorted</span></td></tr></table></div><div class="cards"><div class="card"><h3>have been 뒤 한 단어 <small>줄을 누르면 예문</small></h3><ul><li>형용사 · 명사 · 장소 → <b>be동사의 완료</b><span class="ex">I <b>have been</b> busy.<span class="ko">→ (요즘) 바빴다 · 바쁘다</span>He <b>has been</b> a teacher for 10 years.<span class="ko">→ 10년째 교사다</span>I <b>have been</b> to Paris.<span class="ko">→ 파리에 가 봤다</span></span></li><li>V-ing → <b>완료진행</b> (능동)<span class="ex">It <b>has been raining</b> for 3 hours.<span class="ko">→ 세 시간째 비가 오고 있다 (지금도)</span></span><span class="note">우리말은 "~하고 <b>있다</b>"로 끝냄. "있었다"는 had been V-ing</span></li><li>p.p. → <b>완료 수동</b><span class="ex">Prices <b>have been raised</b>.<span class="ko">→ 가격이 인상되었다 (그래서 지금 높다)</span></span></li></ul></div><div class="card"><h3>being 세 쓰임</h3><ul><li>be + <b>being p.p.</b> = 진행 수동<span class="ex">The bridge <b>is being repaired</b>.<span class="ko">→ 다리가 보수되고 있다</span>The car <b>was being washed</b> when I arrived.<span class="ko">→ 내가 갔을 때 세차되고 있었다</span></span><span class="note">The bridge <b>is repairing</b> ✕ — 다리가 직접 고치는 꼴</span></li><li>being + <b>형용사</b> = 일시적으로 그렇게 굴다<span class="ex">He <b>is being</b> rude.<span class="ko">→ (지금) 무례하게 굴고 있다</span>He <b>is</b> rude.<span class="ko">→ 원래 무례한 사람이다</span></span></li><li>동명사 · 분사구문의 being<span class="ex">I hate <b>being ignored</b>.<span class="ko">→ 무시당하는 게 싫다</span><b>Being</b> tired, I went to bed.<span class="ko">→ 피곤해서 일찍 잤다 (Being 흔히 생략)</span></span></li></ul></div><div class="card"><h3>⭐ 고르는 법 <small>시험</small></h3><ul><li>p.p. 앞 한 단어 : <b>have</b> = 완료(시제) · <b>be</b> = 수동(태)<span class="ex">The staff <b>have</b> sorted them.<span class="ko">→ 직원들이 분류했다 (완료 · 능동)</span>The receipts <b>are</b> sorted.<span class="ko">→ 영수증이 분류된다 (수동)</span></span><span class="note">둘 다 오면 순서는 항상 have → been → p.p.</span></li><li>been 뒤 V-ing / p.p. = <b>목적어</b>로 판정<span class="ex">The staff have been <b>sorting</b> the receipts.<span class="ko">→ 목적어 있음 → 능동 → V-ing</span>The receipts have been <b>sorted</b> by the staff.<span class="ko">→ 목적어 없음 · by ~ → 수동 → p.p.</span></span><span class="note">수동 자리에 V-ing로 끝나면 ✕ (being + p.p.는 ○)</span></li><li>주어가 <b>스스로</b> 하나, <b>당하나</b><span class="ex">The bridge <b>is shaking</b>.<span class="ko">→ 다리가 흔들리고 있다 (스스로 → 자동사 진행 ○)</span>Prices <b>are rising</b>. / Prices <b>are being raised</b>.<span class="ko">→ 가격이 오르고 있다 (rise 자동사) / 가격이 인상되고 있다 (raise 타동사)</span></span><span class="note">자동사는 수동 ✕ → are being risen ✕ · have been happened ✕</span></li></ul></div></div></section>
+<section id="m05" class="frame" style="--c:var(--c-wish)" aria-label="헷갈리는 짝">
+    <div class="fh"><span class="name"><i class="br">헷갈리는</i> 짝</span><span class="gist">시험은 이 경계에서 나온다</span></div>
+    <div class="tbl"><table>
+      <tr><th>짝</th><th>가르는 기준</th></tr>
+      <tr><td>과거 vs 현재완료</td><td>yesterday · <i class="k">ago</i> · last → 과거 │ since · for · so far → 현재완료<span class="ex">He <b>has gone</b> to Masan. ↔ He <b>went</b> to Masan <b>just now</b>.<span class="ko">→ 그는 마산에 가 버렸다(지금 없음). ↔ 그는 방금 마산에 갔다(한 시점).</span>The store <b>has closed</b>. ↔ The store <b>closed</b> yesterday.<span class="ko">→ 가게가 문을 닫았다(지금도 닫혀 있음). ↔ 가게는 어제 문을 닫았다.</span><b>Have</b> you <b>finished</b>? ↔ <b>When did</b> you finish?<span class="ko">→ 다 끝냈니? ↔ 언제 끝냈니? (When = 시점 → 과거)</span></span><span class="note"><b>just</b> = 현재완료 · <b>just now</b> = 과거 (방금 전 한 시점). When으로 묻는 의문문 = 시점 → 과거.</span></td></tr>
+      <tr><td>gone vs been</td><td>have <i class="k">gone</i> = 가고 없다 │ have <i class="k">been</i> = 가 본 적 있다<span class="ex">She <b>has gone</b> to Japan.<span class="ko">→ 그녀는 일본에 가 버렸다. (지금 여기 없음)</span><b>Have</b> you ever <b>been</b> to England?<span class="ko">→ 영국에 가 본 적 있니? (경험)</span>I <b>have been</b> to the bank.<span class="ko">→ 나 은행에 갔다 왔어.</span></span><span class="note">I <b>have gone</b> to ~ ✕ — 말하는 내가 여기 있으니 "가고 없다"가 성립 안 함.</span></td></tr>
+      <tr><td>부사절 vs 명사절</td><td>시간·조건 부사절 → <i class="k">현재</i> │ 목적어 명사절 → <i class="k">will</i></td></tr>
+      <tr><td>used to vs would</td><td>상태 습관은 <i class="k">used to</i>만<span class="ex">There <b>used to</b> be a tree here. ○ / There <s>would</s> be ✕<span class="ko">→ 예전엔 여기 나무가 있었다. (상태 → used to만)</span>We <b>would</b> play soccer after school. ○<span class="ko">→ 우리는 방과 후에 축구를 하곤 했다. (행동 반복 → would ○)</span></span></td></tr>
+    </table></div>
+  </section>
+
+  <section id="m07" class="frame" style="--c:var(--c-wish)" aria-label="명령문 and or">
+      <div class="fh"><span class="name">명령문, <i class="br">and / or</i></span><span class="gist">9/16 ⭐ "시제 문제로 출제"</span></div>
+      <div class="card"><ul>
+        <li>명령문, <i class="k">and</i> S will V = ~해라, <i class="k">그러면</i> ~할 것이다<span class="ex">Study hard, and you <b>will</b> pass.<span class="ko">→ 열심히 공부해라, 그러면 합격할 것이다.</span></span></li>
+        <li>명령문, <i class="k">or</i> S will V = ~해라, <i class="k">그렇지 않으면</i> ~할 것이다<span class="ex">Hurry up, or you <b>will</b> miss the bus.<span class="ko">→ 서둘러라, 그렇지 않으면 버스를 놓칠 것이다.</span></span></li>
+        <li>뒤 절 = <i class="k">will</i> (시간·조건 부사절처럼 현재로 바꾸지 않음)</li>
+      </ul></div>
+    </section>
+  <details class="rest"><summary>위와 겹치거나 덜 급한 칸 4개 (완료 정의 · 해석 · 다른 단원 · 더 챙길 것)</summary>
+<section id="m06" class="frame" style="--c:var(--c-mix)" aria-label="완료 4용법 정의">
+      <div class="fh"><span class="name">완료 <i class="br">4용법</i> 정의</span><span class="gist">9/16 3교시 강사 말 · 신호어는 9/21 슬라이드</span></div>
+      <div class="card"><ul>
+        <li><b>계속</b> 기준점 <i class="k">이전에 시작 → 기준점까지 계속</i> · since · for · during · <i class="k">so far</i></li>
+        <li><b>완료</b> 기준점(또는 그 가까운 때)에 <i class="k">끝남</i> · just · already · yet</li>
+        <li><b>결과</b> 이전 사건이 <i class="k">기준점까지 영향</i> · "~해 버렸다"가 어색하면 안 씀</li>
+        <li><b>경험</b> 이전에 해 본 적 · <i class="k">지속성 ✕</i> · ever · never · once · <i class="k">before</i></li>
+        <li>for + <i class="k">기수</i>(개수) — 수사 = 기수 · 서수(the ~) · 배수사</li>
+      </ul></div>
+    </section>
+<section id="m08" class="frame" style="--c:var(--c-time)" aria-label="시제 해석 독해">
+      <div class="fh"><span class="name">시제 <i class="br">해석</i> · 독해</span><span class="gist">9/16 · 9/21 · 9/23 강사</span></div>
+      <div class="card"><ul>
+        <li>진행이 한국어로 어색하면 <i class="k">과거처럼</i> · 과거완료 계속도 "해왔었다" 대신 단순과거처럼</li>
+        <li>Had you ever ~ before you became ~? = became 이전으로 한정 ("굳이 그렇게까지 안 씀, 참고")</li>
+        <li>By the end of ~ = <i class="k">미래완료</i> 신호 · so far = <i class="k">현재완료</i> 신호 (9/23 EXERCISE)</li>
+        <li>I don't think (that) I will be staying ~ — think 뒤 that 생략 = 명사절① (9/23)</li>
+        <li>미래 시제는 <i class="k">표현 방법</i>이 중요 → 독해에서 나옴 (9/16)</li>
+      </ul></div>
+    </section>
+<section id="m09" class="frame" style="--c:var(--c-solve)" aria-label="다른 단원 시제">
+      <div class="fh"><span class="name">다른 단원에서 또 나온 <i class="br">시제</i></span><span class="gist">수업 기록 대조</span></div>
+      <div class="card"><ul>
+        <li>수동 : be <i class="k">being</i> p.p. (진행) · have <i class="k">been</i> p.p. (완료) — 바꾸라는 문제는 없음 (9/23)</li>
+        <li>준동사 : <i class="k">to have p.p.</i> · <i class="k">having p.p.</i> = 본동사보다 <i class="k">앞</i> (9/28) · claims to have met</li>
+        <li>조동사 : 서법 → <i class="k">have</i>(시제) → been(태) → p.p. 순서 (10/5)</li>
+        <li>가정법 : 시제를 <i class="k">한 칸 뒤로</i> (현재 반대 = 과거 · 과거 반대 = 과거완료) (10/12)</li>
+        <li>오류 찾기 : 시제가 이상하면 <i class="k">밑줄 없는 다른 동사</i>로 시제 확인 (10/28 종강)</li>
+      </ul></div>
+    </section>
+<section id="m10" class="frame" style="--c:var(--c-past)" aria-label="튜터 추가">
+    <div class="fh"><span class="name">튜터가 보기에 더 챙길 것</span><span class="gist">수업에서 따로 강조 안 함 · 편입 문법에 자주 나오는 모양</span></div>
+    <div class="tbl"><table>
+      <tr><th>포인트</th><th>모양 · 예</th></tr>
+      <tr><td><b>by the time</b></td><td>By the time S <i class="k">현재V</i>, S <i class="k">will have p.p.</i> / By the time S 과거V, S <i class="k">had p.p.</i><span class="ex">By the time you <b>arrive</b>, I <b>will have finished</b>.<span class="ko">→ 네가 도착할 때쯤이면 나는 다 끝내 놓았을 것이다.</span></span></td></tr>
+      <tr><td><b>과거 시점 부사</b></td><td>yesterday · last ~ · in 2020 · <i class="k">When ~?</i> + 현재완료 <i class="k">✕</i><span class="ex"><b>When did</b> you finish? (When have you finished ✕)<span class="ko">→ 언제 끝냈니?</span></span></td></tr>
+      <tr><td><b>It has been ~ since</b></td><td>It <i class="k">has been</i> 3 years <i class="k">since</i> S <i class="k">과거V</i> = ~한 지 3년 됐다<span class="ex">It has been three years since we <b>met</b>.<span class="ko">→ 우리가 만난 지 3년이 됐다.</span>= Three years <b>have passed</b> since we met.<br>= We met three years <b>ago</b>.</span></td></tr>
+      <tr><td><b>시제 일치</b></td><td>주절 과거 → 종속절 과거 / 과거완료 · 예외 = <i class="k">진리 · 습관</i>은 현재 그대로<span class="ex">주절 현재 → 종속절 자유 : He <b>says</b> he <b>was</b> busy yesterday. / he <b>will be</b> busy.<span class="ko">→ 그는 어제 바빴다고 / 바쁠 거라고 말한다.</span>주절 과거로 바뀌면 한 칸씩 :<br>is → <b>was</b> · will → <b>would</b> · has been · was → <b>had been</b><br>He said he <b>had been</b> busy before.<span class="ko">→ 그는 전에 바빴었다고 말했다.</span></span><span class="note"><b>예외 6</b><br>① 습관 · 사실 = 현재 : Did you know swallows <b>migrate</b> in April?<br>② 진리 · 속담 = 현재 : the square of 10 <b>is</b> 100<br>③ 역사적 사실 = 과거 : America <b>was discovered</b> in 1492<br>④ 비교 than · as 뒤 = 자유 : He was healthier than he <b>is</b> now<br>⑤ 가정법 = 그대로 : if she <b>were</b> a bird<br>⑥ must · ought to · used to · had better = 그대로</span></td></tr>
+      <tr><td><b>미래 표현</b></td><td>will · be going to · <i class="k">be about to</i>(막 ~하려 함) · be to · 현재진행(정해진 예정)</td></tr>
+    </table></div>
+  </section>
+  </details>
+
+  <section class="signals" aria-label="시험 신호">
+    <h2>⭐ 시험 신호 9 <small class="sig-hint">누르면 예문 · 설명</small></h2>
+    <ol>
+      <li>have 뒤 V-ing → p.p. (사이 부사 · 뒤 관계사로 눈 돌림 · 24 숭실)<span class="ex">The company has recently <b>expanded</b> its market. (has expanding ✕)<span class="ko">→ 그 회사는 최근 시장을 넓혔다.</span></span><span class="note">have 바로 뒤 칸은 <b>p.p.만</b>. 출제자는 have와 빈칸 사이에 부사(already · recently)를 끼우거나, 뒤에 관계절을 붙여 눈을 돌려요. been 뒤라면 -ing ○ (완료진행)와 구분. 9/14 2교시 50:23</span></li>
+      <li>ago + 현재완료 → 단순과거<span class="ex">I <b>met</b> him two years ago. (have met ✕)<span class="ko">→ 나는 2년 전에 그를 만났다.</span></span><span class="note">ago · yesterday · last ~ · in 2020 · When ~? · just now = <b>점</b>이라 단순과거. 현재완료는 기간(선)이라 같이 못 써요. 9/21 1교시 25:04</span></li>
+      <li>ago 단독 ✕ — 앞에 얼마만큼<span class="ex">He left <b>three days</b> ago. (He left ago ✕)<span class="ko">→ 그는 사흘 전에 떠났다.</span></span><span class="note">ago = "(지금부터) 얼마만큼 전"이라 앞에 기간이 꼭 있어야 해요. 막연히 '예전에'는 before · once · long ago.</span></li>
+      <li>since 두 모양 (since + 시점 / Since S 과거V)<span class="ex">I have lived here <b>since 2020</b>. / I have lived here <b>since I moved</b> to Seoul.<span class="ko">→ 2020년부터 / 서울로 이사 온 뒤로 여기 살고 있다.</span></span><span class="note">since절 안은 <b>과거</b> (since I have moved ✕), 주절은 <b>have p.p.</b> · since + 기간 ✕ → for (since five years ✕) · It has been 10 years since we met. · 주절이 단순시제면 since = ~때문에 (이유)</span></li>
+      <li>시간·조건 부사절 안 will → 현재<span class="ex">I'll call you when he <b>arrives</b>. (will arrive ✕)<span class="ko">→ 그가 도착하면 전화할게.</span></span><span class="note">그 절을 빼도 문장이 완전하면 부사절 → 미래도 현재형. when · if · before · after · until · as soon as · unless · provided that</span></li>
+      <li>know if / when 명사절은 will 유지<span class="ex">I don't know when he <b>will arrive</b>.<span class="ko">→ 그가 언제 도착할지 모르겠다.</span></span><span class="note">빼면 불완전(know의 목적어) → 명사절 → will ○. Let me know if he <b>comes</b> (오면 알려 줘) vs if he <b>will come</b> (올지 알려 줘)</span></li>
+      <li>진행 ✕ 동사 (resemble · know) + -ing<span class="ex">She <b>resembles</b> her mother. (is resembling ✕)<span class="ko">→ 그녀는 엄마를 닮았다.</span></span><span class="note">상태 · 소유 · 인식 동사: resemble · belong · know · own · contain · consist · cost. 가까운 미래 현재진행에도 ✕ (am knowing tomorrow ✕ → will know). have가 '먹다 · 보내다'면 진행 ○ (having lunch)</span></li>
+      <li>will be V-ing 완곡 = 대화문<span class="ex"><b>Will you be using</b> the car tonight?<span class="ko">→ 오늘 밤에 차 쓰실 건가요? (예정만 부드럽게 묻기)</span></span><span class="note">Will you use ~?는 부탁 · 요구처럼 들릴 수 있어서, 상대 예정을 공손히 물을 땐 미래진행. 대화문 빈칸에 나와요.</span></li>
+      <li>명령문, and / or + S will V (시제 문제로 출제)<span class="ex">Hurry up, <b>or</b> you <b>will miss</b> the bus.<span class="ko">→ 서둘러, 안 그러면 버스 놓친다.</span></span><span class="note">명령문 + and = ~하면 / + or = 안 그러면. 뒤는 조건 부사절이 아니라 <b>will V</b>. = If you don't hurry, you will miss the bus.</span></li>
+    </ol>
+  </section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거: 문법 12–17 · 구문 20–26 · 고교영문법 3300제 UNIT 05–07 · 36(펼침 예문) · 9/14 · 9/16 · 9/21 강사 판서·자막. ⭐ = 강사가 "나온다 · 출제됨"이라고 한 것. 강사 말은 자막 기준이라 표현이 조금 다를 수 있음. 12/25에 김영 기출 1단계 2장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('m2-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('m2-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  if (el.dataset.ex){ b.dataset.ex = el.dataset.ex; b.classList.add('vx'); }
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '✍ 12시제 격자 (단순 · 진행 · 완료 × 과거 · 현재 · 미래)',
+  '✍ 완료 시간선 — 지속성 3용법 / 점 = 경험',
+  '✍ since 두 모양 · for · during',
+  '✍ 현재가 미래 대신 2가지',
+  '단순시제 쓰임 (습관 · 진리 · 한 번)',
+  '진행 ✕ 동사 4묶음',
+  '완료 4용법 해석 (현재완료 / 과거완료)',
+  '기준점 3 (have · had · will have)',
+  '헷갈리는 짝 4줄',
+  'ago · have 뒤 p.p. 함정'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+// 동사 누르면 예문 (뜻 · 예문 · 해석)
+let vxSkip = false;
+document.addEventListener('click', e => { const b = e.target.closest('.blank'); vxSkip = !!(b && b.classList.contains('hid')); }, true);
+function vxClear(){ document.querySelectorAll('.vex, .vexrow').forEach(x => x.remove()); document.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on')); }
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', vxClear));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.blank.vx');
+  if (!b || vxSkip) return;
+  let host = b.closest('li, tr');
+  if (!host) return;
+  // 칠판판 표 안이면 표 아래에 설명 칸 하나 (표가 가로로 길어서)
+  if (host.tagName === 'TR' && host.closest('.board')) host = host.closest('.tbl');
+  const isRow = host.tagName === 'TR';
+  let box = isRow ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vexrow') ? host.nextElementSibling : null)
+                  : host.classList.contains('tbl') ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vex') ? host.nextElementSibling : null)
+                  : host.querySelector(':scope > .vex');
+  if (box && box.dataset.for === b.dataset.id){ box.remove(); b.classList.remove('on'); return; }
+  host.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on'));
+  if (!box){
+    if (isRow){ box = document.createElement('tr'); box.className = 'vexrow'; const td = document.createElement('td'); td.colSpan = host.children.length; box.appendChild(td); host.after(box); }
+    else { box = document.createElement('div'); box.className = 'vex'; if (host.classList.contains('tbl')) host.after(box); else host.appendChild(box); }
+  }
+  const t = isRow ? box.firstChild : box;
+  const [m, en, ko] = b.dataset.ex.split('|');
+  t.innerHTML = '<span class="vw"></span> <span class="vm"></span><span class="ve"></span><span class="vk"></span>';
+  t.querySelector('.vw').textContent = b.dataset.answer;
+  t.querySelector('.vm').textContent = m || '';
+  t.querySelector('.ve').textContent = en || '';
+  t.querySelector('.vk').textContent = ko || '';
+  box.dataset.for = b.dataset.id; b.classList.add('on');
+});
+// 풀이 버튼 (추가 설명 + 예문)
+function moTarget(btn){ return btn.parentElement.tagName === 'H3' ? btn.parentElement.nextElementSibling : btn.nextElementSibling; }
+document.querySelectorAll('button.mo').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const t = moTarget(btn); if (!t || !t.classList.contains('more')) return;
+  t.hidden = !t.hidden; btn.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); btn.classList.toggle('on', !t.hidden);
+}));
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', () => {
+  document.querySelectorAll('.more').forEach(m => m.hidden = true);
+  document.querySelectorAll('button.mo').forEach(b => { b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
+}));
+
+apply();
+})();
+
+// 줄 누르면 예문 · 설명 열기
+(function(){
+  const mk = () => { const t = document.createElement('span'); t.className = 'tg'; t.textContent = '▸'; t.setAttribute('aria-hidden','true'); return t; };
+  document.querySelectorAll('.frame li, .signals li').forEach(li => {
+    const ex = [...li.children].filter(c => c.classList.contains('ex') || c.classList.contains('note'));
+    if (!ex.length) return;
+    li.classList.add('fx'); li.insertBefore(mk(), ex[0]);
+  });
+  document.querySelectorAll('.frame tr').forEach(tr => {
+    if (tr.classList.contains('exrow') || tr.classList.contains('rx')) return;
+    if (!tr.querySelector('.ex, .note')) return;
+    tr.classList.add('fx'); const td = tr.querySelector('td'); if (td) td.appendChild(mk());
+  });
+  let skip = false;
+  document.addEventListener('click', e => { skip = !!e.target.closest('.blank, .vex, .vexrow, button, a'); }, true);
+  document.addEventListener('click', e => {
+    if (skip) return;
+    const host = e.target.closest('.frame li.fx, .frame tr.fx, .signals li.fx');
+    if (!host || e.target.closest('.ex')) return;
+    host.classList.toggle('open');
+  });
+})();
+
+// 4용법 표 : 줄 누르면 아래에 예문
+document.querySelectorAll('.frame tr.rx').forEach(tr => {
+  tr.addEventListener('click', e => {
+    if (e.target.closest('.blank, .vex, button, a')) return;
+    let n = tr.nextElementSibling; while (n && (n.classList.contains('vexrow') || n.classList.contains('cxrow'))) n = n.nextElementSibling; if (!n || !n.classList.contains('exrow')) return;
+    n.hidden = !n.hidden; tr.classList.toggle('open', !n.hidden); const t = tr.querySelector('.tg'); if (t) t.textContent = n.hidden ? '▸' : '▾';
+  });
+});
+
+// 4용법 표 : 칸 누르면 그 칸 예문 3개
+(function(){
+const CX = {"계속": [[["She <b>has worked</b> at this hospital since 2019.", "2019년부터 이 병원에서 일해 왔다 (지금도)"], ["We <b>have known</b> each other for over ten years.", "알고 지낸 지 10년이 넘었다"], ["How long <b>have</b> you <b>been</b> married?", "결혼한 지 얼마나 됐어요?"]], [["By the time he retired, he <b>had taught</b> for 40 years.", "은퇴할 무렵 그는 40년째 가르쳐 왔었다"], ["They <b>had been</b> friends since childhood when they started the company.", "회사를 차렸을 때 둘은 어릴 때부터 친구였다"], ["The house <b>had stood</b> empty for years before we bought it.", "우리가 사기 전까지 그 집은 몇 년째 비어 있었다"]], [["Next month, I <b>will have worked</b> here for five years.", "다음 달이면 여기서 일한 지 5년이 된다"], ["By 2030, they <b>will have been</b> married for 20 years.", "2030년이면 결혼한 지 20년이 된다"], ["By the time the show ends, the actor <b>will have been</b> on stage for three hours.", "공연이 끝날 무렵이면 그 배우는 3시간째 무대에 있는 셈이다"]]], "완료": [[["The bus <b>has just left</b>.", "버스가 방금 떠났다"], ["<b>Have</b> you <b>finished</b> your report yet?", "보고서 벌써 다 썼어?"], ["I <b>have already eaten</b>, thanks.", "이미 먹었어, 고마워"]], [["The movie <b>had already started</b> when we arrived.", "우리가 도착했을 때 영화는 이미 시작한 뒤였다"], ["She <b>had just fallen</b> asleep when the phone rang.", "전화가 울렸을 때 그녀는 막 잠든 참이었다"], ["I <b>had not finished</b> my homework yet when Mom came home.", "엄마가 오셨을 때 숙제를 아직 못 끝낸 상태였다"]], [["I <b>will have finished</b> this book by Friday.", "금요일까지는 이 책을 다 읽어 놓을 것이다"], ["The workers <b>will have repaired</b> the road by next week.", "다음 주쯤이면 도로 보수가 끝나 있을 것이다"], ["<b>Will</b> you <b>have finished</b> dinner by eight?", "8시까지 저녁 다 먹었을까?"]]], "결과": [[["Someone <b>has stolen</b> my bike.", "누가 내 자전거를 훔쳐 갔다 (그래서 지금 없다)"], ["He <b>has broken</b> his leg, so he can't play today.", "다리가 부러져서 오늘 못 뛴다"], ["Winter <b>has come</b>.", "겨울이 왔다 (지금 겨울이다)"]], [["When I returned to my car, someone <b>had taken</b> my wallet.", "차로 돌아왔을 땐 누가 지갑을 가져가고 없었다"], ["She couldn't pay because she <b>had left</b> her card at home.", "카드를 집에 두고 와서 계산을 못 했다"], ["By the time the firefighters came, the fire <b>had spread</b> to the roof.", "소방관이 왔을 땐 불이 이미 지붕까지 번져 있었다"]], [["By the time you read this letter, I <b>will have gone</b>.", "네가 이 편지를 읽을 때쯤이면 난 떠나고 없을 것이다"], ["The snow <b>will have melted</b> by next week.", "다음 주쯤이면 눈이 다 녹아 있을 것이다"], ["By noon, the price <b>will have doubled</b>.", "정오쯤이면 가격이 두 배가 돼 있을 것이다"]]], "경험": [[["I <b>have never tried</b> Indian food.", "인도 음식을 먹어 본 적이 없다"], ["<b>Have</b> you ever <b>met</b> a famous person?", "유명인을 만나 본 적 있어?"], ["She <b>has visited</b> Jeju three times.", "제주에 세 번 가 봤다"]], [["Before that trip, I <b>had never flown</b> on a plane.", "그 여행 전까지 비행기를 타 본 적이 없었다"], ["He said he <b>had seen</b> the movie twice.", "그 영화를 두 번 봤다고 말했다"], ["<b>Had</b> you ever <b>driven</b> a car before you got your license?", "면허 따기 전에 운전해 본 적 있었어?"]], [["If I watch it again, I <b>will have seen</b> it five times.", "한 번 더 보면 다섯 번 보는 셈이 된다 (if절은 현재)"], ["By the end of this tour, she <b>will have performed</b> in 30 cities.", "이번 투어가 끝나면 30개 도시에서 공연해 본 셈이 된다"], ["By graduation, I <b>will have taken</b> this exam three times.", "졸업 때면 이 시험을 세 번 본 셈이 된다"]]], "완료진행": [[["I <b>have been waiting</b> for you for an hour.", "한 시간째 너를 기다리고 있어"], ["She <b>has been learning</b> Spanish since March.", "3월부터 스페인어를 배우고 있다"], ["How long <b>have</b> you <b>been studying</b> for the exam?", "시험공부 얼마나 하고 있어?"]], [["Her eyes were red because she <b>had been crying</b>.", "울고 있었던 탓에 눈이 빨갰다"], ["We <b>had been driving</b> for six hours when the car broke down.", "차가 고장 났을 때 우리는 6시간째 운전 중이었다"], ["He <b>had been working</b> there for a year before he got promoted.", "승진하기 전까지 1년째 그곳에서 일하고 있었다"]], [["By 9 p.m., I <b>will have been studying</b> for ten hours.", "밤 9시면 10시간째 공부하고 있는 셈이다"], ["Next June, she <b>will have been teaching</b> here for 15 years.", "내년 6월이면 여기서 15년째 가르치고 있게 된다"], ["When you arrive, we <b>will have been waiting</b> for two hours.", "네가 도착할 때면 우린 2시간째 기다리고 있을 것이다"]]]};
+const HEAD = ['현재완료','과거완료','미래완료'];
+document.querySelectorAll('.frame tr.rx').forEach(tr => {
+  const key = tr.dataset.rx; if (!CX[key]) return;
+  [...tr.children].slice(1,4).forEach((td, ci) => {
+    td.classList.add('cx'); td.title = '누르면 예문 3개';
+    td.addEventListener('click', e => {
+      if (e.target.closest('.blank.hid, .vex, button:not(.blank), a')) return;
+      e.stopPropagation();
+      let nx = tr.nextElementSibling;
+      const open = nx && nx.classList.contains('cxrow') ? nx : null;
+      const same = open && open.dataset.ci === String(ci);
+      if (open) open.remove();
+      tr.querySelectorAll('td.cx.on').forEach(x => x.classList.remove('on'));
+      if (same) return;
+      const row = document.createElement('tr'); row.className = 'cxrow'; row.dataset.ci = ci;
+      const cell = document.createElement('td'); cell.colSpan = tr.children.length;
+      const box = document.createElement('div'); box.className = 'cxin';
+      const h = document.createElement('div'); h.className = 'cxh'; h.textContent = HEAD[ci] + ' · ' + key; box.appendChild(h);
+      CX[key][ci].forEach(([en, ko]) => { const d = document.createElement('div'); d.className = 'cxe'; d.innerHTML = en; const k = document.createElement('span'); k.className = 'cxk'; k.textContent = '→ ' + ko; d.appendChild(k); box.appendChild(d); });
+      cell.appendChild(box); row.appendChild(cell); tr.after(row); td.classList.add('on');
+    });
+  });
+});
+})();
+</script>
+<script src="find.js"></script>

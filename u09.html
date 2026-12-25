@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명사 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 '셀 수 있나' 테스트 띠, 명사 뿌리 아래 왼쪽 가산 / 오른쪽 불가산, 그 아래 수량 · 소유격 · 전환, 맨 아래 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-cnt:#284b8f; --c-com:#2d5fc4; --c-col:#0f7b75; --c-unc:#b1452f; --c-abs:#8a3d8f; --c-mat:#a46b00; --c-prop:#5b6b1f; --c-cm:#c4372b; --c-qty:#3c7d2a; --c-poss:#7a4bb0; --c-conv:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-cnt:#8fb0ff; --c-com:#7fa8ff; --c-col:#4fc9c0; --c-unc:#ff8a70; --c-abs:#e39ae8; --c-mat:#f2b84b; --c-prop:#c3d36b; --c-cm:#ff7c6b; --c-qty:#86cf6b; --c-poss:#c39cff; --c-conv:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-cnt:#8fb0ff; --c-com:#7fa8ff; --c-col:#4fc9c0; --c-unc:#ff8a70; --c-abs:#e39ae8; --c-mat:#f2b84b; --c-prop:#c3d36b; --c-cm:#ff7c6b; --c-qty:#86cf6b; --c-poss:#c39cff; --c-conv:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:normal}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+.band .tbl{flex:1 1 100%}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent);min-width:0}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.pen small{font-family:var(--f-body);font-size:11px;color:var(--mute);margin-left:4px}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.chiprow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 58–61 (명사) · 10/12 2교시 강사 설명 반영 · 관사는 다음 시간</div>
+    <h1>명사 한 장</h1>
+    <p class="rule">"핵심이 무엇이냐면 … 셀 수 있는가 없는가에 대한 문제입니다." <small>10/12 2교시 0:48:22</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>1</b>셀 수 있나 · 수 vs 양</span>
+      <span class="st"><b>2</b>가산 보통·집합</span>
+      <span class="st"><b>3</b>불가산 추상·물질·고유</span>
+      <span class="st"><b>4</b>집합적 물질명사</span>
+      <span class="st"><b>5</b>수량표 + 단위명사</span>
+      <span class="st"><b>6</b>소유격 4규칙</span>
+      <span class="st"><b>7</b>이중소유격</span>
+      <span class="st"><b>8</b>전환 4종</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="셀 수 있나 테스트">
+    <h3>⭐ 먼저 물어볼 것 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 58</small></h3>
+    <span class="r"><b>Q</b> "숙제로 세어 와" 하면 셀 자신 있어? → 있으면 <i class="k">가산</i> · 없으면 <i class="k">불가산</i></span>
+    <span class="r pen">"셀 자신 있어? 그러면 걔네 가산이야" <small>0:50:15 · 예: 빗방울 · 산소</small></span>
+    <div class="tbl"><table>
+      <tr><th></th><th>가산 (셀 수 있음)</th><th>불가산 (셀 수 없음)</th></tr>
+      <tr><td>개념</td><td><i class="k">수</i></td><td><i class="k">양</i></td></tr>
+      <tr><td>a / an</td><td>O</td><td><i class="k">✕</i></td></tr>
+      <tr><td>the</td><td>O</td><td>O <span class="warn">(고유명사는 따로)</span></td></tr>
+      <tr><td>규칙<i class="gi" role="img" aria-label="중요"></i></td><td>수를 <i class="k">명확하게 명시</i>해야 함</td><td>세려면 <i class="k">단위</i> (물질명사)</td></tr>
+      <tr><td>많은</td><td>many</td><td>much</td></tr>
+    </table></div>
+    <span class="r pen">"셀 수가 있는 것 … 수의 개념 · 셀 수가 없는 것 … 양의 개념. 이것만 제대로 잡으시면 되겠어요" <small>1:02:02</small></span>
+  </section>
+
+  <div class="root-pill">명사</div>
+
+  <div class="sheet">
+    <!-- 가산 -->
+    <section id="m01" class="frame" style="--c:var(--c-cnt)" aria-label="가산명사">
+      <div class="fh"><span class="name"><i class="br">가산</i>명사</span><span class="gist">셀 수 있음 · 부정관사·정관사 둘 다 O</span></div>
+      <div class="card" style="--c:var(--c-com)">
+        <h3><i class="br">보통</i>명사</h3>
+        <ul>
+          <li>가장 보통의 사람·사물·동물 · <i class="k">일정한 형태</i>가 있음</li>
+          <li>제일 쉬운 기억법: 나머지 종류를 <i class="k">다 뺀</i> 명사 <span class="pen">"얘네들을 뺀 나머지 모든 것이 다 보통명사" <small>0:54:51</small></span></li><li>-s가 붙으면 뜻이 달라지는 말 : arms 무기 · goods 상품 · customs 세관 · manners 예절 · means 수단 · pains 수고<span class="ex">It took an hour to get through <b>customs</b>.<span style="font-style:normal;opacity:.78"> → 세관을 지나는 데 한 시간 걸렸다</span></span></li>
+        </ul>
+      </div>
+      <div class="card" style="--c:var(--c-col)">
+        <h3><i class="br">집합</i>명사 <small>덩어리 개념 · 강사 예: group · team · audience</small></h3>
+        <ul>
+          <li>하나의 집합체 → <i class="k">단수</i> 취급이 원칙</li>
+          <li>안에 속한 각각의 개체에 중심 → <i class="k">복수</i> 취급 = <i class="k">군집명사</i></li><li>늘 <i class="k">복수</i> 동사 : police · cattle · people<i class="gi" role="img" aria-label="중요"></i><span class="ex">The <b>police are</b> looking for him. (is ✕)<span style="font-style:normal;opacity:.78"> → 경찰이 그를 찾고 있다</span><br><b>peoples</b> = 여러 민족</span></li>
+          <li><span class="warn">단수·복수 따지기는 오늘 안 함</span> (강사 0:55:31)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 불가산 -->
+    <section id="m02" class="frame" style="--c:var(--c-unc)" aria-label="불가산명사">
+      <div class="fh"><span class="name"><i class="br">불가산</i>명사</span><span class="gist">셀 수 없음 · 정관사 O · 부정관사 ✕</span></div>
+      <div class="cards">
+        <div class="card" style="--c:var(--c-abs)">
+          <h3><i class="br">추상</i>명사 <small>눈에 안 보임</small></h3>
+          <ul>
+            <li>사람·사물의 <i class="k">성질·상태</i> 등 추상적 개념</li>
+            <li>하나의 <i class="k">행위</i>를 나타내면 → 횟수 → 가산 형태로도 씀 (전환 ④)</li>
+            <li>대다수가 <i class="k">동사·형용사</i>에서 유래</li>
+            <li>강사 예: 아름다움 · 지능 · 전통 · 가치 · 중요성</li><li>of + 추상명사 = <i class="k">형용사</i> · with + 추상명사 = <i class="k">부사</i><span class="ex">a matter <b>of great importance</b> = a very important matter<br>She solved it <b>with ease</b>. = easily<span style="font-style:normal;opacity:.78"> → 아주 중요한 일 / 쉽게 풀었다</span></span></li>
+          </ul>
+        </div>
+        <div class="card" style="--c:var(--c-mat)">
+          <h3><i class="br">물질</i>명사</h3>
+          <ul>
+            <li>무언가를 이루는 물질 · <i class="k">일정한 형태 없음</i></li>
+            <li><span class="must">세려면 앞에 <i class="k">단위</i>가 반드시</span> (교재 "반드시")</li>
+            <li>강사 예: 산소 · 물 · 모래 · 쌀 · bread</li>
+          </ul>
+        </div>
+        <div class="card" style="--c:var(--c-prop)">
+          <h3><i class="br">고유</i>명사</h3>
+          <ul>
+            <li>그것만 가진 이름 · 첫 글자 <i class="k">대문자</i></li>
+            <li>이름 자체에 the가 <i class="k">없으면</i> 정관사 ✕</li>
+            <li>강사 예: 강남역 같은 지명 · 사람 이름</li>
+          </ul>
+        </div>
+
+        <div class="card wide" style="--c:var(--c-cm)">
+          <h3>⭐ <i class="br">집합적 물질명사</i><i class="gi hi" role="img" aria-label="꼭"></i> <small>교재 밖 · 강사 추가 · 토익에서 수 때문에 많이 틀리던 부분 0:55:49</small></h3>
+          <div class="chiprow"><i class="k chip">furniture</i><i class="k chip">equipment</i><i class="k chip">stationery</i><i class="k chip">jewelry</i></div>
+          <ul>
+            <li>보통명사처럼 보이지만 → <i class="k">물질명사</i> 취급 (= 불가산)</li>
+            <li>이유: 안에 든 것들의 <i class="k">꼴이 다 다르다</i> → 규칙성 없음 → 같은 종류 집합체로 묶어 물질로 <span class="pen">"꼴이 다 다르다" <small>0:58:12</small></span></li>
+            <li>가구 = 책상·의자·소파·침대 / 장비 = 덤벨·러닝머신 / 문구 = 연필·지우개·붓 / 주얼리 = 귀걸이·목걸이·팔찌</li>
+            <li>bread도 같은 이유 (크루아상·바게트 모양이 다 다름) → 불가산 → <i class="k">a loaf of</i> bread</li>
+            <li>그래서 불가산 규칙 그대로: a / -s <i class="k">✕</i> · many ✕ <i class="k">much</i> O · 단수 동사<span class="ex">a furniture ✕ · furnitures ✕ · much furniture O</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 수량 -->
+  <section id="m03" class="frame" style="--c:var(--c-qty)" aria-label="명사의 수량 표현">
+    <div class="fh"><span class="name">명사의 <i class="br">수량</i> 표현</span><span class="gist">문법 59 · 가산이냐 불가산이냐에 따라 달라짐</span></div>
+    <div class="cards">
+      <div class="card">
+        <h3><i class="br">수량형용사</i><i class="gi hi" role="img" aria-label="꼭"></i> <small>명사 앞</small></h3>
+        <div class="tbl"><table>
+          <tr><th></th><th>많은</th><th>조금 있는</th><th>거의 없는</th></tr>
+          <tr><td>가산</td><td><i class="k">many</i></td><td><i class="k">a few</i></td><td><i class="k">few</i></td></tr>
+          <tr><td>불가산</td><td><i class="k">much</i></td><td><i class="k">a little</i></td><td><i class="k">little</i></td></tr>
+          <tr><td>둘 다</td><td><i class="k">a lot of</i> · lots of</td><td colspan="2">some · any (몇몇·조금)</td></tr>
+        </table></div>
+        <span class="ex">There are many people outside. / A few people decided to stay. / Few people decided to leave. / Much food is left on the table. / A little evidence was found at the scene. / Little information is given to students.</span>
+        <ul>
+          <li>a lot of · lots of: 어느 쪽이 더 많다는 것 없음 <span class="pen">"그냥 둘 다 상관없이 씁니다" <small>1:04:26</small></span></li>
+          <li>a 붙으면 조금 있다 · a 없으면 <span class="flip"><i class="k">거의 없다</i></span> = 부정 뉘앙스 <span class="pen">"그냥 부정으로 잡아주셔도 무방합니다" <small>1:04:50</small></span></li>
+          <li>기억법: "Do you speak English?" — "<b>A little.</b>" (조금은 함) <small style="color:var(--mute)">비유일 뿐 · 명사 아님</small></li>
+          <li>any 부정문에서 O · some 부정문에서 ✕ — <span class="warn">"그런 게 있나 보다 정도만" (1:06:49)</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="br">단위명사</i> of 물질명사 <small>물질명사를 세려면</small></h3>
+        <div class="tbl"><table>
+          <tr><th>단위</th><th>물질명사</th></tr>
+          <tr><td><i class="k">a piece of</i></td><td>advice · cake · information · evidence</td></tr>
+          <tr><td><i class="k">a loaf of</i></td><td>bread</td></tr>
+          <tr><td>a bottle of</td><td>water · beer</td></tr>
+          <tr><td>a can of</td><td>coke · soda</td></tr>
+          <tr><td>a cup of</td><td>coffee · tea</td></tr>
+          <tr><td><i class="k">a sheet of</i></td><td>paper</td></tr>
+        </table></div>
+        <span class="ex">I would appreciate a piece of advice. / What he wanted was just a loaf of bread.</span>
+        <ul>
+          <li>해석할 땐 단위까지 굳이 안 옮김 — "조언 한 조각? 이상하잖아" → 그냥 '조언'</li>
+          <li>advice · information · evidence는 불가산 → a / -s ✕ (단위로만)</li>
+          <li class="warn">구문 복습(판서): 명사 of 명사 = 동격 · 소유 · 부분 · 단위</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 소유격 -->
+  <section id="m04" class="frame" style="--c:var(--c-poss)" aria-label="명사의 격">
+    <div class="fh"><span class="name">명사의 격 → <i class="br">소유격</i></span><span class="gist">문법 59–60 · 주격 = 목적격 모양 같음 · 소유격만 명사 종류 따라 모양이 달라짐</span></div>
+    <div class="cards">
+      <div class="card">
+        <h3>소유격 <small>4규칙</small></h3>
+        <ul>
+          <li>① <i class="k">생물</i>(사람·동물) → 단수 <i class="k">'s</i> · 복수 <i class="k">s'</i><span class="ex">Jane's new dress was indeed gorgeous. / The girls' books are missing.</span></li>
+          <li>② <i class="k">무생물</i> → <i class="k">of</i><span class="ex">This page of the book is damaged.</span></li>
+          <li>③ 무생물이어도 's: <i class="k">시간·거리·무게·가격</i> (강사: + <i class="k">천체</i>)<span class="ex">I was exhausted after five hours' study.</span></li>
+          <li>④ <i class="k">공동</i> 소유 → <i class="k">마지막</i> 명사에만 's<span class="ex">There is Scarlett and Tom's book.</span></li>
+          <li>따로 소유 → <i class="k">각각</i> 's<span class="ex"><b>Jane's and Tom's</b> rooms<span style="font-style:normal;opacity:.78"> → 제인 방과 톰 방 (두 개)</span></span></li><li>④ 이유: 첫 번째에 붙이면 소유격 표현이 거기서 끝난 것처럼 보임 (강사 1:11:23)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⭐ <i class="br">이중소유격</i> <small>문법 60</small></h3>
+        <ul>
+          <li>한정사 a(an) · this · that · some · any + 소유격을 같이 쓰고 싶을 때</li>
+          <li>공식: <i class="k">한정사</i> + 명사 + <i class="k">of 소유대명사</i><span class="ex">Her dad bought her that wallet of hers. / She is a friend of mine.</span></li>
+          <li><span class="must">⭐ 한정사는 명사에 <i class="k">한 번만</i></span> <span class="pen">"한정사와 명사는 관계가 1대1의 관계야" <small>1:13:02</small></span><span class="ex">a my friend ✕ · that her wallet ✕</span></li>
+          <li>한정사 = 소유격 · 관사 · 지시형용사 등 → 범위를 두 번 한정하면 뜻이 충돌</li>
+          <li>공식보다 영어로: <span class="pen">"friend of mine이라고 그렇게 기억을 해주시는 게 편해" <small>1:14:00</small></span></li>
+          <li>mine = <i class="k">my friends</i> (앞에 나온 명사라 대명사로) → a friend of mine = 내 친구들 중 <i class="k">하나</i> (부분)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 전환 -->
+  <section id="m05" class="frame" style="--c:var(--c-conv)" aria-label="명사의 쓰임">
+    <div class="fh"><span class="name">명사의 쓰임 = <i class="br">전환</i></span><span class="gist">문법 60–61 · 원래 쓰임이 아닌 다른 형태·의미로 · <b>익숙해지기만 (강사)</b></span></div>
+    <p class="pen" style="margin:0">"맥락에 따라 바뀌는 것들은 어지간해서는 그렇게 잘 나오진 않아" <small>1:16:37</small> · "그냥 익숙해지기만 해라" <small>1:17:52</small></p>
+    <div class="cards">
+      <div class="card">
+        <h3>① <i class="br">보통 → 추상</i></h3>
+        <ul>
+          <li>"<i class="k">the</i> + 보통명사"가 추상적인 뜻</li>
+          <li>펜 = 언어·글의 힘 / 칼 = 무력 — 맥락으로 바뀜 · 단어 문제 아님</li>
+          <li><span class="pen">"독해에서는 자주 본다" <small>1:18:06</small></span> → 해석만 제대로</li>
+        </ul>
+        <span class="ex">The pen is mightier than the sword.</span>
+      </div>
+      <div class="card">
+        <h3>② <i class="br">고유 → 보통</i></h3>
+        <ul>
+          <li><i class="k">부정관사·수사</i>가 붙고 <i class="k">복수형</i>도 됨</li>
+        </ul>
+        <div class="tbl"><table>
+          <tr><td>~와 같은 사람</td><td><span class="ex" style="display:inline">The inventor is the Edison of Korea.</span></td></tr>
+          <tr><td>~라는 사람</td><td><span class="ex" style="display:inline">There are two Peters in the department.</span></td></tr>
+          <tr><td>~의 작품·제품</td><td><span class="ex" style="display:inline">A great Picasso was sold at $25 million.</span></td></tr>
+          <tr><td>~집안 사람</td><td><span class="ex" style="display:inline">The Bakers accepted the invitation.</span></td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>③ <i class="br">물질 → 보통</i></h3>
+        <ul>
+          <li><i class="k">종류·제품·사건</i>을 나타내면 → 부정관사 · 복수형 O</li>
+          <li>못 세던 와인·불이 a가 붙는 순간 셀 수 있는 것이 됨</li>
+        </ul>
+        <div class="tbl"><table>
+          <tr><td>종류</td><td><span class="ex" style="display:inline">A fine wine is a complement to a dinner party.</span></td></tr>
+          <tr><td>제품</td><td><span class="ex" style="display:inline">He has a glass in his hand.</span></td></tr>
+          <tr><td>사건</td><td><span class="ex" style="display:inline">There was a huge fire last night.</span></td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>④ <i class="br">추상 → 보통</i></h3>
+        <ul>
+          <li>구체적 <i class="k">종류</i>나 <i class="k">행위의 실례</i> → 부정관사 · 복수형 O</li>
+          <li>kindness 친절함 → kindnesses 친절한 행위들 / beauty 아름다움 → a beauty 미인</li>
+        </ul>
+        <div class="tbl"><table>
+          <tr><td>구체적 실례</td><td><span class="ex" style="display:inline">She has done many kindnesses.</span></td></tr>
+          <tr><td>사람</td><td><span class="ex" style="display:inline">She indeed is a beauty.</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signals" aria-label="시험 신호">
+    <h2>⭐ 시험 신호 12</h2>
+    <ol>
+      <li>셀 수 있나? 가산 = 수 (many · a few · few) / 불가산 = 양 (much · a little · little)</li>
+      <li>불가산 앞 a/an ✕ · the는 O</li>
+      <li>furniture · equipment · stationery · jewelry = 불가산 → a · -s · many ✕</li>
+      <li>advice · information · evidence · bread · paper 세기 → 단위명사 of</li>
+      <li>few · little (a 없음) = 거의 없다 → 부정</li>
+      <li>a lot of · lots of = 가산·불가산 둘 다</li>
+      <li>고유명사: 대문자 · 이름에 the 없으면 the ✕</li>
+      <li>집합명사: 집합체 하나 = 단수 · 구성원 각각 = 복수</li>
+      <li>생물 's · 무생물 of · 시간·거리·무게·가격은 's (five hours' study)</li>
+      <li>복수 -s 명사 소유격 = s' (the girls')</li>
+      <li>공동 소유 = 마지막 명사에만 's</li>
+      <li>한정사 + 소유격 동시 ✕ → a friend of mine · that wallet of hers</li>
+    </ol>
+  </section>
+
+  <section class="checklist" aria-label="백지 체크">
+    <div class="ch-head">
+      <h2>내일 백지 체크</h2>
+      <span class="score" id="score"></span>
+      <button type="button" class="tool" id="ch-clear">체크 지우기</button>
+    </div>
+    <ul id="chlist"></ul>
+  </section>
+
+  <footer>근거: 문법 58–61 (명사 끝 = 추상명사의 보통명사화까지 · 61쪽 관사부터는 다음 시간) · 10/12 2교시 자막 0:46:10–1:23:42 (0:48:17 핵심 · 0:49:03–0:54:55 종류 판서 · 0:55:28–1:01:51 집합적 물질명사 · 1:02:22–1:08:59 수량·단위 · 1:09:03–1:15:48 소유격·이중소유격 · 1:15:50–1:23:20 전환). 자동 자막이라 인용은 확실한 줄만 짧게. ⭐ = 교재가 "반드시"라고 썼거나 강사가 "핵심 · 이것만 제대로 · 그것만 알아주시면"이라고 한 것. 집합명사 예 group · team · audience, 집합적 물질명사 4개, 천체, some/any, a lot of는 교재에 없는 강사 설명. 직접 만든 예: a furniture ✕ · furnitures ✕ · much furniture O / a my friend ✕ · that her wallet ✕ (설명용). 12/25에 3300제 5장 · 김영 기출 1단계 11장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ms-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ms-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '명사 → 가산 2 (보통·집합) / 불가산 3 (추상·물질·고유)',
+  '셀 수 있나 테스트 + 수 vs 양',
+  '가산: a/an·the O · 수 명시 / 불가산: the만',
+  '보통명사 = 나머지 다 뺀 것',
+  '집합명사 단수 원칙 · 군집명사 복수',
+  '추상명사: 성질·상태 · 행위면 가산형',
+  '물질명사: 형태 없음 · 세려면 단위 반드시',
+  '고유명사: 대문자 · the 조건',
+  '집합적 물질명사 4개 + 이유 (꼴이 다 다름)',
+  '수량표 6칸 + a lot of + some/any',
+  'few · little = 부정 뉘앙스',
+  '단위명사 6줄 (piece·loaf·bottle·can·cup·sheet)',
+  '소유격 4규칙 (생물 \'s·s\' / 무생물 of / 시간·거리·무게·가격 / 공동)',
+  '이중소유격 공식 + 한정사 1대1',
+  'a friend of mine = my friends 중 하나',
+  '전환 4종 이름 + 예문 하나씩'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+apply();
+})();
+</script>
+<script src="find.js"></script>

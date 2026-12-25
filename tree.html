@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가지표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 공책 위에 칠판색 뿌리 → 오른쪽으로 뻗는 가지 (폰에선 아래로 뻗는 들여쓰기 나무) */
+:root{
+  --paper:#f7f8f5; --grid:#e3e8ee; --ink:#1d2836; --mute:#5f6b7c; --line:#9aa6b6; --card:#ffffff; --edge:#d6dde6;
+  --slate:#24443a; --chalk:#eef3ea; --pen:#c4372b;
+  --c1:#2b6cb0; --c2:#2f7d4a; --c3:#b0571f; --c4:#7a4bb0; --c5:#0f7b75; --c6:#a3412f; --c7:#8a6d12;
+  --f-display:"Gowun Batang","AppleMyungjo",serif;
+  --f-body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --f-pen:"Nanum Pen Script","Gowun Batang",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#13171c; --grid:#1c222a; --ink:#e6ebf1; --mute:#9aa5b4; --line:#566275; --card:#1a1f27; --edge:#2b323d;
+  --slate:#1d3a31; --chalk:#e6efe2; --pen:#ff7c6b;
+  --c1:#7fb0ef; --c2:#72c993; --c3:#f0a066; --c4:#c3a0f5; --c5:#5fd0c6; --c6:#ff8f7a; --c7:#e2c25a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13171c; --grid:#1c222a; --ink:#e6ebf1; --mute:#9aa5b4; --line:#566275; --card:#1a1f27; --edge:#2b323d;
+  --slate:#1d3a31; --chalk:#e6efe2; --pen:#ff7c6b;
+  --c1:#7fb0ef; --c2:#72c993; --c3:#f0a066; --c4:#c3a0f5; --c5:#5fd0c6; --c6:#ff8f7a; --c7:#e2c25a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-size:clamp(26px,4.4vw,36px);margin:2px 0 0;line-height:1.15;text-wrap:balance}
+.lead{font-family:var(--f-pen);font-size:21px;color:var(--pen);margin:2px 0 0;line-height:1.3}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--card)}
+.tabs button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.tabs button b{font-family:var(--f-display);font-size:17px;color:var(--pen)}
+.tabs button+button{border-left:1px solid var(--edge)}
+.tabs button[aria-selected="true"]{background:var(--slate);color:var(--chalk)}
+.tabs button[aria-selected="true"] b{color:#ffe08a}
+.seg{display:flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:6px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer}
+.hint{font-size:12.5px;color:var(--mute)}
+button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.sheet{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:18px 16px;display:grid;gap:14px;min-width:0}
+.sheet h2{margin:0;font-family:var(--f-display);font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sheet h2 small{font-family:var(--f-body);font-size:12.5px;color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto;padding-bottom:4px}
+
+/* 나무 (가로) */
+.tree{--gap:26px;display:flex;align-items:center;min-width:max-content}
+.tree ul{list-style:none;margin:0;padding:0 0 0 var(--gap);position:relative;display:flex;flex-direction:column;justify-content:center}
+.tree ul::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
+.tree li{position:relative;display:flex;align-items:center;padding:3px 0 3px calc(var(--gap)/2)}
+.tree li::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
+.tree li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--line)}
+.tree li:first-child::after{top:50%}
+.tree li:last-child::after{bottom:50%}
+.tree li:only-child::after{display:none}
+
+.node{position:relative;display:grid;gap:1px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--edge);background:var(--card);max-width:250px;min-width:0;text-align:left;font:inherit;color:inherit;cursor:default}
+.node .nm{font-weight:700;font-size:14px;line-height:1.3}
+.node .sb{font-size:12px;color:var(--mute);line-height:1.4}
+.node.root{background:var(--slate);border-color:var(--slate);color:var(--chalk);padding:12px 14px;border-radius:12px;max-width:150px}
+.node.root .nm{font-family:var(--f-display);font-size:19px}
+.node.root .sb{color:#cfe0d0}
+.node.l1{border-color:var(--k);background:color-mix(in srgb,var(--k) 12%,var(--card))}
+.node.l1 .nm{color:var(--k);font-family:var(--f-display);font-size:16px}
+.node.l2{border-color:color-mix(in srgb,var(--k) 55%,var(--edge))}
+.node.leaf{border-style:dashed;border-color:color-mix(in srgb,var(--k) 35%,var(--edge))}
+.node .nm em{font-style:normal;color:var(--k)}
+
+.node .dt{display:none;font-size:12.5px;color:var(--ink);line-height:1.55;border-top:1px dashed var(--edge);margin-top:5px;padding-top:5px;font-weight:400}
+.node .dt i{color:var(--mute)} .node .dt b{color:var(--k,var(--pen))}
+.node.open{max-width:340px} .node.open .dt{display:block}
+.node.has-d{cursor:pointer} .node.has-d .nm::after{content:" ▸";color:var(--mute);font-size:11px;font-weight:400} .node.open .nm::after{content:" ▾"}
+.node.h .dt{display:none!important} .node.h .nm::after{content:""}
+.node.root .dt{color:var(--chalk)}
+/* 가리기 */
+.node.h{cursor:pointer}
+.node.h .nm,.node.h .sb{color:transparent!important;background:repeating-linear-gradient(90deg,var(--grid) 0 6px,transparent 6px 9px);border-radius:4px;user-select:none}
+.node.h .nm em{color:transparent}
+.node.h .nm::first-letter{color:var(--mute)}
+.node.h:hover{border-color:var(--pen)}
+
+.memo{display:grid;gap:6px;border-left:4px solid var(--pen);padding:8px 12px;background:color-mix(in srgb,var(--pen) 6%,var(--card));border-radius:0 10px 10px 0}
+.memo b{font-family:var(--f-display)}
+.memo p{margin:0;font-size:13.5px}
+.memo .pen{font-family:var(--f-pen);font-size:19px;color:var(--pen);line-height:1.25}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+
+/* 폰: 아래로 뻗는 들여쓰기 나무 */
+@media (max-width:700px){
+  .scroll{overflow-x:visible}
+  .tree{display:block;min-width:0}
+  .tree ul{display:block;padding-left:18px}
+  .tree ul::before{display:none}
+  .tree li{display:block;padding:3px 0 3px 12px}
+  .tree li::before{top:18px;width:12px}
+  .tree li::after{left:0}
+  .tree li:first-child::after{top:0}
+  .tree li:last-child::after{bottom:auto;height:18px}
+  .tree li:only-child::after{display:block;height:18px}
+  .tree>.node.root{max-width:none;display:inline-grid;margin-bottom:4px}
+  .node{max-width:100%}
+}
+@media (prefers-reduced-motion:no-preference){.node{transition:border-color .15s}}
+/* 탭 24개 : 낱개 버튼 · 폰은 옆으로 밀기 */
+.tabs{gap:6px;border:0;border-radius:0;overflow:visible;background:none}
+.tabs button,.tabs button+button{border:1px solid var(--edge);border-radius:10px;background:var(--card);padding:6px 11px;font-size:13.5px}
+.tabs button b{font-size:15px}
+@media (max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px;max-width:100vw}.tabs button{flex:none}}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  <header>
+    <div class="eyebrow">편입 선행반 · 한 장 목차 · 나무 도식</div>
+    <h1>가지표</h1>
+    <p class="lead">뿌리에서 가지로 — 어디서 갈라져 나왔는지 보면서 외우기</p>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="장 고르기">
+      <button type="button" role="tab" id="tab-k" data-k="k" aria-selected="false"><b>★</b>기본 구조</button>
+      <button type="button" role="tab" id="tab-p" data-k="p" aria-selected="true"><b>V</b>인칭과 동사 변화</button>
+      <button type="button" role="tab" id="tab-0" data-k="0" aria-selected="false"><b>0</b>품사 · 성분</button>
+      <button type="button" role="tab" id="tab-q" data-k="q" aria-selected="false"><b>Q</b>의문문 · 문장의 종류</button>
+      <button type="button" role="tab" id="tab-1" data-k="1" aria-selected="false"><b>1</b>문장 형식</button>
+      <button type="button" role="tab" id="tab-2" data-k="2" aria-selected="false"><b>2</b>시제</button>
+      <button type="button" role="tab" id="tab-3" data-k="3" aria-selected="false"><b>3</b>부정사</button>
+      <button type="button" role="tab" id="tab-4" data-k="4" aria-selected="false"><b>4</b>동명사</button>
+      <button type="button" role="tab" id="tab-5" data-k="5" aria-selected="false"><b>5</b>분사</button>
+      <button type="button" role="tab" id="tab-6" data-k="6" aria-selected="false"><b>6</b>수동태</button>
+      <button type="button" role="tab" id="tab-7" data-k="7" aria-selected="false"><b>7</b>조동사</button>
+      <button type="button" role="tab" id="tab-8" data-k="8" aria-selected="false"><b>8</b>가정법</button>
+      <button type="button" role="tab" id="tab-9" data-k="9" aria-selected="false"><b>9</b>명사</button>
+      <button type="button" role="tab" id="tab-10" data-k="10" aria-selected="false"><b>10</b>관사 · 전치사</button>
+      <button type="button" role="tab" id="tab-11" data-k="11" aria-selected="false"><b>11</b>대명사</button>
+      <button type="button" role="tab" id="tab-12" data-k="12" aria-selected="false"><b>12</b>형용사</button>
+      <button type="button" role="tab" id="tab-13" data-k="13" aria-selected="false"><b>13</b>부사</button>
+      <button type="button" role="tab" id="tab-14" data-k="14" aria-selected="false"><b>14</b>접속사</button>
+      <button type="button" role="tab" id="tab-15" data-k="15" aria-selected="false"><b>15</b>관계사</button>
+      <button type="button" role="tab" id="tab-16" data-k="16" aria-selected="false"><b>16</b>절 3종</button>
+      <button type="button" role="tab" id="tab-17" data-k="17" aria-selected="false"><b>17</b>비교</button>
+      <button type="button" role="tab" id="tab-18" data-k="18" aria-selected="false"><b>18</b>특수구문</button>
+      <button type="button" role="tab" id="tab-19" data-k="19" aria-selected="false"><b>19</b>일치 · 화법</button>
+      <button type="button" role="tab" id="tab-t" data-k="t" aria-selected="false"><b>T</b>용어</button>
+    </div>
+    <div class="seg" role="group" aria-label="가리기 모드">
+      <button type="button" id="m-view" data-m="view" aria-pressed="true">보기</button>
+      <button type="button" id="m-leaf" data-m="leaf" aria-pressed="false">끝가지 가리기</button>
+      <button type="button" id="m-all" data-m="all" aria-pressed="false">뿌리만 남기기</button>
+    </div>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="hint" id="hint">▸ 칸을 누르면 설명 · 예문 · 가린 칸은 누르면 열려요</span>
+  </div>
+
+  <section class="sheet" id="sheet" aria-live="polite"></section>
+
+  <footer>내용은 한 장 목차의 각 장 페이지에서 뽑았어요 (강사 판서 · 자막 + ⭐ 튜터 보강). 이 페이지는 도식 연습용이라 저장되는 건 마지막으로 본 장과 가리기 모드뿐이에요.</footer>
+</main>
+
+<script>
+(function(){
+/* n(이름, 설명, 자식들) */
+function n(t,s,c,d){if(typeof c==='string'){d=c;c=[];}return {t:t,s:s||'',c:c||[],d:d||''};}
+
+var TREES={
+k:{title:'영어의 기본 구조',note:'큰 그림 한 장 · 구와 절 → 품사 → 동사 → 준동사 · 가정법',
+ root:n('영어의 기본 구조','구와 절 · 품사 · 동사',[
+  n('구와 절','주어–술어 관계 O = 절',[
+    n('문장 성분','주어 · 동사 · 목적어 · 보어',[
+      n('주어','행위의 주체 (명사)'),
+      n('동사','행위 · 상태 (동사)'),
+      n('목적어','행위의 대상 (명사)'),
+      n('보어','주어 · 목적어와 동격 (명사) / 상태 (형용사)','주어, 목적어와 동격 → 명사<br>주어, 목적어의 상태 → 형용사')]),
+    n('완전문 · 불완전문','빠진 성분이 있나',[
+      n('완전문','빠진 성분 X'),
+      n('불완전문','빠진 성분 O')]),
+    n('명사절','①–⑤',[
+      n('①','that + 완전문'),
+      n('②','what + 불완전문'),
+      n('③','if / whether'),
+      n('④','간접의문문'),
+      n('⑤','의문사 + to V')]),
+    n('형용사절','①–④',[
+      n('①','관계대명사 + 불완전문'),
+      n('②','전치사 + 관계대명사 + 완전문'),
+      n('③','관계부사 + 완전문'),
+      n('④','소유관계대명사 + 완전문')]),
+    n('부사절','원인 · 시간 · 조건 · 목적 · 결과 · 양보 · 대조 · 양태')]),
+  n('명사 · 전치사 · 대명사','명사와 그 앞뒤',[
+    n('명사','셀 수 있나 · 아는 대상인가',[
+      n('가산 · 불가산','가산 = 보통 · 집합 / 불가산 = 물질 · 고유 · 추상','가산명사 : 보통, 집합 ← many, (a) few<br>불가산명사 : 물질, 고유, 추상 ← much, (a) little'),
+      n('안다','고유명사 X → the · 고유명사','아는 대상 : 고유명사가 아니면 → the / 고유명사'),
+      n('모른다','가산 단수 → a / an · 복수 / 불가산','모르는 대상 : 가산명사 — 단수 → a / an, 복수 / 불가산명사')]),
+    n('전치사 (前置詞)','명사의 앞에 위치하여 쓰인 말','장소 · 방향, 시간, 수단, 원인 등'),
+    n('대명사','인칭 · 재귀 · 지시 · 부정 · 의문 · 관계','의문 → 명사절 ④ 간접의문문 중 what, which, who<br>관계 → 형용사절 ① that, which, who + 불 / 3의 whose + 완 / 2의 what + 불 (이미지 표기 그대로)')]),
+  n('형용사 · 부사 → 비교구문','성질 · 정도를 비교',[
+    n('부사','① 형태 ② 종류 ③ 수식대상',[
+      n('① 형태','형용사 + ly · 원래 부사 · 형용사와 ='),
+      n('② 종류','장소 · 양태 · 빈도 · 정도 · 초점 · 시간 · 부정'),
+      n('③ 수식대상','V · a · ad · 구 · 절 · 문장')]),
+    n('형용사','④ 용법 ⑤ 종류',[
+      n('④ 용법','한정적 · 서술적',[
+        n('한정적 용법','n을 전치 or 후치 수식'),
+        n('서술적 용법','C 자리')]),
+      n('⑤ 종류','성상 · 수량 · 대명 · 관계')]),
+    n('비교구문','원급 · 비교급 · 최상급 + 2',[
+      n('① 원급','as – as'),
+      n('② 비교급','-er than · less than'),
+      n('③ 최상급','the -est + of 복수N · in 단수N · that 절','the -est<br>of 복수N / in 단수N / that 절'),
+      n('than을 쓰지 않는 비교급',''),
+      n('최상급의 의미를 갖는 비교 표현','')])]),
+  n('동사','자동사 · 타동사 · 수동태',[
+    n('자동사','완전자동사 · 불완전자동사',[
+      n('완전자동사','1형식'),
+      n('불완전자동사','2형식')]),
+    n('타동사','완전 · 수여 · 불완전타동사',[
+      n('완전타동사','3형식'),
+      n('수여동사','4형식'),
+      n('불완전타동사','5형식')]),
+    n('수동태','타동사만 수동태 가능','S be p.p.<br>S be p.p. DO<br>S be p.p. 전치사 + IO<br>S be p.p. OC')]),
+  n('시제','단순 · 진행 · 완료 → 동사',[
+    n('단순','현재 · 과거',[
+      n('현재','① 반복적 ② 사실 ③ 습관 ④ 습관 ⑤ 미래 대응','① 반복적<br>② 사실<br>③ 습관<br>④ 습관<br>⑤ 미래 대응'),
+      n('과거','① 단발적 과거 사건 ② 과거 습관 ③ 역사','① 단발적 과거 사건<br>② 과거 습관<br>③ 역사')]),
+    n('진행','→ 현재 · 과거 · 미래'),
+    n('완료','① 계속 ② 완료 ③ 결과 ④ 완료진행형 → 현재 · 과거 · 미래','① 계속<br>② 완료<br>③ 결과<br>④ 완료진행형<br>→ 현재, 과거, 미래')]),
+  n('조동사','동사를 수식',[
+    n('기능','① be ② have ③ do'),
+    n('서법','① can / could ② will / would ③ should ④ may / might ⑤ shall ⑥ must ⑦ ought to ⑧ had better ⑨ would rather','①–④ 점선 묶음 → 가정법과 연결')]),
+  n('준동사','<to V> · <Ving> · <V-ing, pp.>',[
+    n('형태','① <to V> ② <Ving> ③ <V-ing, pp.>','① &lt;to V&gt;<br>② &lt;Ving&gt;<br>③ &lt;V-ing, pp.&gt;'),
+    n('V의 성질','① 의 · S ② O · C ③ ad의 수식 ④ 시제와 태',[
+      n('① 의 · S','품사에 따라 절로 변환 가능'),
+      n('② O · C','동사의 종류에 따라 달라짐'),
+      n('③ ad의 수식',''),
+      n('④ 시제와 태','→ have / be')])]),
+  n('가정법','조동사 서법 ①–④와 연결',[
+    n('① 종류','① 과거 ② 과거완료 ③ 혼합 ④ 미래','①② 빨간 점선 = 핵심'),
+    n('② 그 밖','I wish · as if · otherwise · without (= but for) · if의 생략'),
+    n('③ It\'s time','It\'s (high / about) time 과거V')])
+ ]),
+ memo:['<b>흐름</b> : 구와 절(주어–술어) → 품사(명사 · 대명사 · 형용사 · 부사) → 동사(자 · 타 · 수동 · 시제 · 조동사) → 준동사 · 가정법','<span class="pen">원본 : 9/26 기본 구조 한 장</span>']},
+p:{title:'인칭과 동사 형태',note:'교재 4–6 (PRESTART) · 주어의 인칭 · 수와 동사 구조에 따라 동사 모양을 고른다',
+ root:n('인칭과 동사 형태','인칭 · 수 + 동사 구조 → 알맞은 형태',[
+  n('인칭과 인칭대명사','말하는 사람 기준 1 · 2 · 3인칭',[
+    n('인칭의 구분','1인칭 I · we / 2인칭 you / 3인칭 그 밖의 모든 명사 · 대명사','you는 단수 · 복수 모양이 같음. 현재 be는 are, 과거 be는 were, 일반동사 현재는 원형.<br><i>You <b>are</b> late. (너 · 너희) / They <b>play</b>. / He <b>plays</b>.</i>'),
+    n('인칭대명사의 형태','주격 · 소유격 · 목적격 · 소유대명사 · 재귀대명사','I – my – me – mine – myself<br>주격 = S 자리 · 소유격 = 명사 앞 · 목적격 = 동사 · 전치사의 목적어 자리 · 소유대명사 = 명사 대신 혼자 · 재귀 = 같은 절에서 S와 O가 같은 대상.<br><i>between you and <b>me</b> (I ✕) / This book is <b>mine</b>. / She loves <b>herself</b>.</i><br>its = 그것의 · it\'s = it is / it has<br>⭐ 재귀 : to V를 하는 사람 = 당하는 사람이면 -self · themself ✕ → themselves — "굉장히 많이 나온다" (강사 10/7)')]),
+  n('현재시제의 주어–동사 일치','주어의 인칭 · 수에 맞춰 현재형을 고름',[
+    n('주어의 핵심어와 수','긴 주어는 핵심어로 단수 · 복수 판단','<i>The <b>key</b> [to the doors] <b>is</b> lost. / The <b>keys</b> [to the door] <b>are</b> lost.</i><br>[전명구] 안 명사가 아니라 그 앞 핵심어가 수를 정함.<br>하나의 행위 · 사실(to V구 · Ving구 · 명사절)이 주어면 보통 단수 · A and B는 보통 복수.<br><i>Reading books <b>is</b> fun.</i><br>풀이 요령 = "진짜 주어 찾기" : 주어 덩어리 묶기 → [전명구] · 수식어 괄호 → 남은 핵심어의 수. a number of 같은 수량 표현은 19장.'),
+    n('일반동사의 단순현재형','3인칭 단수 주어 → -(e)s / 그 밖 → 원형','일반동사 · 단순현재 · 긍정문에서만. 과거는 과거형, 조동사 · do 뒤는 원형.<br><i>He <b>works</b>. / They <b>work</b>. / He <b>worked</b>. / He doesn\'t <b>work</b>.</i>'),
+    n('3인칭 단수형의 철자 변화','+s · +es · -ies · 따로 외울 것','기본 +s : work → works<br>-s · -sh · -ch · -x · -z 끝 +es : watch → watches<br>자음 + y → -ies : study → studies<br>모음 + y → +s : play → plays<br>따로 : go → goes · do → does · have → has'),
+    n('be · have · do의 현재형','주어에 따라 바뀌는 현재형','본동사로 쓰든 조동사로 쓰든 모양은 같음.<br>I : am · have · do<br>you · we · they : are · have · do<br>he · she · it : is · <b>has</b> · <b>does</b><br>과거 be : I · he · she · it → was / you · we · they → were<br>인칭 표시는 맨 앞 동사 하나만 받음 → <i><b>Does</b> he <b>have</b> a car?</i> (does가 -s를 가져가서 have는 원형 · has ✕)'),
+    n('명사 복수형과 동사 3인칭 단수형','명사 -s = 복수 · 동사 -s = 3인칭 단수','<i>The dog <b>barks</b>. / The dog<b>s</b> bark.</i><br>규칙 명사면 s가 주어 쪽 ↔ 동사 쪽으로 옮겨 다님 (기억법). 예외 : 불규칙 복수 The children play · s로 끝나는 단수 The news spreads.')],
+    '시험은 주어와 동사 사이가 멀 때를 노림 → 주어 덩어리부터 묶기.'),
+  n('동사의 원형 · 과거형 · 과거분사형','3단 변화',[
+    n('규칙 동사','+ed','work – worked · live – <b>lived</b> (-e 뒤 +d) · study – studied (자음 + y) · stop – <b>stopped</b> (짧은 모음 + 자음 → 자음 겹침)'),
+    n('불규칙 동사 7유형','교재 묶음 : A-A-A · A-B-A · A-B-A\' · A-B-B · A-B-B\' · A-B-C · A-A-A\'','cut – cut – cut / come – came – come / go – went – gone / bring – brought – brought / break – broke – broken / begin – began – begun / beat – beat – beaten<br>소리로 묶기 : bring · buy · think → -ought / begin · drink · swim → i–a–u<br>⚠ 교재 오타 : fail → <b>fall</b> · gung → <b>hung</b> · awake p.p. = <b>awoken</b> (A′ · B′ 범례는 교재 확인)'),
+    n('혼동하기 쉬운 동사','뜻 · 변화형 · 목적어 유무를 함께 대조',[
+      n('lie / lay / lie','눕다(자) · 두다(타) · 거짓말하다','눕다 lie – lay – lain / 두다 lay – laid – laid / 거짓말 lie – lied – lied. lay가 두 번 나와서 함정.<br><i>He <b>lay</b> on the bed. / He <b>laid</b> the book down.</i>'),
+      n('rise / raise','오르다(자) · 올리다(타)','rise – rose – risen / raise – raised – raised<br><i>Prices <b>rose</b>. / They <b>raised</b> prices.</i>'),
+      n('sit / seat / set','앉다(자) · 앉히다(타) · 두다(타)','sit – sat – sat / seat – seated – seated / set – set – set<br><i>She <b>sat</b> down. / Please <b>be seated</b>. / She <b>set</b> the table.</i>'),
+      n('철자가 겹치는 짝','과거형 = 다른 동사의 원형','find – <b>found</b> / found(설립하다) – founded · fall – <b>fell</b> / fell(베다) – felled · wind – <b>wound</b> / wound(상처 입히다) – wounded<br><i>The school was <b>founded</b> in 1900.</i>')]),
+    n('p.p.가 쓰이는 구조','완료 · 수동 · 명사 설명','완료 have + p.p. · 수동 be + p.p. · 명사 설명 a broken window. 진행은 be + Ving.<br><i>He <b>has gone</b>. / It <b>was built</b>. / He <b>is working</b>.</i><br>완료의 have 뒤 Ving ✕ (24 숭실). p.p. 자체는 과거시제가 아님.')]),
+  n('동사원형을 쓰는 구조','앞 단어가 시제 · 인칭을 맡음',[
+    n('조동사 · do 뒤 동사원형','can · must · will · do · does · did + 원형','시제 · 인칭 표시를 앞 조동사가 맡아서 본동사는 원형. 진행 be · 완료 have 뒤는 원형이 아님.<br><i>He swims. → He <b>can swim</b>. / <b>Does</b> he <b>swim</b>? (Does he swims ✕)</i>'),
+    n('to부정사의 to와 전치사 to','부정사 to + 원형 · 전치사 to + 명사 · Ving','to부정사의 to는 원형과 붙는 표지. 전치사 to 뒤는 명사류.<br><i>I want <b>to go</b>. / I look forward <b>to the trip</b>. / I look forward <b>to seeing</b> you.</i><br>to의 정체는 앞 표현과 전체 구조로 판정 (3 · 4장).')])
+ ]),
+ memo:['<b>순서</b> : 인칭 · 수 확인 → 동사 구조 확인 → 형태 선택 (단순현재 -s · 과거형 · 완료 / 수동 p.p. · 조동사 뒤 원형)','<span class="pen">자동사 / 타동사는 1장 · 성분은 0번 가지표에서</span>']},
+
+'0':{title:'품사 · 성분',note:'품사(단어 종류) · 성분(문장 속 역할) · 구 · 절(덩어리) · 0번 한 장',
+ root:n('문장의 구조','품사 · 성분 · 구 · 절을 따로 말함',[
+  n('품사','단어의 종류',[
+    n('명사 N','명사류 = S · O · C · 전O 역할','사람 · 사물 · 개념의 이름. 같은 명사도 문장 속 역할은 달라짐.<br><i><b>Books</b> help us. (S) / I read <b>books</b>. (O)</i>'),
+    n('형용사 a','명사 수식 · 보어','<i>a <b>happy</b> girl / She looks <b>happy</b>.</i>'),
+    n('부사 ad','동사 · 형용사 · 부사 · 문장 수식','성질 · 상태를 설명하는 보어 자리엔 형용사 — 보어 자리 부사 = "생각보다 잘 틀린다" (강사).<br><i>She looks <b>happy</b>. (C) / She looked <b>happily</b> at me. (수식 — 맞음)</i><br>looks happily가 틀린 건 "~해 보이다" 뜻일 때.'),
+    n('동사 V','주어를 서술 · 뒤 성분 구성을 정함','동사 덩어리는 통째로 : He <b>works</b> / <b>is working</b> / <b>has worked</b> / <b>can work</b>. Ving · p.p. 하나만 떼어 문장의 동사라고 하지 않음.<br>시제 · 인칭을 표시하는 앞부분(works · is · has · can) = 정형동사 · 준동사(to V · Ving · p.p.)는 동사 자리 ✕.'),
+    n('그 밖의 품사와 문법 기능','대명사 · 전치사 · 접속사 · 감탄사 + 조동사 · 한정사','대명사 = 명사를 대신 · 전치사 = 뒤 명사와 관계를 만듦 (전명구) · 접속사 = 말 · 절을 이음 · 감탄사 = 감탄 · 반응.<br>조동사 = 동사의 한 부류 · 한정사 = 명사 앞 a · the · this · my 등.')]),
+  n('문장 성분','문장 속 역할',[
+    n('주성분','S · V · O · C',[
+      n('S 주어','서술의 대상 (누가 · 무엇이)','한국어 "은 · 는 · 이 · 가"는 해석 보조.<br><i><b>The boy</b> runs.</i>'),
+      n('V 동사','동작 · 상태 서술 · 뒤 성분을 정함','<i>She <b>reads</b> books. (3V)</i>'),
+      n('O 목적어','동사의 대상 · 층위를 나눠 봄','문장의 O · 전치사의 O · 준동사 덩어리 안의 O를 구별.<br><i>I want <b>[to read books]</b>. → 문장 O = to read books 전체 · books = read의 O</i><br><i>I looked [at <b>the picture</b>]. → picture = at의 O (looked의 O ✕)</i><br>그 밖 : IO · DO (4형식) · 가O it · 동족O (live a happy life).'),
+      n('C 보어','S나 O를 설명 · 명사 · 형용사','SC : She is <b>a doctor</b> / <b>happy</b>. (S 설명)<br>OC : They made him <b>captain</b> / <b>happy</b>. (O 설명)<br>누구를 설명하는지 먼저 확인.')]),
+    n('수식어 M','명사나 사건에 정보를 더함',[
+      n('형용사적 수식어','명사 수식','형용사 · 전명구 · 분사 · to V · 형용사절<br><i>the book <b>[on the desk]</b></i>'),
+      n('부사적 수식어','동사 · 형용사 · 부사 · 문장 수식','부사 · 전명구 · to V · 부사절 · 시간 명사구 (this morning)<br><i>I studied <b>[in the library]</b>.</i>')],
+      '빼 보기는 보조 도구 — I ate dinner의 dinner는 빼도 문장이 서지만 O. 동사가 요구하는 자리(be + 장소 · put + 장소)는 못 뺌.')]),
+  n('구 · 절의 형태와 역할','2단어 이상 덩어리 (수업용 기준)',[
+    n('구','정형동사 없는 덩어리 · 형태명 + 기능명','형태명 = 생김새 : 전명구 [ ] · to V구 · Ving구 · p.p.구 &lt; &gt;<br>기능명 = 하는 일 : 명사구 · 형용사구 · 부사구 (이 자료의 수업용 이름)<br><i>the book [on the desk] = 전명구 · 명사 수식</i><br><i>I studied [at home] = 전명구 · 장소 수식</i>'),
+    n('주절과 종속절','정형동사가 있는 S–V 덩어리','종속절 = 접속사 · 관계사 · 의문사가 이끌어 주절에 딸린 절.<br><i><b>She smiled</b> (when he arrived).</i><br>등위접속사로 이은 두 절은 대등 : She smiled, <b>and</b> he waved.'),
+    n('종속절의 기능','명사 · 형용사 · 부사 역할',[
+      n('명사절','S · O · C · 전O 역할을 하는 절 · ①–④','① that + 완전 ② what + 불완전 ③ if / whether ④ 간접의문문<br>⑤ 의문사 + to V = 강사 분류상 같은 번호로 묶지만 형태는 준동사구 (Q 가지표).<br><i>I know <b>(that he left)</b>.</i>'),
+      n('형용사절','명사를 설명 · ①–④','① 관대 + 불완전 ② 전 + 관대 + 완전 ③ 관부 + 완전 ④ whose + N : [whose + N]을 먼저 묶고 그 덩어리의 역할 확인.<br><i>the man <b>(who called)</b> / the student (whose <b>book</b> I borrowed)</i>'),
+      n('부사절','주절의 사건에 시간 · 조건 · 이유 · 양보 등을 더함','위치가 아니라 역할로 판단 (if절은 뒤에도 옴). 빼도 문법은 서지만 뜻은 달라질 수 있음.<br><i><b>(When he left)</b>, I cried. / I\'ll go <b>(if it is fine)</b>.</i>')])],
+    '절 = 정형동사(시제 있는 동사) 중심 · 구 = 전명구 · 준동사 덩어리. 영어 문법 전체의 유일한 정의는 아님.')
+ ]),
+ memo:['<b>순서</b> : 품사와 성분을 따로 말한다 → 덩어리 전체의 역할을 본다 → 덩어리 안쪽 성분을 분석한다','<span class="pen">빼 보기 = 보조 · 먼저 동사가 요구하는 성분</span>']},
+
+q:{title:'의문문 · 문장의 종류',note:'평서 · 의문 · 명령 · 감탄 + 간접의문 · 부정 · Q 한 장',
+ root:n('문장의 종류','기본 어순 · 기능으로 나눔 · 부정은 따로',[
+  n('기본 문장 종류','평서 · 의문 · 명령 · 감탄',[
+    n('평서문','S + V ~ .','다른 문장은 이 어순에서 바뀐 것.<br><i>She <b>is</b> home.</i>'),
+    n('의문문','조동사를 S 앞으로 · 없으면 do',[
+      n('일반 의문문','Yes / No 질문','be가 본동사면 be, 조동사가 있으면 첫 조동사를 S 앞으로. 일반동사만 있으면 do · does · did + 원형.<br><i><b>Is</b> she home? / <b>Has</b> she arrived? / <b>Can</b> she come? / <b>Does</b> he like it?</i>'),
+      n('의문사 의문문','의문사 + 일반 의문문 어순',[
+        n('의문대명사','의문사 자체가 S · O · C · 전O 역할','who · whom · what · which. 의문사를 빼면 그 자리가 빔 (불완전).<br><i>What did you buy __? / What is this __? / Who did you talk to __?</i>'),
+        n('의문형용사','의문사가 뒤 명사를 수식','what · which · whose + N. 의문사만 빼면 완전 · [의문사 + N] 덩어리는 S · O · C 역할.<br><i>[<b>Which book</b>] did you buy __? / [Whose book] is this?</i>'),
+        n('의문부사','시간 · 장소 · 이유 · 방법을 물음','when · where · why · how. 수식어라 빼도 완전.<br><i>Where do you live? → you live</i><br>how + 형 · 부 덩어리는 역할을 따로 : [How many books] did you buy __? → O')],
+        '판별 : 의문사 빼기 → 평서문 어순으로 (do 지우기) → S · O · C 빈자리 확인. 의문사(+N)가 S면 어순 그대로 · do ✕ (Who came? / Which team won?). 부정 · 강조는 do 가능 : Who didn\'t come?'),
+      n('선택 의문문','A or B ?','<i>Tea <b>or</b> coffee?</i>'),
+      n('부가의문문','문장 끝 "그렇지?"','기본 확인형 : 앞이 긍정이면 부정 꼬리, 부정이면 긍정 꼬리 · 앞 문장의 조V · be · do + 대명사. hardly 같은 준부정어도 부정으로 계산.<br>대표 예외 : hardly → 긍정 꼬리 · Let\'s → shall we · 명령문 → will you · I am → aren\'t I<br><i>You like it, <b>don\'t you</b>?</i>')]),
+    n('명령문','주어 you 생략 · 원형으로 시작','부정 Don\'t + 원형 · Let\'s (not) + 원형. 명령문, and = 하면 / or = 안 하면 — 뒤 절은 흔히 will (부사절처럼 현재로 바꾸지 않음).<br><i><b>Be</b> quiet. / Hurry up, <b>or</b> you <b>will</b> miss it. / Ask her, and she <b>can</b> help.</i>'),
+    n('감탄문','What + (a / an) + 형 + N! · How + 형 · 부!','<i><b>What a</b> beautiful day! / <b>What</b> beautiful flowers! / <b>What</b> useful advice! / <b>How</b> quickly he runs!</i><br>뒤 S + V는 평서 어순.')]),
+  n('간접의문문','질문 내용이 문장 속 명사 역할 · 절 안 도치 ✕',[
+    n('③ if / whether','Yes / No 질문 → ~인지','if는 주로 동사 뒤 목적어절 (사이에 O가 있어도 됨 : She asked me if …). S 자리 · 전치사 뒤 · + to V · 바로 뒤 or not은 whether.<br><i>Is he home? → I wonder <b>(if he is home)</b>.</i>'),
+    n('④ 의문사 + S + V','평서 어순 · 의문문용 do 제거','시제는 본동사에. 부정 don\'t · 본동사 do는 남김. 의문사가 S면 그대로.<br><i>Where does he live? → I know <b>(where he lives)</b>.</i><br><i>Who came? → I know <b>(who came)</b>.</i><br><i>What does he do? → I know (what he <b>does</b>).</i><br>바깥 문장이 질문이고 think · believe류면 의문사를 맨 앞 : <b>What</b> do you think he wants?'),
+    n('⑤ 의문사 + to V','~할지 · 명사 역할 덩어리','형태는 준동사구 · 강사 분류상 명사절 번호 ⑤로 함께 외움. why + to V는 기본 조합에서 제외.<br><i>I don\'t know <b>(what to do)</b>. / which book to read</i>')],
+    '"시험은 어순만 본다" (강사 10/26).'),
+  n('부정 표현','not · no · never',[
+    n('전체 부정','no · none · never · nothing','<i><b>None</b> of them came. (아무도 안 왔다)</i>'),
+    n('부분 부정','전체 · 항상 · 둘 다의 범위를 부정','not + all · every · always · both = "다 ~인 건 아님".<br><i><b>Not all</b> passed. ≠ None passed. / He is <b>not always</b> busy.</i>'),
+    n('부정어의 중복과 두 부정의 결합','중복 오류 vs 두 부정이 만드는 뜻','하나의 부정에 부정어를 겹치면 ✕ : I <b>can\'t hardly</b> see. ✕ → I can hardly see.<br>두 부정이 뜻을 만드는 구조는 가능 : never … without Ving = ~할 때마다 반드시 · not impossible')])
+ ]),
+ memo:['<b>순서</b> : 의문사 단어의 품사 → 의문사 덩어리 전체의 역할 → 주어 질문인지 → 직접 / 간접 어순 구별','<span class="pen">간접의문문 안은 도치 ✕</span>']},
+'1':{title:'문장 형식',note:'문법 4–11 · 구문 6–16 · 동사가 요구하는 목적어 · 보어로 1–5형식',
+ root:n('문장 형식','동사가 요구하는 O · C의 구성 → 1–5형식',[
+  n('자동사','목적어 ✕ → 일반 수동 ✕',[
+    n('1형식 S + V','완전자동사 · 기본 뼈대 S + V',[
+      n('출현 · 발생 · 존재','happen · occur · appear · disappear · exist · emerge','자동사 용법이라 직접목적어가 없음 → 목적어를 주어로 올리는 수동을 못 만듦.<br><i>An accident <b>happened</b>. (was happened ✕)</i>'),
+      n('자동사로 쓸 때 뜻이 달라지는 동사','matter · count = 중요하다 · work = 효과 있다 · last = 지속되다','<i>Every vote <b>counts</b>. / The medicine <b>worked</b>.</i>'),
+      n('There 구문 · 장소 도치','There + V + S / Here + V + S','존재 There 구문 : 동사 수는 뒤의 진짜 주어 — There <b>are</b> two books.<br>장소 Here · There 도치 : Here comes the bus. / 주어가 대명사면 도치 ✕ — Here it comes.'),
+      n('자동사 + 전치사','participate in · reply to · graduate from · object to · account for','목적어를 바로 못 받아서 전치사가 다리. 시험은 전치사를 빼거나 바꿔 냄. object to의 to는 전치사 → 뒤 Ving.<br><i>He <b>replied to</b> my letter. (replied my letter ✕)</i>')],
+      '뒤에 시간 · 장소 표현이 붙을 수 있음. 장소가 꼭 필요한지는 동사 뜻에 따라 (live · be).'),
+    n('2형식 S + V + SC','불완전자동사 · SC가 S를 설명',[
+      n('유지','be · stay · remain · keep','<i>She <b>remained</b> silent. (상태 유지)</i>'),
+      n('변화','become · turn · go · grow · come','대표 결합으로 익히기 : go bad · come true · grow tired · turn red. become은 명사 보어가 흔함.<br><i>He <b>grew</b> tall. (변화) / The milk <b>went</b> bad.</i>'),
+      n('판단 · 외견','prove · turn out / seem · appear (+ to be)','<i>He <b>seems</b> (to be) honest. = It seems that he is honest. (외견)</i>'),
+      n('감각','look · sound · feel · smell · taste + 형','기본 대비 : look happy / look like a doctor. "~하게"에 끌려 부사를 쓰면 오답.<br><i>It <b>tastes</b> sweet. / smells sweetly ✕</i>')],
+      '성질 · 상태를 설명하는 보어 자리엔 형용사 — 보어 자리 부사 "생각보다 잘 틀린다" (강사).')]),
+  n('타동사','목적어 ○ → 대부분 수동 ○',[
+    n('3형식 S + V + O','완전타동사 · ~을 / 를',[
+      n('목적어 뒤 전치사 결합','S V O + 전치사 + N · 뜻으로 5분류 (강사)',[
+        n('from','방해 · 금지 : prevent · keep · stop · prohibit O from Ving','"O가 ~하지 못하게 하다". 비슷 : discourage · deter · ban.<br><i>The rain <b>prevented</b> us <b>from</b> going out.</i>'),
+        n('of','분리 · 제거 · 박탈 : rob · deprive / 알림 : inform · remind','rob 사람 of 물건 ↔ steal 물건 from 사람 (짝이 반대).<br><i>They <b>robbed</b> him <b>of</b> his wallet.</i>'),
+        n('for','칭찬 · 감사 · 처벌 · 비난 : thank · praise · punish · blame','for 뒤 = 이유. blame A for B = blame B on A.<br><i>She <b>thanked</b> me <b>for</b> helping.</i>'),
+        n('to','책임 · 탓 : attribute · ascribe · owe','"A를 B의 탓 · 덕으로 돌리다".<br><i>He <b>attributes</b> his success <b>to</b> luck.</i>'),
+        n('with','공급 · 대체 : provide · supply · replace','provide A(사람) with B = provide B for / to A · replace A with B.<br><i>They <b>provided</b> us <b>with</b> food.</i>')]),
+      n('전치사 없이 목적어를 받는 동사','discuss · marry · resemble · reach · enter · attend · approach','해당 뜻의 직접목적어 앞에 불필요한 전치사 ✕. 다른 뜻의 enter into an agreement · attend to a problem은 별개.<br><i>We <b>discussed</b> the plan. (discussed about ✕)</i>'),
+      n('분리 가능 구동사 + 대명사','turn it off (turn off it ✕)','동사 + 부사형 구동사의 목적어가 대명사면 사이에. 명사면 둘 다 OK. 전치사형은 전치사 뒤 : look after him.<br><i>turn off the light = turn the light off / turn <b>it</b> off</i>')]),
+    n('4형식 S + V + IO + DO','수여동사 · ~에게 ~을',[
+      n('3형식 전환 전치사','IO를 뒤로 보내면 앞에 전치사',[
+        n('to','전달 · 지향의 상대 : give · tell · send · show · teach · offer','<i>She gave me a book. → She gave a book <b>to</b> me.</i>'),
+        n('for','상대를 위해 : buy · make · cook · get · find','<i>He bought me a cake. → He bought a cake <b>for</b> me.</i>'),
+        n('of','상대에게서 : ask','<i>May I ask you a favor? → ask a favor <b>of</b> you</i><br>inquire는 4형식 동사로 외우지 않음 (inquire about · inquire whether).')]),
+      n('사람 목적어를 바로 잇지 않는 전달 동사','explain · announce · suggest + 내용 + to 사람','"문제에 종종" (강사).<br><i>She explained me the rule. ✕ → explained the rule <b>to me</b></i>'),
+      n('DO가 대명사일 때','Give it to me 형으로','시험 기본형. Give me it은 지역 · 말투에 따라 쓰이기도 해서 영어 전체에서 불가능하다고 단정하진 않음.')],
+      '바꾸기 자체는 시험 ✕ · 동사별 전치사를 보려고 바꿔 보는 것 (강사).'),
+    n('5형식 S + V + O + OC','불완전타동사 · OC가 O를 설명',[
+      n('명사 · 형용사 OC','call · name · keep · leave · find · think','<i>They <b>call</b> him Tom. / Keep the door open.</i><br>4형식과 대비 : gave <b>him a gift</b> (him ≠ gift) / made <b>him captain</b> (him = captain). 명사 둘이라고 무조건 4형식 ✕.'),
+      n('to V OC','want · tell · ask · allow · expect · force','<i>She <b>told</b> me to wait.</i>'),
+      n('make · have · let','동사별로 허용 형태가 다름','make : made me <b>clean</b> / made herself <b>understood</b><br>have : had him <b>repair</b> the car / had the car <b>repaired</b> (시킴 · 피해 둘 다 : I had my phone stolen)<br>let : let him <b>leave</b> / let the work <b>be finished</b><br>뒤 동사의 행위자 · 대상이 누구인지 먼저.'),
+      n('get · help','get O to V · get O p.p. / help O (to) V','get은 사역 뜻이어도 get O 원형 ✕.<br><i>I <b>got</b> him to fix it. / She <b>helped</b> me (to) move.</i>'),
+      n('지각','see · hear · feel + O + 원형 · Ving · p.p.','원형 = 사건 전체 · Ving = 진행 중 장면 · p.p. = O가 당함.<br><i>I saw him <b>cross</b> / <b>crossing</b> the road. / I heard my name <b>called</b>.</i>')])]),
+  n('문장 형식의 판별 기준','뜻과 영어 구조를 함께 · 조사만으로 ✕',[
+    n('1형식 vs 3형식','동사 바로 뒤 명사 덩어리 = O인지 확인','"을 / 를"을 넣어 읽어 보기. 단 시간 · 거리 명사구는 O가 아님.<br><i>I wonder. (1) / I wonder (if he will come). (3) / He waited <b>two hours</b>. (1 · 시간)</i>'),
+    n('같은 동사 · 다른 형식','look · grow · run · make','<i>He grew. (1) / He grew tomatoes. (3) / He grew tall. (2)</i><br>동족목적어 : She <b>lived a happy life</b>.'),
+    n('보어 vs 수식어','동사의 해당 뜻이 요구하는 성분인지','빼 보기는 보조.<br><i>She looks happy today. (happy = C · today = 수식어) / She looked happily at me. (수식)</i>'),
+    n('자 · 타 헷갈리는 짝','뜻 · 변화형 · 능동 / 수동 관계를 대조','lie(눕다) ↔ lay(두다) · rise ↔ raise — 변화표는 V 가지표.<br><i>He <b>laid</b> the book down. / Prices <b>rose</b>.</i>')]),
+  n('구문 분석 · 해석','동사 덩어리 → 뼈대 → 해석',[
+    n('동사 덩어리와 문장 뼈대','덩어리 구별 → 절의 동사 찾기','① 명사 덩어리 묶기 ② [전치사 + 명사] 괄호 ③ &lt;준동사&gt; 꺾쇠 ④ 조동사까지 포함한 동사 덩어리 = 진짜 동사 ⑤ 각 절의 S · V · O · C (구문 6–8)'),
+    n('해석 순서','뼈대 먼저 → 한국어 어순으로','3형식 : S → O → V 마지막 · 4형식 : DO가 길면 IO 먼저 · 5형식 : O가 OC하게 · 사역 "만들었다" 어색 → "~하게 했다" (9/16).<br>I think that : 구조를 잡을 땐 that절부터 읽되, 최종 해석에선 "나는 ~라고 생각한다"를 살림.')])
+ ]),
+ memo:['<b>순서</b> : 동사의 뜻 · 결합 → O가 있나 → C가 S를 설명하나 O를 설명하나','<span class="pen">자동사 be p.p. ✕ · 보어 자리 부사 ✕ (기본 2 · 5형식)</span>']},
+
+'2':{title:'시제',note:'문법 12–17 · 구문 20–26 · 기준 시점 + 사건과의 관계',
+ root:n('시제','기준 시점 3 × 단순 · 진행 · 완료 · 완료진행 = 12시제 (학습용)',[
+  n('단순','V(-s) · V-ed · will V',[
+    n('현재','습관 · 성질 · 진리 · 줄거리 · 속담','<i>He <b>gets</b> up at 7. / Water <b>boils</b> at 100°C.</i>'),
+    n('과거','끝난 과거의 사건 · 상태 · 반복','yesterday · ago · last · in 2020 + 과거. ago는 경과 시간과 함께 (two days ago · long ago).<br><i>I <b>met</b> him two days ago. / I <b>lived</b> there for three years.</i>'),
+    n('미래 표현','will · be going to · be about to · be to · 현재진행','will = 의지 · 예정 · be about to = 막 ~하려 함 · 현재진행 = 정해진 계획. 미래는 표현 방법이 독해에 나옴 (9/16).<br><i>I <b>am leaving</b> tomorrow.</i>'),
+    n('미래를 나타내는 현재형','미래 일인데 현재형',[
+      n('시간표 · 일정의 단순현재','공식 일정 · 시간표','교재 "왕래발착 동사"는 대표 예. 기준은 정해진 일정.<br><i>The train <b>leaves</b> at 9 tomorrow. / The class <b>starts</b> next Monday.</i>'),
+      n('시간 · 조건 부사절의 현재형','when · before · after · if · by the time 절 → 현재 · 현재완료','주절은 뜻에 맞게 (will · 조동사 · 명령). 명사절엔 이 규칙 ✕ → 뜻이 미래면 will.<br><i>If he <b>comes</b>, I will call you. (오면 · 부사절)</i><br><i>I don\'t know if he <b>will come</b>. (올지 · 명사절)</i><br>접속사 철자보다 절의 역할을 먼저.')])]),
+  n('진행','be + Ving',[
+    n('현재 · 과거 진행','기준 시점에 진행 중인 일','현재진행은 일시적 상황 · 정해진 계획에도. always + 진행 = 반복 (불평).<br><i>She <b>is reading</b> now. / She <b>was reading</b> when I called.</i>'),
+    n('미래진행','미래의 특정 시점에 진행 중일 일','예정 확인 · 완곡한 질문에도 — 대화문에서 나옴.<br><i>At nine tomorrow, I <b>will be studying</b>. / <b>Will</b> you <b>be using</b> the car tonight?</i>'),
+    n('진행형이 제한되는 상태동사','상태 뜻일 때 보통 진행 ✕','resemble · remain · know · believe · like · have(가지다). 같은 동사도 동작 · 과정 뜻이면 진행 ○.<br><i>He resembles his father. (is resembling ✕) / have a car ↔ be having lunch · think that ↔ be thinking about</i>')]),
+  n('완료','have + p.p. · 기준 시점보다 앞선 일을 그 시점과 연결',[
+    n('완료의 네 가지 기본 해석','계속 · 완료 · 결과 · 경험',[
+      n('계속','~해 왔다','<i>I <b>have lived</b> here for 3 years. (지금도 삶)</i>'),
+      n('완료','기준 시점까지 일이 끝남','just가 있으면 "막".<br><i>I <b>have</b> just <b>finished</b>.</i>'),
+      n('결과','~해 버렸다 (그래서 지금)','have gone to = 가고 지금 없음.<br><i>He <b>has gone</b> to Paris.</i>'),
+      n('경험','~한 적 있다','have been to + 장소 = 갔다 온 적 있음 (have been 전체가 늘 "가 본 적"은 아님 : has been sick).<br><i>I <b>have been to</b> Paris.</i>')],
+      'just · already · for 등은 단서일 뿐. 한국어는 자연스럽게 옮기되 기준 시점과의 연결은 버리지 않음.'),
+    n('완료의 기준 시점','지금 have · 과거 had · 미래 will have',[
+      n('have p.p.','지금 기준','<i>She <b>has worked</b> here since 2020.</i>'),
+      n('had p.p.','과거 기준','과거 기준점과의 선후 · 완료 관계를 드러낼 때. before / after로 순서가 뻔하면 과거도 OK.<br><i>The train <b>had left</b> when I arrived.</i>'),
+      n('will have p.p.','미래 기준까지 완료 · 지속','시작점이 꼭 지금은 아님. By the end of · By the time = 신호.<br><i>By the time you arrive, I <b>will have finished</b>.</i>')]),
+    n('since · for · during','시작점 · 기간의 길이 · 특정 기간 안','since Monday = 월요일부터 · Since S 과거V, S have p.p. (9/21)<br>for two hours · for a while = 기간 길이 (단순과거와도 씀)<br>during the meeting = 그 기간 안 (완료 신호 ✕)<br><i>It has been 3 years since we met.</i>'),
+    n('완료진행','have been Ving = 계속 + 진행 느낌','"따로 안 배움" (강사).<br><i>It <b>has been raining</b> all day.</i>')],
+    '완료의 have 뒤 Ving ✕ → p.p. (24 숭실)'),
+  n('시제 · 과거 습관의 비교','시간 범위와 사건의 성격으로 구별',[
+    n('과거 vs 현재완료','끝난 과거 범위 vs 지금까지','<i>I <b>lived</b> there for three years. (지금은 아님) / I <b>have lived</b> here for three years. (지금도)</i><br>last year → 과거 / in the last three years → 현재완료 가능 · When ~? + 현재완료 ✕.<br>강사 요령 : 지속성(how long) = 완료 · 점(when · ago) = 과거 — 기본값으로.'),
+    n('과거 습관의 used to · would','used to = 상태 · 반복 / would = 반복 행동','<i>There <b>used to</b> be a tree here. (would be ✕)</i>'),
+    n('명령문, and / or','뒤 절 = 결과 · 흔히 will','조건 부사절처럼 현재로 바꾸지 않음 — "시제 문제로 출제" (9/16).<br><i>Hurry up, <b>or</b> you <b>will</b> miss the bus.</i>')]),
+  n('다른 구조와 시제의 연결','종속절 · 준동사 · 수동 · 가정법',[
+    n('시제 일치','과거 주절 → 종속절 시제를 한 칸 뒤로','지금도 유효한 사실 · 진리는 현재 유지 가능. 과거 습관이라는 이유만으로 현재 ✕.<br><i>He said that the earth <b>is</b> round.</i>'),
+    n('준동사','to have p.p. · having p.p. = 기준보다 앞선 완료','<i>She seems <b>to have been</b> rich.</i> · hope to have finished by Friday = 미래 기준점까지 완료.'),
+    n('수동','be being p.p. · have been p.p.','바꾸라는 문제는 없음 (9/23).<br><i>The house <b>is being built</b>.</i>'),
+    n('가정법','한 칸 뒤로 : 현재 반대 = 과거 · 과거 반대 = 과거완료','<i>If I <b>were</b> you … / If I <b>had known</b> …</i>')],
+    '오류 찾기 : 시제가 이상하면 밑줄 없는 다른 동사로 확인 (10/28).')
+ ]),
+ memo:['<b>순서</b> : 기준 시점 → 사건과 기준 시점의 관계 → 단순 / 진행 / 완료 선택','<span class="pen">시간 표현은 단서 · 기간 있음 = 완료 ✕</span>']},
+
+'3':{title:'부정사',note:'문법 18–26 · 구문 27–30 · 자리 → 용법 → 해석',
+ root:n('부정사의 형태와 용법','to V · 원형부정사 · 혼자 정형동사 ✕',[
+  n('명사적 용법','명사 자리 · ~하는 것',[
+    n('주어','to V가 주어 · 흔히 가주어 it','<i>To learn English is useful. = <b>It</b> is useful <b>to learn English</b>.</i>'),
+    n('목적어','동사별 결합 확인 · to V를 받는 동사','want · decide · hope · plan · promise. 강사 요령 : 미래지향이면 to V — 범위를 좁히는 보조 단서 (consider leaving tomorrow는 미래여도 Ving).<br><i>She <b>decided to leave</b>.</i><br>⭐ 튜터 : 가목적어 — I found <b>it</b> hard <b>to sleep</b>. (it = 가O · hard = OC · to sleep = 진짜 내용)'),
+    n('주격보어','주어의 내용을 to V가 설명','<i>My dream is <b>to fly</b>.</i>'),
+    n('의문사 + to V','~할지 · 명사 역할 덩어리','강사 분류 명사절 ⑤ (형태는 준동사구). why + to V ✕.<br><i>I don\'t know <b>what to do</b>. / which book to read</i>'),
+    n('명사의 내용 설명','추상명사 + to V = 그 내용','his <b>decision to quit</b> = 그만두겠다는 결정. a book to read(명사 수식)와 구별.')],
+    '전치사 뒤엔 보통 명사 · Ving (to V ✕). but · except 뒤는 별도 결합 : did nothing but <b>cry</b> / had no choice but <b>to wait</b>.'),
+  n('형용사적 용법','명사 수식 · 보어',[
+    n('명사를 수식하는 부정사','N + to V · 명사와의 관계 확인','a person <b>to help</b> us (행위자) / a book <b>to read</b> (read the book) / a city <b>to live in</b> (live in the city → in 생략 ✕)'),
+    n('be to의 다섯 기본 해석','예정 · 의무 · 의도 · 가능 · 운명','"크게 안 나옴, 있구나 정도" (강사). 의도 = 주로 if절 · 가능 = 흔히 부정 + 수동 — 대표 단서일 뿐.<br><i>If you <b>are to</b> succeed, … / Not a soul <b>was to be seen</b>.</i>'),
+    n('목적격보어로 쓰인 to V','O가 to V의 행위 주체','동격 ✕ (교재 p19 강사 정정).<br><i>She told <b>me</b> [<b>not to worry</b>]. → 걱정 안 할 사람 = me</i>')]),
+  n('부사적 용법','목적 · 원인 · 판단 근거 · 정도 · 결과',[
+    n('목적','in order to · so as to → ~하기 위해','부정 = in order not to · so as not to.<br><i>He ran <b>in order to</b> catch the bus.</i>'),
+    n('감정 원인','감정 형용사 + to V → ~해서','<i>I was glad <b>to see</b> you.</i>'),
+    n('판단 근거','must · cannot be ~ to V → ~하다니','<i>He must be crazy <b>to say</b> so.</i>'),
+    n('정도','too ~ to · enough to','too ~ to = so ~ that S can\'t (시제 · 주어 맞추기 : 과거면 couldn\'t). 어순 빈칸 (세종 · 단대).<br><i>old <b>enough to</b> drive / quickly enough to catch it / <b>enough time</b> to study</i>'),
+    n('결과','앞 사건 뒤에 생긴 결과','only to V = 기대와 다른 결과 — "잊혀질 때쯤 기출에 또 나와 또 틀린다" (강사).<br><i>He grew up <b>to become</b> a doctor. / He tried hard, <b>only to fail</b>.</i>'),
+    n('독립부정사','to be sure · so to speak · needless to say','문장 전체에 걸침 → 논리 빈칸.<br><i><b>To make matters worse</b>, it began to rain.</i>')],
+    '구조 분석 땐 괄호로 묶어 두되 최종 해석에선 뜻을 살림 ("모르면 버려라"는 구조 잡을 때 요령 · 강사).'),
+  n('부정사의 의미상 주어 · 시간 · 태 · 부정','행위자 · 대상 · 시간 관계',[
+    n('의미상 주어','for + 목적격 / 사람 평가 형용사면 of','<i>It is easy <b>for me</b> to swim. (수영하는 사람 = me)</i><br><i>It is kind <b>of you</b> to help. (돕는 행동으로 you를 평가)</i><br>알 수 있으면 생략. against N + to V도 N이 to V의 행위자면 의미상 주어 — "밑줄이면 출제 포인트" (강사 9/28).'),
+    n('시간','단순형 = 문맥 · to have p.p. = 기준보다 앞선 완료','<i>She seems <b>to be</b> rich. / She seems <b>to have been</b> rich. = It seems that she was rich.</i><br>I hope to leave tomorrow (뒤의 일).'),
+    n('태','to be p.p. = 당하는 쪽','<i>someone <b>to help</b> (돕는 사람) / someone <b>to be helped</b> (도움받을 사람) / a problem <b>to be dealt with</b></i>'),
+    n('부정 · 분리','not · never + to V · to + 부사 + V','동사 형태를 찾을 땐 사이 부사를 건너뛰되, 뜻에선 not · never · only · almost를 꼭 살림.<br><i>He promised <b>not to</b> be late.</i>')]),
+  n('원형부정사','to 없이 V',[
+    n('조동사 뒤','can · must · will · do + 원형','진행 be · 완료 have 뒤는 아님. 사이에 수식어가 끼면 원형을 놓침.<br><i>He can <b>really swim</b>.</i>'),
+    n('사역','make · have · let + O + 원형','동사별 허용 형태는 1장 사역 칸 (have O p.p. · let O be p.p.).<br><i>She <b>made</b> me <b>clean</b> the room.</i>'),
+    n('지각','see · hear · feel · watch + O + 원형','<i>I <b>heard</b> her <b>sing</b>.</i>'),
+    n('make · 일부 지각동사의 수동 전환','원형보어 → to V','<i>They made me cook. → I <b>was made to</b> cook.</i> let은 보통 be allowed to.')])
+ ]),
+ memo:['<b>순서</b> : to의 정체 → 덩어리의 역할 → 의미상 주어 → 시간 · 태 · 부정','<span class="pen">위치는 단서 · 앞 동사의 결합과 문맥으로 확정</span>']},
+'4':{title:'동명사',note:'문법 28–33 · 구문 31–33 · 명사 역할을 하는 Ving 덩어리',
+ root:n('동명사 Ving','명사 역할 · 안에 O · 수식어를 가질 수 있음',[
+  n('Ving의 기능 구별','동사구 일부인지 · 명사 역할인지 · 설명하는지',[
+    n('동명사','명사 역할 (S · O · C · 전O)','<i>I like <b>writing</b> letters.</i>'),
+    n('현재분사','진행 동사구 · 명사 수식 · 보어','<i>I was <b>writing</b>. / a <b>sleeping</b> baby / I saw him <b>running</b>.</i>'),
+    n('분사형 형용사','성질 · 상태를 나타내는 형용사로 쓰임','<i>a <b>challenging</b> task · <b>exciting</b></i>')],
+    '부정사 = 명 · 형 · 부 / 동명사 = 오로지 명사 (9/28).'),
+  n('동명사의 문장 성분','S · O · 전O · C',[
+    n('주어','Ving 덩어리 + 보통 단수 동사','서로 다른 행위 둘을 and로 이으면 보통 복수 (9/30).<br><i><b>Taking pictures</b> is exciting. / Reading and writing <b>require</b> practice.</i><br>강사 요령 (9/30) : It is helpful talking ~ 같은 동명사 가주어가 문법 문제로 나오면 to talk로 고치기 · 앞에 for ~가 있으면 100% to V. 단 관용 구문은 맞음 : It is no use arguing. / It was nice meeting you.'),
+    n('목적어','동사 + Ving','<i>He <b>enjoys fishing</b>.</i> 어떤 동사가 Ving를 받는지는 아래 "동사 뒤 Ving · to V의 선택".'),
+    n('전치사의 목적어','전치사 + Ving · to V ✕',[
+      n('on · in · by · without + Ving','직후 · 측면 · 수단 · 없이','On = ~하자마자 · In = ~하는 데 있어 · By = ~함으로써 · Without = ~하지 않고 — "관용표현 외울 때 도움" (9/30).<br><i><b>On arriving</b> home, I checked my messages.</i> (도착한 사람 = 주절 주어)'),
+      n('전치사 to + Ving','look forward to · object to · be used to · contribute to','to 뒤 원형 ✕.<br><i>I look forward to <b>seeing</b> you.</i><br>be used to <b>Ving</b> = ~에 익숙하다 · used to <b>V</b> = ~하곤 했다 · be used to <b>V</b> = ~하는 데 쓰이다<br><i>This tool is used to <b>cut</b> paper.</i>')],
+      '동명사와 부정사의 가장 큰 차이 (9/28). 전치사 뒤엔 명사 · 명사절도 오고, 동작은 보통 Ving로.'),
+    n('보어','명사적 Ving가 주어의 내용을 설명','⭐ 보어 빈칸을 동격으로 푸는 문제 "가끔" (9/28).<br><i>Her job is <b>selling</b> flowers. (job = 꽃 판매) / She is selling flowers. (진행)</i>')]),
+  n('동사 뒤 Ving · to V의 선택','동사별 결합 + 형태에 따른 뜻 차이',[
+    n('Ving를 받는 동사','교재 4묶음 (암기 묶음)','제안 · 고려 suggest · recommend · consider / 중지 · 연기 finish · quit · give up · postpone / 부정적 dislike · deny · mind · avoid · risk / 기타 enjoy · imagine · keep · allow<br><i>He denied <b>taking</b> it. / I\'m considering <b>leaving</b> tomorrow.</i>'),
+    n('to V를 받는 동사','want · hope · decide · plan · refuse','deny(Ving) ↔ refuse(to V) 짝 (10/28). The car wants cleaning(수동 뜻)은 6장.<br><i>He refused <b>to take</b> it.</i>'),
+    n('두 형태가 가능하고 뜻이 비슷한 동사','begin · start · continue · like · love · hate','강조점 차이는 있을 수 있음. would like · love · prefer 뒤는 to V.<br><i>It began <b>raining</b> / <b>to rain</b>.</i>'),
+    n('형태에 따라 뜻이 달라지는 동사','remember · forget · regret · stop · mean · try','remember <b>locking</b> (잠근 기억) / Remember <b>to lock</b> (잠글 일)<br>forget <b>meeting</b> her (만난 일) / forgot <b>to call</b> (할 일을 잊음)<br>regret <b>saying</b> (후회) / regret <b>to inform</b> (유감스럽게 알림)<br>stop <b>smoking</b> (그만둠) / stop <b>to drink</b> (마시려고 멈춤 · 목적어 ✕)<br>mean <b>working</b> at night (수반) / meant <b>to call</b> (의도)<br>try <b>restarting</b> (방법 시험) / tried <b>to open</b> (노력)')],
+    '강사 요령 : Ving = 과거 · 사실 / to V = 미래 · 의지로 범위 좁히기 (통암기 ✕). 최종은 동사별 결합으로. 세종 · 단대 정도만 출제 · 토익엔 나옴 (9/28).'),
+  n('동명사의 의미상 주어 · 시간 · 태','행위 주체 · 시간 관계 · 수동',[
+    n('의미상 주어',"문맥으로 알면 생략 · 구별하려면 Ving 앞에",[
+      n('생략','일반 사람 · 문장의 S · 문장의 O','<i><b>Reading</b> helps. (일반) / I enjoy <b>reading</b>. (I) / I blamed <b>him</b> for <b>breaking</b> the cup. (him)</i>'),
+      n('표기','소유격 또는 목적격 · 명사 기본형','<i>I object to <b>his</b> coming late. / I object to <b>him</b> coming late.</i><br>강사 기준 : \'s가 되면 소유격 · some · any · all of them처럼 안 되면 목적격 (9/30). to V는 for / of — 기준이 다름.')]),
+    n('시간','단순 Ving = 문맥 · having p.p. = 앞선 완료','<i>He denied <b>taking</b> it. / He denied <b>having taken</b> it.</i> (둘 다 가져간 일 · 완료형은 선행을 드러냄)<br>He is sure of her <b>passing</b>. = that she will pass'),
+    n('태 · 부정','being p.p. · having been p.p. · not + Ving','<i>I don\'t like <b>being treated</b> like a child. / I regret <b>not telling</b> you.</i>')]),
+  n('동명사구와 -ing형 명사','동사적 구성 vs 명사적 구성',[
+    n('목적어와 of구','singing songs / the singing of songs','관사 + -ing형 명사는 대상을 of로. ⭐ 중앙대 24-12 the measure of → measuring + 명사 (강사 기억 · 원문 미확인).'),
+    n('부사 수식과 형용사 수식','talking loudly / loud talking','<i><b>Loud talking</b> is not allowed.</i> — 한국어로는 "크게 떠드는 것"으로 같아도 구조가 다름.')]),
+  n('Ving를 쓰는 관용표현','표현 전체 + Ving를 한 묶음으로','cannot help Ving = ~하지 않을 수 없다 (= have no choice but to V)<br>be worth Ving = ~할 가치가 있다<br>It\'s no use Ving = ~해도 소용없다<br>have difficulty (in) Ving = ~하는 데 어려움을 겪다<br>be busy Ving = ~하느라 바쁘다 (교재 33 · 수업 미진도)<br><i>This book is <b>worth reading</b>.</i>')
+ ]),
+ memo:['<b>순서</b> : Ving가 동사구 일부인가 → 덩어리가 명사 역할인가 → 앞 동사 · 전치사의 결합 → 의미상 주어 · 시간 · 태','<span class="pen">과거 / 미래만으로 Ving · to V를 고르지 않기</span>']},
+
+'5':{title:'분사',note:'문법 34–40 · 구문 34–36 · Ving · p.p.가 동사구 · 명사 설명 · 분사구문에서 맡는 역할',
+ root:n('분사','Ving · p.p. · 동사구 · 명사 설명 · 분사구문',[
+  n('분사의 두 형태','대상과의 관계로 구별',[
+    n('현재분사 Ving','주로 능동 · 진행 → ~하는','<i>a <b>sleeping</b> baby (아기가 잠)</i><br>"현재"는 형태 이름 — 시간은 문맥으로.'),
+    n('과거분사 p.p.','타동사면 주로 수동 · 자동사면 완료 · 결과','<i>a <b>broken</b> window (창문이 깨짐) / <b>fallen</b> leaves (잎이 떨어진 결과)</i><br>강사 요령 : 타동사인데 뒤에 목적어가 없으면 p.p. ("무엇을" 붙여 보기) — 먼저 명사와의 의미 관계 확인 (the person <b>given</b> a prize는 p.p. 뒤에 O가 남음).')]),
+  n('동사로서의 분사','동사구 · 딸린 O · C',[
+    n('동사구를 이루는 분사','진행 Ving · 완료 · 수동 p.p.는 앞 조동사와 함께','<i>is <b>working</b> / has <b>worked</b> / was <b>built</b></i><br>be + p.p.가 상태 형용사일 수도 있음 (She was <b>excited</b>).'),
+    n('분사에 딸린 목적어 · 보어','분사가 데려온 O · C까지 한 덩어리','<i><b>Considering her a reliable person</b>, they chose her. (her = O · a reliable person = OC)</i><br>수동이 되면 성분이 바뀌는 건 따로 반영.')]),
+  n('형용사적 쓰임','명사 수식 · 보어',[
+    n('명사를 수식하는 분사','보통 짧으면 앞 · 길면 뒤','"길면 뒤에서 수식" (10/7). 한 단어 후치도 있음 : the people involved. 해석은 꾸미는 말 먼저.<br><i><b>Barking</b> dogs seldom bite. / the baby <b>sleeping in the cradle</b></i>'),
+    n('보어로 쓰인 분사','S · O의 상태 · 행동을 설명','<i>I saw <b>a woman</b> [<b>lying</b> on the floor]. (OC — 명사 뒤라고 꾸밈 ✕) / I find the movie <b>interesting</b>.</i>'),
+    n('감정 분사','일으키는 쪽 Ving · 받는 쪽 p.p.','사람 = p.p. / 사물 = Ving로 외우면 틀림. frighten = 무섭게 하다.<br><i>She is <b>interesting</b>. (흥미를 일으킴) / She is <b>interested</b>. (흥미를 느낌)</i>'),
+    n('분사형 형용사','성질 · 상태를 나타내는 형용사','단어장 칸 : engaging · promising · demanding / complicated · talented<br><i>a <b>demanding</b> task</i>'),
+    n('복합 분사형 표현','전체 뜻 + 내부 관계','time-consuming = 시간을 소모하는 · stress-related = 스트레스와 관련된 · hand-made = 손으로 만든 · bad-tempered (명사 + -ed)')]),
+  n('분사구문','분사 덩어리가 주절의 사건에 상황을 덧붙임',[
+    n('분사구문의 기본 전환','주어 관계 · 능동 / 수동 · 시간 관계 먼저','접속사 지우기 → 같은 주어면 지우기 → 능동 Ving · 앞선 완료 having p.p. · 수동 p.p. / being p.p. (Being · Having been은 생략될 수 있음).<br><i>As the report was written in English, it was easy to share. → <b>Written</b> in English, the report was easy to share.</i><br>주어 일치 : Walking home, I saw a dog. ○ / Walking home, the rain started. ✕'),
+    n('분사구문의 위치와 경계','문두 · 문중 · 문미 + 주절 S–V','문두 콤마 = 주절이 시작되는 자리 (10/7 30:09).<br><i>While I was eating<b>,</b> the dog came in.</i> / Julie, <b>smiling</b> brightly, didn\'t say a word.'),
+    n('의미 6가지','시간 · 원인 · 조건 · 양보 · 부대상황 · 연속동작','주절과의 관계로 읽기. 연속동작 = and가 바뀐 것, 주절 뒤 (33:36). 문미 Ving가 늘 "그리고"는 아님 : He walked home, <b>carrying</b> a bag. (동시)<br><i><b>Hearing the news</b>, she laughed. / The train left at 7, <b>arriving</b> at 11.</i>'),
+    n('독립분사구문','주절과 다른 주체를 분사 앞에','"문법에서 선호하지 않는 형태" (10/7).<br><i><b>The weather being great</b>, we went out.</i>'),
+    n('시제 · 부정','Having p.p. · Having been p.p. · Not + 분사','<i><b>Having finished</b> my work, I can go home. / <b>Having been warned</b>, he stayed away. / <b>Not living</b> with her family, she misses them.</i>'),
+    n('분사 출신 관용 표현','Generally speaking · Judging from / provided that · according to','앞 둘 = 관용 분사구문 · provided (that) = 조건 접속 표현 · according to = 전치 표현 (교재 39에 같이 실림).<br><i>Generally speaking, there are two types.</i>')]),
+  n('분사 · 동명사의 기능 판별','동사구 먼저 → 남은 덩어리의 역할',[
+    n('동사구의 일부','조동사 · be · have까지 통째로','부사가 끼어도 통째로 묶기 — "규칙이다" (10/7).<br><i>must <b>be taken</b> into consideration</i>'),
+    n('독립된 준동사 덩어리의 역할','명사 역할 = 동명사 · 설명 = 분사 · 주절에 상황 = 분사구문','콤마 · 위치는 보조 단서. 마지막에 그 동작을 하는 / 받는 대상 확인.<br><i><b>Watching TV</b> is fun. (동명사) / <b>Left alone</b>, he felt lonely. (분사구문)</i>')])
+ ]),
+ memo:['<b>순서</b> : 동사구 먼저 → 남은 분사 덩어리의 역할 → 의미상 주어 → 능동 / 수동 · 시간 관계','<span class="pen">⭐ 재귀 (to V 하는 사람 = 당하는 사람 → -self)는 V 가지표 인칭대명사 칸으로</span>']},
+
+'6':{title:'수동태',note:'문법 42–45 · 구문 37–39 · 행위의 대상을 주어로',
+ root:n('수동태','대상 S + be p.p. (+ by 행위자)',[
+  n('수동태의 원리','능동의 O → 수동의 S',[
+    n('능동태와 수동태의 대응','O를 S로 · 시제 · 수를 맞춘 be + p.p.','행위자를 밝힐 필요 없으면 by ~ 생략. get + p.p.도 수동.<br><i>He translated the book. → <b>The book was translated</b> (by him).</i>'),
+    n('수동태가 불가능하거나 제한되는 용법','목적어 구조 · 뜻을 확인','자동사 용법 (happen · occur · disappear) — "안 내는 학교 없다" (강사). resemble · 소유 have는 그 뜻에서 수동 ✕. 상태동사 전체 금지 ✕ : He is known to everyone.<br><i>An accident <b>happened</b>. (was happened ✕) / He resembles his father.</i><br>강사 요령 : 한국어로 말이 안 되면 ✕ (선행반은 큰 틀만).'),
+    n('수동태를 쓰는 이유','대상에서 이야기를 이어 감 · 행위자 생략','<i>My wallet <b>was stolen</b>. (누가 훔쳤는지 몰라도)</i><br><i>He came home <b>and was scolded</b> by his mother. (He를 공통 주어로 유지 = 간결성)</i><br>강사 요령 (9/23) : 콤마 있으면 새 주어 · 없으면 같은 주어 — 최종은 and가 무엇을 잇는지 (He came in and sat down / He came in and she left).')]),
+  n('형식별 수동태','수동 S가 된 성분 빼고 나머지 확인',[
+    n('4형식 수동','IO 주어 · DO 주어 + to · for · of','<i>They taught her Spanish. → <b>She was taught Spanish</b>. (Spanish = 남은 DO) / <b>Spanish was taught to her</b>.</i><br>수동 뒤에 명사가 있다고 능동으로 고치지 않기. 자연스러움은 동사별 · "가끔" — 단대 · 홍대 · 세종.'),
+    n('5형식 수동','O be p.p. OC · as 동사는 동사별로','<i>They found him innocent. → <b>He was found innocent</b>.</i><br>⭐ think of O as → is thought of as · regard O as → is regarded as · look upon O as → is looked upon as · view O as → is viewed as — as 빠짐 출제 (9/21).'),
+    n('사역 · 지각 수동','원형보어 → to V · Ving는 유지','make O V → be made to V · let은 be allowed to (9/21).<br><i>He <b>was made to study</b>. / Someone <b>was heard to shout</b>. / She was heard <b>singing</b>.</i>'),
+    n('전달 · 판단 내용의 수동','It be p.p. that ~ / S be p.p. to V','say · believe · think · know 등 허용되는 동사에서.<br><i>People say that he is honest. → It is said that he is honest. → He <b>is said to be</b> honest.</i><br><i>People say that he left. → He is said <b>to have left</b>.</i>')]),
+  n('구동사 · 전치사 결합의 수동태','결합한 부사 · 전치사 유지',[
+    n('동사 + 부사 · 전치사','be called off · be handed in · be laughed at','<i>They laughed <b>at</b> him. → He was laughed <b>at</b>.</i>'),
+    n('동사 + 부사 + 전치사','be put up with · be gone through with','⭐ "많이 틀림" (9/21).<br><i>His rudeness could not <b>be put up with</b>.</i>')]),
+  n('시제 · 조동사와 수동태의 결합','맨 앞이 시제 · 수 담당',[
+    n('진행 · 완료 수동','is being p.p. · has been p.p.','has = 현재 · 수 / been = 수동 be의 p.p. 완료진행 수동(has been being p.p.)은 가능하지만 드묾 · 우선 암기 ✕. 바꾸라는 문제는 없음 (9/23).<br><i>It <b>is being built</b>. / It <b>has been built</b>.</i>'),
+    n('조동사 수동','조동사 + be p.p. · 조동사 + have been p.p.','<i>It <b>should be handed in</b>. / It <b>may have been stolen</b>.</i>')]),
+  n('수동 의미를 나타내는 Ving','need · want · deserve + Ving','주어가 Ving 행위의 대상일 때 = to be p.p. "이번 수업에서 묶는 3개 · 지붕이 스스로 칠하나?" (9/23). require도 있음.<br><i>The roof needs <b>painting</b>. = needs <b>to be painted</b>.</i>'),
+  n('p.p. 표현의 전치사 결합','be covered with · be interested in','by(행위자)와 역할이 다름 — with snow = 덮고 있는 물질. "단어장에서 연어로" (9/21).<br><i>The hill <b>was covered with</b> snow.</i>')
+ ]),
+ memo:['<b>순서</b> : 동사의 쓰임 → S가 행위자인가 대상인가 → 동사구 형태 → 남은 DO · C · 전치사','<span class="pen">O가 없다는 이유만으로 수동 ✕ · 수동 뒤에도 DO가 남을 수 있음</span>']},
+'7':{title:'조동사',note:'문법 46–51 · 구문 40–43 · 뒤는 원형 · 모양을 만드는 기능 / 뜻을 더하는 서법',
+ root:n('조동사','동사를 도와 시제 · 태 · 뜻을 더함',[
+  n('공통 규칙','조동사 하나 + 원형',[
+    n('뒤는 동사원형','인칭 · 수 ✕','<i>She <b>can speak</b> three languages. (can speaks ✕)</i>'),
+    n('조동사는 하나만','둘이 겹치면 have to · be able to로','<i>He will <b>have to</b> go. (will must ✕)</i>'),
+    n('부정은 조동사 뒤 not','덩어리면 덩어리 뒤','<i>You <b>had better not</b> go. / I <b>would rather not</b> go.</i><br>⭐ "반드시" (강사)')]),
+  n('기능 조동사','뜻 없음 · 문장 모양을 만듦',[
+    n('be','+ Ving 진행 · + p.p. 수동','<i>He <b>is working</b>. / It <b>was built</b>.</i>'),
+    n('have','+ p.p. 완료','⭐ have 뒤 Ving ✕ — "항상 나와" (강사).<br><i>She <b>has finished</b> it.</i>'),
+    n('do','의문 · 부정 · 강조 · 도치 · 대동사','<i>I <b>do</b> like it. (강조) / Never <b>did</b> I see him. (도치) / He runs faster than I <b>do</b>. (대동사)</i>')]),
+  n('서법 조동사','말하는 사람의 판단 · 태도',[
+    n('능력 · 의지','can · could · will · would · shall','can = be able to. will be able to처럼 시제는 be able to로.<br>will = 미래 · 의지 · 고집.<br><i>The door <b>won’t</b> open. (안 열리려고 함)</i>'),
+    n('추측','must ▸ will ▸ should ▸ may ▸ might','강한 쪽 → 약한 쪽. 부정 추측 = <b>cannot</b> (~일 리 없다).<br><i>He <b>must</b> be tired. ↔ He <b>cannot</b> be tired.</i>'),
+    n('의무 · 허가','must ▸ ought to ▸ had better ▸ should · may','must not = 금지 / don’t have to = 안 해도 됨.<br><i>You <b>don’t have to</b> pay. It’s free.</i>'),
+    n('과거형의 다른 쓰임','공손 · 완곡 · 가정법','would · could · might가 늘 과거는 아님.<br><i><b>Could</b> you help me? / If I were rich, I <b>could</b> travel.</i>')]),
+  n('should 당위절','주장 · 요구 · 명령 · 제안 + that S (should) 원형',[
+    n('동사','insist · demand · order · suggest · move · request','<i>They demanded that he <b>leave</b>. (leaves ✕)</i>'),
+    n('형용사','necessary · important · essential · mandatory','<i>It is necessary that she <b>come</b> early.</i>'),
+    n('예외','사실을 말하면 제 시제','insist(사실이라고 우기다) · suggest(암시하다).<br><i>He insisted that he <b>was</b> innocent.</i>')]),
+  n('조동사 + have p.p.','지난 일',[
+    n('유감 (실제와 반대)','should · could · need not','should have p.p. = 했어야 했는데 (안 함) / need not have p.p. = 할 필요 없었는데 (함)<br><i>You <b>should have told</b> me.</i>'),
+    n('추측','must ▸ may · might / cannot','must have p.p. = 했음에 틀림없다 / may have p.p. = 했을지도 / cannot have p.p. = 했을 리 없다<br><i>It <b>must have rained</b>.</i>')]),
+  n('관용','덩어리째',[
+    n('used to V','예전에는 그랬다 (행위 · 상태)','would는 행위만.<br>be used to <b>Ving</b> = 익숙하다 / be used to <b>V</b> = ~하는 데 쓰이다<br><i>I <b>used to live</b> here. / I <b>am used to living</b> alone.</i>'),
+    n('had better · would rather','충고 · 선호','<i>You <b>had better</b> rest. / I <b>would rather</b> walk than drive.</i>'),
+    n('cannot but V','~하지 않을 수 없다','= cannot help Ving = have no choice but to V<br><i>I <b>cannot but laugh</b>.</i>'),
+    n('may well · may as well','~하는 게 당연하다 · ~하는 편이 낫다','<i>He <b>may well</b> be angry. / We <b>may as well</b> start.</i>')])
+ ]),
+ memo:['<b>순서</b> : 뒤가 원형인가 → 지난 일이면 have p.p. → 유감인가 추측인가','<span class="pen">문법 문제는 시제 먼저, 독해는 should have p.p.를 반대로 뒤집기</span>']},
+'8':{title:'가정법',note:'문법 52–57 · 구문 44–46 · 사실의 반대 → 시제를 한 칸 앞으로',
+ root:n('가정법','사실의 반대 · 희박한 일',[
+  n('if 가정법','if절 + 주절의 짝',[
+    n('과거','If S 과거 , S would V','지금 사실의 반대. be는 were.<br><i>If I <b>were</b> rich, I <b>would buy</b> it.</i>'),
+    n('과거완료','If S had p.p. , S would have p.p.','지난 사실의 반대.<br><i>If he <b>had tried</b>, he <b>would have won</b>. (안 했고 못 이김)</i>'),
+    n('혼합','If S had p.p. , S would V + now','원인은 과거 · 결과는 지금. 힌트 = now · today.<br><i>If I <b>had slept</b> well, I <b>would feel</b> better now.</i><br>by now는 "끝났음" → would have p.p.'),
+    n('미래','should · would · were to','should · would면 주절 will도 됨 / were to면 would · could만.<br><i>If the sun <b>were to</b> rise in the west, I <b>would</b> not go.</i>')],
+    '주절의 조동사 = would · should · could · might.'),
+  n('if 없는 가정법','짝이 되는 말',[
+    n('I wish','+ 과거 = 지금 반대 / + had p.p. = 과거 반대','<i>I wish I <b>were</b> taller. / I wish I <b>had studied</b>.</i>'),
+    n('as if · as though','+ 과거 = 같은 때 / + had p.p. = 앞선 때','<i>He talks as if he <b>were</b> my boss.</i>'),
+    n('It’s time','+ S + 과거 = should V = for 목적격 to V','벌써 했어야 하는 일.<br><i>It’s time you <b>went</b> home.</i><br>⭐ "정말 놓치기 쉬워" (강사)'),
+    n('would rather + S','+ 과거','<i>I would rather you <b>came</b> tomorrow.</i>')]),
+  n('if 생략 → 도치','Were · Had · Should가 맨 앞',[
+    n('Were S','과거 · 미래','<i><b>Were I</b> you, I would go.</i>'),
+    n('Had S p.p.','과거완료 · 제일 자주','<i><b>Had I known</b>, I would have told you.</i>'),
+    n('Should S V','미래 · 주절에 명령문도','<i><b>Should it rain</b>, stay home.</i>')],
+    '접속사 없이 콤마로 두 절을 이을 수 없어서 어순을 바꿔 표시.'),
+  n('~이 없다면','4개가 같은 말',[
+    n('지금','If it were not for = Were it not for','<i><b>Were it not for</b> you, I would give up.</i>'),
+    n('그때','If it had not been for = Had it not been for','<i><b>Had it not been for</b> you, I would have failed.</i>'),
+    n('without · but for','시제 표시 없음 → 주절 보고 판단','⭐ "실제로 나와" (강사)<br><i><b>Without</b> you, I would have failed.</i>')]),
+  n('otherwise','앞은 사실 · 뒤는 가정',[
+    n('현재 사실 ; otherwise,','would V','<i>I am tired; otherwise, I <b>would go</b>.</i>'),
+    n('과거 사실 ; otherwise,','would have p.p.','<i>I was tired; otherwise, I <b>would have gone</b>.</i>')])
+ ]),
+ memo:['<b>순서</b> : 해석하지 말고 주절 동사 보기 → would V면 if절 과거 / would have p.p.면 had p.p. → now가 있으면 혼합','<span class="pen">독해에서는 긍정 ↔ 부정을 뒤집으면 진짜 있었던 일</span>']},
+'9':{title:'명사',note:'문법 58–61 · 셀 수 있나부터',
+ root:n('명사','셀 수 있나 → 앞뒤 말을 맞춤',[
+  n('가산명사','수 · a / -s ○',[
+    n('보통명사','일정한 모양이 있는 것','-s가 붙으면 뜻이 달라지는 말 : arms 무기 · goods 상품 · customs 세관 · manners 예절'),
+    n('집합명사','한 덩어리 = 단수 / 하나하나 = 복수','family · team · audience.<br>늘 복수 동사 : police · people · cattle<br><i>The police <b>are</b> here.</i>')]),
+  n('불가산명사','양 · a / -s ✕ · 단수 동사',[
+    n('추상명사','성질 · 상태 · 개념','of + 추상명사 = 형용사 / with + 추상명사 = 부사<br><i>a matter <b>of importance</b> / She did it <b>with ease</b>.</i>'),
+    n('물질명사','모양이 정해지지 않은 물질','세려면 단위 : a loaf of bread · a sheet of paper · a cup of tea<br><i>two <b>slices</b> of bread</i>'),
+    n('고유명사','하나뿐인 이름 · 대문자','이름 자체에 the가 없으면 the ✕.'),
+    n('집합적 물질명사 ⭐','furniture · equipment · jewelry · stationery','안에 든 것의 꼴이 다 달라서 물질처럼 다룸 (강사).<br><i>new <b>furniture</b> (a furniture ✕ · furnitures ✕)</i>')]),
+  n('수량 표현','가산이냐 불가산이냐',[
+    n('가산','many · a few · few','a few = 조금 있음 / few = 거의 없음<br><i>She has <b>few</b> friends here.</i>'),
+    n('불가산','much · a little · little','a little = 조금 있음 / little = 거의 없음<br><i>There is <b>little</b> time.</i>'),
+    n('둘 다','a lot of · lots of · some · any')]),
+  n('소유격','생물 ’s · 무생물 of',[
+    n('’s','단수 ’s / -s 복수는 ’만','<i>the girl<b>’s</b> bag / the girls<b>’</b> bags</i><br>시간 · 거리 · 가격은 무생물이어도 ’s : five hours<b>’</b> sleep'),
+    n('공동 · 따로','마지막에만 / 각각','<i>Tom and Mia<b>’s</b> house (한 집) / Tom<b>’s</b> and Mia<b>’s</b> rooms (각자)</i>'),
+    n('이중소유격','한정사 + N + of + 소유대명사','한정사는 명사에 하나만 (a my friend ✕).<br><i>a friend <b>of mine</b></i>')]),
+  n('쓰임이 바뀔 때','불가산 → 가산',[
+    n('고유 → 보통','~ 같은 사람 · ~의 작품 · ~ 집안','<i>He is <b>the Edison</b> of Korea. / <b>The Bakers</b> came.</i>'),
+    n('물질 → 보통','종류 · 제품 · 사건','<i>a fine <b>wine</b> / a big <b>fire</b></i>'),
+    n('추상 → 보통','실제 예 · 행위','<i>many <b>kindnesses</b> (친절한 행동들)</i>')],
+    '익숙해지기만 하면 됨 (강사).')
+ ]),
+ memo:['<b>순서</b> : 셀 수 있나 → a · -s · many / much → 동사 수','<span class="pen">furniture · equipment는 여러 개로 보여도 못 세는 명사</span>']},
+'10':{title:'관사 · 전치사',note:'문법 61–67 · 서로 아는 대상인가 → 뒤가 명사인가 문장인가',
+ root:n('관사 · 전치사','명사 앞에 붙는 말',[
+  n('관사 고르기','듣는 사람도 아는가',[
+    n('안다','the · 고유명사는 무관사','"그 N" (강사).<br><i>Pass me <b>the</b> salt.</i>'),
+    n('모른다','가산 단수 a / an · 나머지 무관사','⭐ 가산 단수 앞 관사 빠짐 — 오류 찾기.<br><i>He is <b>an</b> honest man.</i><br>a / an은 글자가 아니라 소리 : <b>a</b> university / <b>an</b> hour')]),
+  n('부정관사 a / an','하나 · ~마다 · 종류 전체',[
+    n('~마다','= per','<i>twice <b>a</b> week</i>'),
+    n('어순','so · too · how · as + 형 + a + N / such · what · quite + a + 형 + N','<i><b>so cold a</b> night = <b>such a cold</b> night</i>')]),
+  n('정관사 the','하나로 정해질 때',[
+    n('정해 주는 말','서수 · 최상급 · only · same · very','<i><b>the</b> same school / <b>the</b> first day</i>'),
+    n('뒤에서 꾸밀 때','구 · 절','<i><b>the</b> water in this bottle</i>'),
+    n('단위 · 연대 · 신체','by the hour · in the 1920s · by the arm','<i>She took me <b>by the arm</b>.</i>'),
+    n('all · both · half + the','the보다 앞','<i><b>all the</b> windows (the all ✕)</i>')]),
+  n('무관사','이름 · 본래 목적 · 추상으로 쓸 때',[
+    n('장소를 본래 목적으로','go to bed · go to school'),
+    n('교통 · 식사 · 운동 · 과목','by bus · have dinner · play tennis')]),
+  n('전치사 + 명사','[전 + N] = 형용사구 · 부사구',[
+    n('뒤에 오는 것','명사 · 대명사 · Ving · 명사절','to V ✕ · that절 ✕. 예외 : except · but + to V / in that · except that<br><i>interested in <b>reading</b></i>'),
+    n('전치사 vs 접속사 ⭐','despite + N / although + S V','because of / because · during / while<br><i><b>Despite</b> the snow, we left.</i>'),
+    n('전치사를 안 쓰는 말','home · abroad · last · next · this · every','<i>She went <b>abroad</b> last year.</i>')]),
+  n('시간 전치사','때를 나타냄',[
+    n('at / on / in','시각 / 요일 · 날짜 / 달 · 해 · 계절'),
+    n('by / until','그때까지 끝 / 그때까지 쭉','<i>Finish it <b>by</b> Monday. / Wait <b>until</b> Monday.</i>'),
+    n('for / during','숫자 기간 / 특정 기간','<i><b>for</b> three years / <b>during</b> the war</i>'),
+    n('from / since / within','~부터 / ~이래로 / ~이내에')]),
+  n('장소 전치사','자리 · 방향',[
+    n('at / in','한 지점 / 안쪽 · 넓은 곳'),
+    n('위 · 아래','on 붙음 · over · above / beneath 붙음 · under · below'),
+    n('between / among','둘 사이 / 셋 이상 사이')])
+ ]),
+ memo:['<b>순서</b> : 명사에 밑줄이면 앞의 관사부터 → 전치사에 밑줄이면 뒤가 명사인지 문장인지','<span class="pen">제일 많이 묻는 건 despite / although</span>']},
+'11':{title:'대명사',note:'문법 68–71 · 가리키는 명사 찾기 → 수 · 격 맞추기',
+ root:n('대명사','명사를 대신함 · 가리키는 말을 찾기',[
+  n('인칭대명사','I · you · he · it · they',[
+    n('수 맞추기 ⭐','단수 it · its / 복수 they · their','<i>The company changed <b>its</b> logo.</i>'),
+    n('격 맞추기','주격 · 소유격 · 목적격','동사 · 전치사 뒤는 목적격.<br><i>between you and <b>me</b></i><br>its(그것의) ≠ it’s(it is)'),
+    n('끝까지 같은 사람','you면 you · one이면 one','<i>The more <b>you</b> practice, the faster <b>you</b> improve.</i>')]),
+  n('재귀대명사','-self · -selves',[
+    n('재귀용법','목적어 = 주어 자신 · 못 뺌','to V의 목적어 = to V 하는 사람이면 재귀.<br><i>I want to introduce <b>myself</b>. / He asked me to help <b>him</b>.</i><br>⭐ "굉장히 많이 나온다" (강사) · themself ✕'),
+    n('강조용법','직접 · 스스로 · 빼도 됨','<i>She made it <b>herself</b>.</i>'),
+    n('관용','by oneself 혼자 · for oneself 스스로')]),
+  n('it','뜻 없이 자리도 채움',[
+    n('비인칭','날씨 · 시간 · 거리','<i><b>It</b> is cold.</i>'),
+    n('가주어','긴 주어를 뒤로','<i><b>It</b> is hard <b>to wait</b>.</i>'),
+    n('가목적어','긴 목적어를 뒤로','<i>I make <b>it</b> a rule <b>to walk</b> every day.</i>')]),
+  n('지시대명사','this · that · these · those',[
+    n('that of · those of ⭐','반복 명사 대신','"중요해. 나와." (강사)<br><i>The ears of a rabbit are longer than <b>those of</b> a cat.</i>'),
+    n('those + 꾸미는 말','~하는 사람들','them · they는 뒤에서 못 꾸밈.<br><i><b>Those who</b> wait will win.</i>')]),
+  n('부정대명사','정해지지 않은 대상',[
+    n('one / it','같은 종류 / 바로 그것'),
+    n('둘','one ~, the other ~'),
+    n('셋','one ~, another ~, the other ~'),
+    n('여럿','some ~, others ~ (일부) / the others (나머지 전부)'),
+    n('another / other','+ 단수 N / + 복수 N','<i><b>another</b> reason / <b>other</b> reasons</i>')]),
+  n('수량을 나타내는 대명사','동사 수까지 보기',[
+    n('늘 단수','each · everyone · no one · either · neither','<i>Each of the rooms <b>has</b> a desk.</i>'),
+    n('늘 복수','both · many · few · several'),
+    n('뒤를 보고','all · most · some · none (둘 다)','most of 뒤엔 the · 소유격이 있어야 함.<br><i>most students = most of <b>the</b> students</i>')])
+ ]),
+ memo:['<b>순서</b> : 밑줄 친 대명사 → 앞에서 가리키는 명사 찾기 → 수 → 격','<span class="pen">부정(不定) = 정해지지 않음 · 아니다가 아님</span>']},
+'12':{title:'형용사',note:'문법 72–78 · 명사 앞 또는 보어 자리',
+ root:n('형용사','명사를 꾸미거나 설명',[
+  n('자리','2곳',[
+    n('한정적 용법','명사 앞에서 꾸밈','명사 앞에 부사를 써 놓으면 ✕.<br><i>a <b>rapid</b> change (rapidly ✕)</i>'),
+    n('서술적 용법 ⭐','보어 (SC · OC)','보어 자리 부사가 단골 (강사).<br><i>She looks <b>happy</b>. (happily ✕)</i>'),
+    n('뒤에서 꾸밈','-thing · 두 단어 이상 · -able','<i>something <b>special</b> / anyone <b>interested in it</b></i>')]),
+  n('종류','성상 · 수량 · 대명',[
+    n('성상형용사','성질 · 상태','본래 형용사 · 분사에서 온 것 · 물질명사 · 고유명사에서 온 것<br><i>a <b>generous</b> man / a <b>boring</b> movie / a <b>silver</b> spoon / <b>Korean</b> food</i>'),
+    n('수량형용사','수사 · 많고 적음'),
+    n('대명형용사','지시 · 의문 · 소유','<i><b>this</b> book / <b>whose</b> book / <b>my</b> book</i>')]),
+  n('수량형용사','뒤 명사가 가산인가',[
+    n('가산','many · a few · few · fewer','<i><b>fewer</b> cars</i>'),
+    n('불가산','much · a little · little · less','<i><b>less</b> traffic</i>'),
+    n('둘 다','a lot of · some · any · all · most'),
+    n('겉모습에 속지 말 것','many a + 단수 / quite a few = 꽤 많은','<i>Many a <b>student has</b> failed.</i>'),
+    n('숫자','three thousand / thousands of · a ten-year-old boy','정확한 수에는 -s ✕ · 하이픈으로 묶어 명사 앞에 두면 단수.')]),
+  n('자리가 정해진 형용사','한쪽만 가능',[
+    n('명사 앞만','main · total · former · elder'),
+    n('보어만','asleep · awake · alive · afraid · aware','<i>a <b>sleeping</b> baby (asleep ✕) / The baby is <b>asleep</b>.</i>'),
+    n('자리에 따라 뜻이 다름','certain · present · late','the <b>late</b> king 돌아가신 왕 / He is <b>late</b>. 늦었다')]),
+  n('It is 형 ~','형용사가 뒤를 정함',[
+    n('성격','of 사람 + to V','kind · rude · wise<br><i>It was kind <b>of you to help</b>.</i>'),
+    n('쉽고 어려움','for 사람 + to V · that절 ✕','easy · hard · possible · convenient<br><i>It is hard <b>for me to wait</b>.</i>'),
+    n('판단','for ~ to V / that S (should) V','necessary · important · natural<br><i>It is necessary that she <b>come</b>.</i>')]),
+  n('어순','전치한정사 → 한정사 → 서수 → 기수 → 성상','<i>all the first two tiny …</i> 앞 네 칸만 고정. 성상끼리 순서는 외울 필요 ✕ (강사).')
+ ]),
+ memo:['<b>순서</b> : 뒤에 명사가 있나 → 보어 자리인가 → 둘 다 아니면 부사','<span class="pen">"C 자리에 부사가 쓰여 있으면 정답" (강사)</span>']},
+'13':{title:'부사',note:'문법 80–84 · 명사 빼고 다 꾸밈 · 보어 자리 ✕',
+ root:n('부사','수식어 · 빼도 문장이 섬',[
+  n('꾸미는 것','명사 말고 전부',[
+    n('동사','','<i>It rained <b>heavily</b>. (heavy ✕)</i>'),
+    n('형용사 · 분사 · 부사','','<i>a <b>constantly</b> growing city (constant ✕)</i>'),
+    n('문장 전체','','<i><b>Similarly</b>, prices rose.</i>'),
+    n('보어 자리 ✕ ⭐','형용사로','<i>He looks <b>happy</b>. (happily ✕)</i>')]),
+  n('모양','-ly가 다가 아님',[
+    n('형용사 + -ly','','<i>quick → <b>quickly</b></i>'),
+    n('형용사와 같은 꼴','fast · hard · high · late · early · enough','<i>He works <b>hard</b>.</i>'),
+    n('-ly가 붙으면 다른 뜻','hardly 거의 ~않다 · lately 최근에 · highly 매우 · nearly 거의','<i>He works <b>hard</b>. 열심히 / He <b>hardly</b> works. 거의 안 함</i>'),
+    n('명사 + -ly = 형용사','friendly · costly · lively','<i>a <b>costly</b> mistake</i>')]),
+  n('종류','강사 판서 10종',[
+    n('빈도','always ▸ usually ▸ often ▸ sometimes ▸ seldom ▸ never'),
+    n('정도 · 초점','very · too · almost · enough / only · even','초점부사는 강조할 말 바로 앞. 명사도 꾸밈.<br><i><b>Even</b> a child can do it.</i>'),
+    n('양태 · 장소 · 시간','well · here · soon'),
+    n('부정 · 접속','never · hardly / however · therefore','접속부사는 두 절을 혼자 못 이음 (14장).'),
+    n('의문 · 관계','when · where · why · how','의문 → 명사절 ④ / 관계 → 형용사절 ③')]),
+  n('위치','동사 종류에 따라',[
+    n('빈도부사','be · 조동사 뒤 / 일반동사 앞','<i>I am <b>always</b> busy. / She <b>often</b> walks.</i>'),
+    n('타동사 문장','동사 앞 · 목적어 뒤 (사이 ✕)','<i>I sent it back <b>quickly</b>.</i>'),
+    n('여러 개면','양태 → 장소 → 시간','왕래발착 동사면 장소가 먼저.<br><i>I arrived <b>home early yesterday</b>.</i>')]),
+  n('헷갈리는 짝','뜻 · 자리로 구별',[
+    n('almost','숫자 · all · every 앞 (명사 바로 앞 ✕)','<i><b>almost all</b> students = <b>most</b> students</i>'),
+    n('ago / before','지금부터 ~전 + 과거 / 그때 · 지금보다 전','⭐ "ago만 조심" (강사). 앞에 기간이 꼭 있어야 함.<br><i>I met him two years <b>ago</b>.</i>'),
+    n('already / yet / still','긍정 / 부정 · 의문 / 계속','<i>I haven’t eaten <b>yet</b>.</i>'),
+    n('very / much','원급 / 비교급','<i><b>much</b> better</i> · 최근엔 거의 안 나옴 (강사)')])
+ ]),
+ memo:['<b>순서</b> : 무엇을 꾸미나 → 명사면 형용사 · 아니면 부사 → 보어 자리면 형용사','<span class="pen">독해에서는 넘겨도 되지만 never · hardly는 꼭 잡기</span>']},
+'14':{title:'접속사',note:'문법 86–91 · 구문 56–58 · 대등하게 잇나 / 딸린 절로 만드나',
+ root:n('접속사','말과 말 · 절과 절을 이음',[
+  n('등위접속사','같은 모양끼리 · FANBOYS',[
+    n('and · or · but','병렬','<i>I like reading and <b>writing</b>. (to write ✕)</i>'),
+    n('nor','~도 아니다 · 뒤는 도치','<i>I don’t smoke, <b>nor do I</b> drink.</i>'),
+    n('for · yet · so','왜냐하면 · 그런데도 · 그래서')]),
+  n('상관접속사 ⭐','짝 · 병렬 · 동사 수',[
+    n('both A and B','복수'),
+    n('either A or B · neither A nor B','동사는 B에','<i>Neither the players nor the coach <b>was</b> hurt.</i>'),
+    n('not only A but also B','동사는 B에 · = B as well as A','only 자리에 merely · simply도 옴.'),
+    n('not A but B','동사는 B에')],
+    '짝이 틀린 것에 밑줄 (both A or B ✕) — 강사 10/26.'),
+  n('명사절','S · O · C · 전O 자리',[
+    n('① that + 완전','~라는 것 · 전치사 뒤 ✕','<i>It is clear <b>that he was wrong</b>.</i>'),
+    n('② what + 불완전','~하는 것 · 전치사 뒤 ○','<i>I know <b>what you did</b> __.</i>'),
+    n('③ if / whether','~인지 · if는 목적어 자리만','<i><b>Whether</b> he will come is unclear. (If ✕)</i>'),
+    n('④ 간접의문문','의문사 + S V','do가 사라짐. 의문사가 없으면 if · whether.<br><i>I don’t know where <b>he lives</b>.</i>'),
+    n('⑤ 의문사 + to V','= 의문사 + S should V · why ✕','<i>I know <b>how to swim</b>.</i>')]),
+  n('부사절','주절에 뜻을 더함',[
+    n('시간','when · while · until · since · as soon as · by the time','안에서는 미래도 현재형.<br><i>Call me when you <b>arrive</b>.</i><br>No sooner had S p.p. <b>than</b> / Hardly had S p.p. <b>when</b>'),
+    n('조건','if · unless · as long as · in case · provided','unless 안에 not ✕ · supposed ✕ (suppose · supposing ○)'),
+    n('원인','because · since · as · now that · in that'),
+    n('양보 · 대조','although · even though · even if · while · whereas','even though = 사실 / even if = 가정'),
+    n('목적','so that · in order that / lest · for fear that','lest 안에 not ✕ (이미 부정)'),
+    n('결과','so 형 · 부 that / such a 형 명 that','<i>It was <b>such a good idea that</b> all agreed.</i>'),
+    n('양태','as · as if · just as ~, so …')]),
+  n('접속부사','뜻은 접속사 · 품사는 부사',[
+    n('역접','however · nevertheless · still'),
+    n('인과','therefore · thus · hence · consequently'),
+    n('첨가','moreover · besides · furthermore'),
+    n('그렇지 않으면 · 한편','otherwise / meanwhile · instead')],
+    '두 절을 혼자 못 이음 → 마침표나 세미콜론.<br><i>It rained; <b>however</b>, we went out.</i>')
+ ]),
+ memo:['<b>순서</b> : 뒤가 S V인가 명사인가 → S V면 빈자리가 있나 → 앞뒤 뜻으로 고르기','<span class="pen">절 둘에 접속사는 하나 · although ~ but ✕</span>']},
+'15':{title:'관계사',note:'문법 92–96 · 구문 53–55 · 접속사 + 대명사 → 앞 명사를 꾸미는 절',
+ root:n('관계사','뒤에 빈자리가 있나',[
+  n('① 관계대명사 + 불완전','빈자리를 맡음',[
+    n('주격','who · which · that + V','동사 수는 앞 명사에.<br><i>people <b>who live</b> here</i>'),
+    n('목적격','whom · which · that + S V __','생략 가능. 빈자리에 대명사를 또 쓰면 ✕.<br><i>the movie <b>that</b> I watched __ (watched it ✕)</i>'),
+    n('that','사람 · 사물 다 · 콤마 뒤 ✕ · 전치사 뒤 ✕','the only · the very · all · 최상급 뒤에 자주.')]),
+  n('② 전치사 + 관계대명사 + 완전','빈자리 없음',[
+    n('which · whom만','that ✕ · who ✕','<i>the city <b>in which</b> I was born</i>'),
+    n('전치사 고르기','앞 명사의 짝 / 뒤 동사의 짝','degree → <b>to</b> which · rate → <b>at</b> which · ease → <b>with</b> which · means → <b>by</b> which<br><i>the friend <b>on whom</b> I depend</i>'),
+    n('수량 + of whom / which','콤마 뒤 두 절을 이음','<i>two brothers, both <b>of whom</b> are doctors (of them ✕)</i>')]),
+  n('③ 관계부사 + 완전','= 전치사 + which',[
+    n('where','장소 · point · case · situation','<i>a point <b>where</b> nobody could agree</i>'),
+    n('when · why','때 · 이유'),
+    n('how','the way와 같이 ✕','<i><b>the way</b> he spoke = <b>how</b> he spoke</i>')]),
+  n('④ whose + N + 완전','소유격 자리',[
+    n('사람 · 사물 둘 다','= of which (사물)','<i>a house <b>whose roof</b> is red</i>')]),
+  n('what','= the thing that · 명사절 ②',[
+    n('앞에 명사 ✕','뒤는 불완전','<i><b>What</b> he said was true.</i>'),
+    n('that과 구별','앞 명사가 있으면 that','<i>everything <b>that</b> he said</i>')]),
+  n('-ever','누구든 · 무엇이든 · 아무리',[
+    n('whoever / whomever','자기 절 안의 자리로','<i>Give it to <b>whoever</b> wants it.</i>'),
+    n('however + 형 · 부 + S V','아무리 ~해도','<i><b>However hard</b> it is, I will try.</i>')]),
+  n('쓰임','콤마 · 생략',[
+    n('한정적 / 계속적','콤마 ✕ / 콤마 ○ (그런데 그는)','콤마 뒤 that ✕. , which는 앞 문장 전체도 받음.<br><i>He passed, <b>which</b> surprised us.</i>'),
+    n('생략','목적격 관대 / 주격 관대 + be','<i>the boy <b>(who was)</b> invited</i><br>전치사가 앞에 있으면 생략 ✕.')])
+ ]),
+ memo:['<b>순서</b> : 뒤가 완전한가 → 비었으면 who · which · that · what / 완전하면 전치사 + which · where · whose → 앞에 명사가 있나','<span class="pen">"모든 학교 출제" (강사 9/23)</span>']},
+'16':{title:'명사절 · 형용사절 · 부사절',note:'구문 50–58 · 절이 앉은 자리 = 품사',
+ root:n('절 3종','어느 자리에 앉았나',[
+  n('명사절','S · O · C · 전O 자리',[
+    n('① that + 완전','~하는 것','동격도 여기 : the fact <b>that</b> he left<br><i>I know (<b>that</b> he left).</i>'),
+    n('② what + 불완전','~하는 것','<i>(<b>What</b> he said __) is true.</i>'),
+    n('③ if / whether','~인지'),
+    n('④ 간접의문문','누가 · 무엇을 · 왜 ~인지','②의 what과 ④의 what은 구조가 같음 → 해석(것 / 무엇)으로.'),
+    n('⑤ 의문사 + to V','~할지')],
+    '절이 주어면 동사는 단수.'),
+  n('형용사절','앞 명사를 꾸밈 → ~하는 N',[
+    n('① 관대 + 불완전','who · which · that','<i>the book (<b>that</b> I read __)</i>'),
+    n('② 전 + 관대 + 완전','in which · about whom'),
+    n('③ 관계부사 + 완전','where · when · why'),
+    n('④ whose + N + 완전','~의')],
+    '관계사 자체는 해석하지 않음. 덩어리가 뒤에서 앞 명사를 꾸밈.'),
+  n('부사절','명사 자리도 아니고 명사도 안 꾸밈',[
+    n('모양','완전한 절 + 완전한 절','<i>(<b>When</b> he came), I left.</i>'),
+    n('안에서는 현재형','시간 · 조건의 미래','<i>Wait until he <b>comes</b>.</i>'),
+    n('S + be 생략','접속사 + 분사 · 형용사','<i><b>Though tired</b>, he worked.</i>')]),
+  n('여러 얼굴','같은 말 · 다른 절',[
+    n('that','명사절 ① / 형용사절 ①','뒤가 완전 = 명사절 / 불완전 = 형용사절<br><i>the fact that he lied / the fact that he hid __</i>'),
+    n('when · where','명사절 ④ / 형용사절 ③ / 부사절','앞에 꾸밀 명사가 있나로 가름.'),
+    n('if','명사절 ③ / 부사절','~인지 / ~라면. 명사절이면 will ○.'),
+    n('-ever','명사절 / 부사절','<i><b>Whatever</b> he says is true. / <b>Whatever</b> he says, I won’t go.</i>')]),
+  n('절 찾고 끊기','구문 표시',[
+    n('( ) 치기','접속사에서 열고 본동사 앞에서 닫기'),
+    n('쉼표가 없으면','N V가 또 나오는 곳','목적격 관대 생략 : N N V __'),
+    n('라벨','자리절 → 상위절 → 번호')])
+ ]),
+ memo:['<b>순서</b> : 어느 자리인가 → 완전한가 → 번호','<span class="pen">14장 접속사 + 15장 관계사를 자리로 다시 모은 장</span>']},
+'17':{title:'비교구문',note:'문법 98–102 · 구문 60–64 · 짝을 맞추고 비교 부분은 지우고 읽기',
+ root:n('비교구문','원급 · 비교급 · 최상급',[
+  n('원급','as 원급 as',[
+    n('짝 ⭐','앞 as → 뒤 as','<i><b>as</b> large <b>as</b> that one (than ✕)</i><br>부정이면 not so ~ as도 됨.'),
+    n('어순','as + 형 + a + N + as','<i><b>as fast a runner as</b> him</i>'),
+    n('배수','배수 + as ~ as','<i><b>twice as</b> heavy <b>as</b> mine</i>'),
+    n('관용','as ~ as possible · not so much A as B','as good as = ~나 다름없는 / not so much A as B = A라기보다 B')]),
+  n('비교급','비교급 + than',[
+    n('짝 ⭐','than ↔ -er · more · less','<i><b>longer than</b> that road (long than ✕)</i><br>more와 -er 같이 ✕'),
+    n('비교 대상','같은 종류 · 같은 격','<i>The price of gold is higher than <b>that of</b> silver.</i>'),
+    n('강조','much · far · even · still · a lot','very ✕'),
+    n('-ior + to','superior · inferior · senior · prior','<i>superior <b>to</b> that one (than ✕)</i>')]),
+  n('the가 붙는 비교급','2가지',[
+    n('The 비교급, the 비교급','~할수록 더 …','<i><b>The more</b> I study, <b>the more</b> I know.</i>'),
+    n('the 비교급 of the two','둘 중에 더','⭐ of the two를 앞으로 빼면 "보통 틀린다" (강사)<br><i>He is <b>the taller of the two</b>.</i>')]),
+  n('no more than 류','no = 딱 그만큼 / not = 넘지 않음',[
+    n('no more than','겨우 (= only)'),
+    n('not more than','많아야 (= at most)'),
+    n('no less than','~만큼이나'),
+    n('not less than','적어도 (= at least)')]),
+  n('최상급','the + 최상급 + in / of',[
+    n('범위가 보이면','in · of · I have ever p.p.','<i><b>the smallest</b> bird <b>in</b> the world</i>'),
+    n('the를 안 쓸 때','부사 · 소유격 · 같은 대상끼리','<i>The lake is <b>deepest</b> here. / <b>my best</b> friend</i>'),
+    n('one of the 최상급','+ 복수 N','<i>one of the most famous <b>singers</b></i>'),
+    n('강조','by far · much · the very')]),
+  n('최상급 뜻','원급 · 비교급으로',[
+    n('부정 주어','No · Few + 비교급 than / as ~ as','<i><b>Nothing</b> is <b>more</b> precious <b>than</b> time.</i>'),
+    n('than any other','+ 단수 N','<i>faster than any other <b>boy</b></i>'),
+    n('than all the other','+ 복수 N')])
+ ]),
+ memo:['<b>순서</b> : as · than 찾기 → 짝 → 비교하는 둘이 같은 종류인가','<span class="pen">논리 빈칸에서는 more A than B = A ↔ B 대조</span>']},
+'18':{title:'특수구문',note:'교재 밖 종합 · 어순이 이상하면 이 여섯 중 하나',
+ root:n('특수구문','원래 문장으로 되돌려 읽기',[
+  n('① 도치','앞으로 빼서 S · V 순서가 바뀜',[
+    n('부정어 · only + 부사','조동사 + S + V','<i><b>Never have I</b> seen it. / <b>Only then did I</b> understand.</i>'),
+    n('장소 · 방향','V + S','대명사 주어면 도치 ✕ (Here it comes).<br><i>On the hill <b>stood a castle</b>.</i>'),
+    n('보어','C + be + S','<i><b>So great was the shock</b> that he fell.</i>'),
+    n('so · neither · nor','+ 조동사 + S','<i>I like it. — <b>So do I</b>.</i>'),
+    n('if 생략 · as 양보','Had S p.p. / 형 + as + S V','<i><b>Had I</b> known / <b>Rich as</b> he is</i>')],
+    '12/29 이진희 수업 뒤에 더 채울 가지.'),
+  n('② 강조','한 말을 콕 집음',[
+    n('It is A that ~','~한 것은 바로 A','It is · that을 지워서 문장이 되면 강조. 가주어면 안 됨.<br><i><b>It was</b> Tom <b>that</b> broke it.</i>'),
+    n('do + 원형','정말 ~하다','<i>I <b>do</b> like it.</i>'),
+    n('부분 부정','not all · not every = 전부는 아니다','no · none = 전부 아니다<br><i><b>Not all</b> birds can fly.</i>')]),
+  n('③ 생략 · 대용','아는 말은 빼거나 바꿈',[
+    n('부사절 S + be','접속사 + 분사 · 형용사','<i><b>While (I was) walking</b>, I met her.</i>'),
+    n('대부정사 to','to만 남김','<i>You can go if you want <b>to</b>.</i>'),
+    n('do so · so · one','대신하는 말','<i>I think <b>so</b>. / a red <b>one</b></i>')]),
+  n('④ 삽입','빼고 읽기',[
+    n('콤마 · 대시 사이','빼도 문장이 섬','<i>He is, <b>in fact</b>, my brother.</i>'),
+    n('관계사 뒤 I think','격은 그대로','<i>the man who <b>I think</b> is honest (whom ✕)</i>')]),
+  n('⑤ 동격','같은 것을 다시 말함',[
+    n('N, N','','<i>Seoul, <b>the capital</b>, is big.</i>'),
+    n('N + that 완전','명사절 ①','<i>the fact <b>that he lied</b></i>'),
+    n('N + of / to V','','<i>the city <b>of Seoul</b> / his decision <b>to leave</b></i>')]),
+  n('⑥ 병렬 ⭐','같은 모양 나란히',[
+    n('and · or · but','앞뒤 같은 품사','A, B, and C는 셋 다.<br><i>quiet, clean, and <b>safe</b> (safety ✕)</i>'),
+    n('앞말 하나에 같이 걸림','조동사 · to · 전치사','<i>good <b>at</b> singing and <b>dancing</b></i>'),
+    n('상관접속사 · 비교','짝끼리 같은 모양','<i>not only <b>by bus</b> but also <b>by train</b></i>')]),
+  n('콤마 뒤','동사가 있으면 연결하는 말이 필요',[
+    n('연결 말 + 절','and · which · although','<i>She quit, <b>which</b> surprised us. (it ✕)</i>'),
+    n('동사 없는 구','분사 · 명사 · with + O','<i>He waved, <b>smiling</b>.</i>')])
+ ]),
+ memo:['<b>순서</b> : 어순이 이상한가 → 여섯 중 무엇인가 → 원래 어순으로 되돌리기','<span class="pen">기출에서 제일 자주 만나는 건 ⑥ 병렬</span>']},
+'19':{title:'일치와 화법',note:'교재 밖 종합 · 수 일치 · There · 시제 일치 · 화법',
+ root:n('일치와 화법','앞말에 맞춰 뒤를 고름',[
+  n('수 일치 — 진짜 주어 찾기','낀 말을 지우고 맨 앞 명사',[
+    n('전치사 + 명사','','<i>The price [of these tickets] <b>is</b> high.</i>'),
+    n('분사 · 형용사 덩어리','','<i>The photos [taken in spring] <b>are</b> here.</i>'),
+    n('관계절 · 동격절','','<i>The letters (that he kept) <b>were</b> found.</i>'),
+    n('콤마 사이 · along with','','<i>The singer, along with her dancers, <b>is</b> here.</i>')]),
+  n('수 일치 — 주어 종류','단수 · 복수 · 뒤를 보고',[
+    n('단수','to V · Ving · 절 · each · every · the number of · one of','시간 · 거리 · 돈 한 덩어리, 학과 · news도 단수.<br><i>Reading maps <b>takes</b> time. / Ten dollars <b>is</b> enough.</i>'),
+    n('복수','a number of · A and B · the + 형용사','<i>A number of people <b>have</b> left.</i>'),
+    n('of 뒤 N에','all · most · some · half · %','<i>Half of the eggs <b>are</b> gone. / Half of the bread <b>is</b> gone.</i>'),
+    n('가까운 B에','or · nor · not only A but also B','B as well as A는 앞쪽 B에.<br><i>Neither he nor I <b>am</b> late.</i>'),
+    n('앞 명사에','관계대명사절 동사','<i>stories that <b>make</b> me laugh</i>')]),
+  n('There 구문','There는 주어 ✕',[
+    n('be는 뒤 명사에','','<i>There <b>are</b> two keys. / There <b>is</b> some water.</i>'),
+    n('도치도 뒤 주어에','','<i>On the hill <b>stand</b> two towers.</i>')]),
+  n('시제 일치','주절이 과거일 때',[
+    n('기본','과거 · had p.p. · would','<i>He said he <b>was</b> tired / <b>had eaten</b> / <b>would</b> call.</i>'),
+    n('현재 그대로','진리 · 지금도 그런 습관','<i>We learned that water <b>boils</b> at 100°C.</i>'),
+    n('과거 그대로','역사적 사실 (had p.p. ✕)','<i>We learned that Sejong <b>created</b> Hangul.</i>'),
+    n('제 시간대로','비교절 · 가정법 · must','<i>It was quieter than it <b>is</b> now.</i>')]),
+  n('화법 전환','" " 떼고 인칭 · 시제 · 때 바꾸기',[
+    n('평서문','said to → told + 사람 (that)','<i>He <b>told me</b> he was tired.</i>'),
+    n('의문문','asked + 의문사 · if + S V','<i>He asked me <b>where I lived</b>. / She asked <b>if</b> I was okay.</i>'),
+    n('명령문','told O to V · not to V','<i>He told me <b>not to wait</b>.</i>'),
+    n('때 · 장소','now → then · ago → before · here → there','tomorrow → the next day · yesterday → the day before')])
+ ]),
+ memo:['<b>순서</b> : 동사 찾기 → 낀 말 지우기 → 남은 주어 세기','<span class="pen">주절이 과거면 종속절 시제도 같이 보기</span>']},
+t:{title:'문법 용어',note:'위 = 영어 이름 · 아래 = 한 줄 정의 · ▸ 칸을 누르면 설명 · 예문',
+ root:n('Grammar terms','문법 용어',[
+  n('Parts of Speech','품사 · 단어의 종류',[
+    n('Content words','내용어 · 뜻을 가진 말',[
+      n('Noun','명사 · N · 이름','사람 · 사물 · 개념의 이름. S · O · C · 전O 자리에 온다.<br><i>The <b>book</b> is on the desk.</i>'),
+      n('Verb','동사 · V · 동작 · 상태','동작이나 상태를 나타냄. 문장 뼈대의 중심.<br><i>She <b>runs</b> every day.</i>'),
+      n('Adjective','형용사 · a · 명사를 꾸밈','명사를 꾸미거나 C 자리에서 설명. C 자리에 부사 ✕.<br><i>a <b>happy</b> child / She looks <b>happy</b>.</i>'),
+      n('Adverb','부사 · ad · 명사 빼고 다 꾸밈','동사 · 형용사 · 다른 부사 · 문장 전체를 꾸밈. 빼도 문장이 선다.<br><i>She ran <b>fast</b>. / <b>very</b> tall</i>')],
+      '문장의 내용을 담는 단어. 빼면 무슨 말인지 모르게 된다.'),
+    n('Function words','기능어 · 이어 주고 돕는 말',[
+      n('Pronoun','대명사 · proN · 명사 대신','앞에 나온 명사를 대신함. 자리에 따라 모양이 바뀜 (I · my · me).<br><i>Tom is tall. <b>He</b> plays basketball.</i>'),
+      n('Preposition','전치사 · 전 · 명사 앞에 붙음','명사 앞에서 장소 · 시간 · 관계를 나타냄. 전치사 + 명사 = 전명구.<br><i><b>in</b> the room / <b>on</b> Monday</i>'),
+      n('Conjunction','접속사 · 접 · 잇는 말','단어 · 구 · 절을 이음. 등위(and · but) / 종속(when · because · that).<br><i>I stayed home <b>because</b> it rained.</i>'),
+      n('Auxiliary verb','조동사 · 조V · 동사를 도움','본동사 앞에서 시제 · 뜻을 더함. can · will 뒤는 원형, be · have 뒤는 Ving · p.p.<br><i>She <b>can</b> swim. / He <b>has</b> gone.</i>'),
+      n('Determiner','한정사 · 명사 범위를 정함','명사 앞에서 "어떤 것 · 몇 개"를 정함. 관사 a / the · my · this · every. 둘을 겹쳐 쓰지 않음 (a my friend ✕).<br><i><b>the</b> book / <b>my</b> book</i>')],
+      '혼자서는 뜻이 약하고, 내용어끼리 잇거나 도와준다.'),
+    n('Interjection','감탄사 · 감정을 터뜨리는 말','다른 말과 문법으로 엮이지 않음.<br><i><b>Oh</b>, I see. / <b>Wow</b>!</i>')],
+    '단어를 뜻과 쓰임으로 나눈 이름. 같은 단어도 문장마다 품사가 바뀔 수 있다 (home = 명사 / 부사).'),
+  n('Sentence Elements','문장 성분 · 문장 속 자리',[
+    n('Core elements','주성분 · 빼면 문장이 무너짐',[
+      n('Subject','주어 · S · ~은 · 는 · 이 · 가',[
+        n('Dummy subject','가주어 · 자리만 채우는 It','긴 진짜 주어를 뒤로 보내고 빈 앞자리를 채움. 뜻 없음.<br><i><b>It</b> is hard to study English.</i>'),
+        n('Real subject','진주어 · 뒤로 간 진짜 주어','가주어 문장에서 뒤에 있는 실제 주어. 주로 to V · that절.<br><i>It is hard <b>to study English</b>.</i>')],
+        '동작 · 상태의 주인. 명사 자리.<br><i><b>The boy</b> runs.</i>'),
+      n('Verb','동사 · V · 문장의 중심','형식 숫자(1V–5V)를 붙이는 자리. 시제도 여기서 정해짐.<br><i>She <b>reads</b> books. (3V)</i>'),
+      n('Object','목적어 · O · ~을 · 를',[
+        n('Indirect object','간접목적어 · IO · ~에게','4형식에서 받는 쪽 (보통 사람).<br><i>He gave <b>me</b> a book.</i>'),
+        n('Direct object','직접목적어 · DO · ~을','4형식에서 건네는 물건 · 내용.<br><i>He gave me <b>a book</b>.</i>'),
+        n('Object of a preposition','전치사의 목적어 · 전O','전치사 뒤에 오는 명사. 동사의 O가 아님 → 수 일치 · 형식에 안 들어감.<br><i>I talked [with <b>him</b>].</i>'),
+        n('Cognate object','동족목적어 · 뿌리가 같은 O','1형식 같은 동사가 같은 뿌리 명사를 O로 데려옴 → 3형식. 보통 형용사가 붙음.<br><i>She lived <b>a happy life</b>.</i>')],
+        '동사의 대상. 명사 자리. 타동사 뒤에 온다.<br><i>She reads <b>books</b>.</i>'),
+      n('Complement','보어 · C · 빈 곳을 채움',[
+        n('Subject complement','주격보어 · SC · 주어를 설명','2형식에서 S = C.<br><i>She became <b>a doctor</b>.</i>'),
+        n('Object complement','목적격보어 · OC · 목적어를 설명','5형식에서 O와 OC가 주술 관계.<br><i>They made him <b>happy</b>.</i>')],
+        'S나 O를 설명해 문장을 완성. 명사 · 형용사 자리 (부사 ✕). complement = 완전하게 만드는 것.<br><i>She is <b>happy</b>.</i>')],
+      'S · V · O · C. 문장 형식(1V–5V)을 정하는 뼈대.'),
+    n('Modifier','수식어 · M · 빼도 됨','다른 말에 덧붙어 꾸밈. 형용사적(명사 수식) / 부사적(나머지 수식).<br><i>The book <b>[on the desk]</b> is mine.</i>')],
+    '단어가 문장 안에서 맡는 역할. 품사 = 단어의 종류 / 성분 = 문장 속 자리.'),
+  n('Sentence Patterns','문장 형식 · 1V–5V',[
+    n('Intransitive','자동사 · O가 없는 동사',[
+      n('Intransitive verb','완전자동사 · 1V · S + V','뒤에 아무것도 필요 없음 (수식어는 OK).<br><i>She <b>sleeps</b>. / He <b>arrived</b> [at noon].</i>'),
+      n('Linking verb','불완전자동사 · 2V · S + V + C','S와 C를 이어 줌. be · become · look · seem.<br><i>She <b>looks</b> happy.</i>')],
+      '혼자 서거나 C만 데려오는 동사. 수동태 ✕.'),
+    n('Transitive','타동사 · O가 있는 동사',[
+      n('Transitive verb','완전타동사 · 3V · S + V + O','<i>She <b>reads</b> books.</i>'),
+      n('Ditransitive verb','수여동사 · 4V · S + V + IO + DO','"~에게 ~을 주다". explain · suggest는 4형식 ✕ (to + 사람).<br><i>He <b>gave</b> me a book.</i>'),
+      n('Complex transitive verb','불완전타동사 · 5V · S + V + O + OC','O와 OC가 주술 관계. OC 모양은 동사가 정함 (명사 · 형용사 · to V · 원형 · 분사).<br><i>They <b>made</b> him happy.</i>')],
+      'O를 데려오는 동사. 뒤에 "무엇을?"의 답이 있음.')],
+    '동사 뒤에 무엇이 오느냐로 나눈 다섯 가지 틀.'),
+  n('Verb Forms','동사의 모양 · 시제 · 상 · 태',[
+    n('Tense','시제 · 언제 일어났나',[
+      n('Present','현재 · V(s)','지금 · 습관 · 변하지 않는 사실.<br><i>She <b>studies</b> every day.</i>'),
+      n('Past','과거 · V-ed','끝난 때. yesterday · ago와 같이 씀.<br><i>She <b>studied</b> yesterday.</i>'),
+      n('Future','미래 · will V','<i>She <b>will study</b> tomorrow.</i>')],
+      '현재 · 과거 · 미래. 문장 동사(정형동사)가 맡는다.'),
+    n('Aspect','상 · 어떤 상태로 보나',[
+      n('Progressive','진행 · be + Ving · ~하는 중','<i>She <b>is studying</b> now.</i>'),
+      n('Perfect','완료 · have + p.p. · ~해 왔다 · ~해 버렸다','기준점까지 이어지거나 끝난 결과. ago와 같이 쓰면 ✕.<br><i>She <b>has finished</b> it.</i>')],
+      '하는 중(진행)인지, 끝난 상태(완료)인지. 시제와 합쳐서 이름이 됨 (현재완료 · 과거진행).'),
+    n('Passive voice','수동태 · be + p.p. · ~되다 · 당하다','O를 주어로 올린 문장. 타동사만 가능. 반대말 = 능동태(active voice).<br><i>The house <b>was built</b> in 1990.</i>')],
+    '동사 덩어리가 언제 · 어떤 상태 · 능동 / 수동인지 나타내는 모양.'),
+  n('Verbals','준동사 · 동사를 명사 · 형용사 · 부사로 씀',[
+    n('Infinitive','부정사 · to V / 원형',[
+      n('To-infinitive','to부정사 · toV','명사적(~하는 것) · 형용사적(~할) · 부사적(~하려고). 주어 자리면 가주어 It을 쓰고 뒤로 보냄.<br><i>I want <b>to go</b>. / It is hard <b>to study</b>.</i>'),
+      n('Bare infinitive','원형부정사 · to 없는 원형','조동사 · 사역(make · have · let) · 지각동사 뒤.<br><i>I made him <b>clean</b> the room.</i>')],
+      '명사 · 형용사 · 부사 역할을 다 할 수 있음.'),
+    n('Gerund','동명사 · Ving · ~하는 것','명사 자리(S · O · C · 전O)에 온 Ving. 주어면 단수.<br><i><b>Swimming</b> is fun. / I enjoy <b>reading</b>.</i>'),
+    n('Participle','분사 · Ving / p.p. · 형용사 역할',[
+      n('Present participle','현재분사 · V-ing · 능동 · 진행','"~하는". 이름만 현재 (어제 일에도 씀).<br><i>a <b>sleeping</b> baby</i>'),
+      n('Past participle','과거분사 · p.p. · 수동 · 완료','"~된". 이름만 과거 (지금 일에도 씀).<br><i>a <b>broken</b> window</i>'),
+      n('Participial construction','분사구문 · 부사절을 줄인 것','접속사 지움 → 주어가 같으면 지움 → 동사를 <b>분사</b>로 : 능동 = <b>Ving</b> · 수동 = <b>(Being) p.p.</b> · 주절보다 먼저 = <b>Having p.p.</b><br><i>When I walked home, … → <b>Walking</b> home, I met Tom.</i><br><i>As it is written in English, … → <b>(Being) Written</b> in English, the book is hard.</i><br><i>After he had finished it, … → <b>Having finished</b> it, he left.</i>')],
+      '명사를 꾸미거나 C 자리에 옴. 현재 · 과거는 모양 이름일 뿐.'),
+    n('Logical subject','의미상 주어 · 준동사를 실제로 하는 사람','to V → for / of + 목적격 · Ving → 소유격 / 목적격 · 분사구문 → 명사 그대로. 문장 주어 · 목적어와 같으면 생략.<br><i>It is hard <b>for me</b> to study.</i>')],
+    '동사 성질(O · 의미상 주어 · 완료 / 수동)은 남지만 문장 동사 자리엔 못 옴. 때(현재 / 과거)는 문장 동사가 정함.'),
+  n('Phrases & Clauses','구 · 절 · 2단어 이상 덩어리',[
+    n('Phrase','구 · S–V 없는 덩어리',[
+      n('By function','기능별 · 명사구 · 형용사구 · 부사구','문장에서 무슨 역할을 하느냐로 부르는 이름.<br><i>the book <b>[on the desk]</b> → 형용사구</i>'),
+      n('Prepositional phrase','전치사구 · 전명구 [ ]','전치사 + 명사. 형용사구나 부사구로 쓰임.<br><i>[in the room] / [on fire]</i>')],
+      '이름은 생김새(형태)로, 역할은 기능으로 부름. 하나의 구가 이름 두 개를 가짐.'),
+    n('Clause','절 · S–V 있는 덩어리',[
+      n('Main clause','주절 · 문장의 중심 S–V','<i><b>She smiled</b> (when he arrived).</i>'),
+      n('Subordinate clause','종속절 · 주절에 딸린 절',[
+        n('Noun clause','명사절 · N절 · S · O · C 자리','① that ② what ③ if / whether ④ 간접의문문 ⑤ 의문사 + to V.<br><i>I know <b>(that he left)</b>.</i>'),
+        n('Modifying clauses','수식절 · 꾸미는 절 · 빼도 됨',[
+          n('Adjective clause','형용사절 · A절 · 명사를 꾸밈','관계사절. 선행사 바로 뒤에 붙음.<br><i>the man <b>(who called)</b></i>'),
+          n('Adverbial clause','부사절 · AD절 · 주절을 꾸밈','시간 · 이유 · 조건 · 양보 접속사로 시작.<br><i><b>(When he left)</b>, I cried.</i>')],
+          '형용사절과 부사절. 명사절은 주성분이라 여기 안 들어감.')],
+        '접속사 · 관계사로 시작해 주절에 붙음.')],
+      '시제가 있는 동사(정형동사)가 있어야 절.')],
+    'S–V가 없으면 구, 있으면 절.'),
+  n('Comparison','비교 · 형용사 · 부사의 모양',[
+    n('Positive degree','원급 · as ~ as · ~만큼','<i>She is <b>as tall as</b> him.</i>'),
+    n('Comparative','비교급 · -er / more ~ than · ~보다 더','<i>She is <b>taller than</b> him.</i>'),
+    n('Superlative','최상급 · the -est / most · 가장','<i>She is <b>the tallest</b> in the class.</i>')],
+    '둘 이상을 견줄 때 형용사 · 부사 모양이 바뀜.')
+ ]),
+ memo:['<b>보는 법</b> : 위 = 영어 이름 · 아래 = 한 줄 정의 · ▸ 누르면 설명과 예문. 끝가지 가리기로 가지 위치만 보고 이름 떠올리기','<span class="pen">Logical S는 준동사 셋 모두에 걸침 · 가주어는 To-infinitive 가지에서 S 자리로 연결</span>']}
+};
+
+var KEYS=['k','p','0','q','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','t'], COLORS=['--c1','--c2','--c3','--c7','--c4','--c5','--c6'];
+var cur='p', mode='view';
+try{var st=JSON.parse(localStorage.getItem('kicho-tree')||'{}');if(KEYS.indexOf(st.k)>-1)cur=st.k;if(['view','leaf','all'].indexOf(st.m)>-1)mode=st.m;}catch(e){}
+var h=(location.hash||'').slice(1); if(KEYS.indexOf(h)>-1) cur=h;
+function save(){try{localStorage.setItem('kicho-tree',JSON.stringify({k:cur,m:mode}));}catch(e){}}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function nodeHTML(d,level,color){
+  var cls='node'+(level===0?' root':level===1?' l1':d.c.length?' l2':' leaf');
+  var st=color?' style="--k:var('+color+')"':'';
+  var leaf=!d.c.length&&level>0;
+  if(d.d) cls+=' has-d';
+  return '<button type="button" class="'+cls+'"'+st+' data-leaf="'+(leaf?1:0)+'" data-lv="'+level+'" aria-expanded="false"><span class="nm">'+esc(d.t)+'</span>'+(d.s?'<span class="sb">'+esc(d.s)+'</span>':'')+(d.d?'<span class="dt">'+d.d+'</span>':'')+'</button>';
+}
+function build(d,level,color){
+  var html=nodeHTML(d,level,color);
+  if(d.c.length){
+    html+='<ul>';
+    d.c.forEach(function(ch,i){
+      var col=level===0?COLORS[i%COLORS.length]:color;
+      html+='<li>'+build(ch,level+1,col)+'</li>';
+    });
+    html+='</ul>';
+  }
+  return html;
+}
+function render(){
+  var T=TREES[cur], sh=document.getElementById('sheet');
+  sh.innerHTML='<h2>'+esc(T.title)+' <small>'+esc(T.note)+'</small></h2>'+
+    '<div class="scroll"><div class="tree">'+build(T.root,0,null)+'</div></div>'+
+    '<div class="memo">'+T.memo.map(function(m){return '<p>'+m+'</p>';}).join('')+'</div>';
+  KEYS.forEach(function(k){document.getElementById('tab-'+k).setAttribute('aria-selected',String(k===cur));});
+  applyMode();
+  var tb=document.querySelector('.tabs'),on=document.getElementById('tab-'+cur);tb.scrollLeft=on.offsetLeft-tb.offsetLeft-tb.clientWidth/2+on.offsetWidth/2;
+}
+function applyMode(){
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode));});
+  document.querySelectorAll('#sheet .node').forEach(function(el){
+    var hide = mode==='all' ? el.dataset.lv!=='0' : mode==='leaf' ? el.dataset.leaf==='1' : false;
+    el.classList.toggle('h',hide);
+    el.setAttribute('aria-label', hide ? '가린 칸 · 눌러서 열기' : '');
+    if(!hide) el.removeAttribute('aria-label');
+  });
+}
+document.getElementById('sheet').addEventListener('click',function(e){
+  var el=e.target.closest('.node'); if(!el) return;
+  if(el.classList.contains('h')){el.classList.remove('h');el.removeAttribute('aria-label');return;}
+  if(el.classList.contains('has-d')){var o=el.classList.toggle('open');el.setAttribute('aria-expanded',String(o));return;}
+  if(mode!=='view' && el.dataset.lv!=='0' && (mode==='all' || el.dataset.leaf==='1')){el.classList.add('h');}
+});
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.k;try{history.replaceState(null,'','#'+cur);}catch(e){location.hash=cur;}save();render();});});
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;save();applyMode();});});
+document.getElementById('reset').addEventListener('click',applyMode);
+window.addEventListener('hashchange',function(){var k=(location.hash||'').slice(1);if(KEYS.indexOf(k)>-1&&k!==cur){cur=k;save();render();}});
+render();
+})();
+</script>
+
+<script src="find.js"></script>
+</body>
+</html>

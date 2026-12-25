@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이수민 필기노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --ok:#2f7a3a; --hl:#fff1a8; --chip:#eef2f7; --acc:#c4372b; --tint:#fbf0ee; --ljh:#1c7a44;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; --acc:#ff7c6b; --tint:#2a1d1c; --ljh:#7fd39b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --ok:#7fd08a; --hl:#5a4b12; --chip:#232934; --acc:#ff7c6b; --tint:#2a1d1c; --ljh:#7fd39b; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:16px}
+.backlink{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:10px 16px;text-decoration:none}
+header{display:grid;gap:4px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0}
+.rule{font-family:var(--f-pen);font-size:22px;color:var(--acc);margin:0;line-height:1.3}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool{font:600 13px/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;cursor:pointer}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px/1 var(--f-body);color:var(--acc);background:var(--tint);border:1px solid var(--edge);border-radius:999px;padding:7px 11px;text-decoration:none}
+section.day{display:grid;gap:8px;scroll-margin-top:12px}
+h2{font-family:var(--f-display);font-size:20px;margin:8px 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font:500 12px var(--f-body);color:var(--mute)}
+h2 a.go{font-family:var(--f-body);font-size:12.5px}
+details{background:var(--card);border:1px solid var(--edge);border-radius:12px}
+details.next{background:var(--tint);border-color:var(--acc)}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+summary::-webkit-details-marker{display:none}
+.no{font:700 13px/1.6 var(--f-body);color:var(--acc);min-width:1.4em}
+.t{font-weight:600}
+.cat{font-size:11.5px;color:var(--mute);background:var(--chip);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+details[open] summary{border-bottom:1px dashed var(--edge)}
+.body{padding:10px 14px 14px 46px;display:grid;gap:6px}
+.body p{margin:0}
+.body ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.x{color:var(--pen)} .o{color:var(--ok)} .g{color:var(--ljh)}
+.ex{font-family:"Times New Roman",Georgia,serif;font-size:15.5px}
+.ex .ko{font-family:var(--f-body);font-size:13px;color:var(--mute)}
+.src{font-size:12px;color:var(--mute)}
+.go{font-size:12.5px;color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+@media (max-width:520px){summary{grid-template-columns:auto 1fr}.cat{grid-column:2;justify-self:start}.body{padding-left:14px}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기">← 목차</a>
+<header>
+  <div class="eyebrow">선행반 9/7–10/28 · 39교시 · 종강 · 파트별 · 줄을 누르면 펼쳐져요</div>
+  <h1>이수민 필기노트</h1>
+  <p class="rule">문법은 출제 포인트만 빨리 · 시간은 독해에 · 구문 표시는 2월까지 무조건</p>
+</header>
+<div class="toolbar">
+  <button type="button" class="tool" id="openAll">전부 펼치기</button>
+  <button type="button" class="tool" id="closeAll">전부 접기</button>
+</div>
+<nav class="jump" aria-label="파트로 이동">
+  <a href="#p1">성분</a><a href="#p2">형식</a><a href="#p3">시제</a><a href="#p4">수동태</a><a href="#p5">부정사</a><a href="#p6">동명사</a><a href="#p7">분사</a><a href="#p8">조동사</a><a href="#p9">가정법</a><a href="#p10">명사 · 관사</a><a href="#p11">전치사 · 대명사</a><a href="#p12">형용사 · 부사</a><a href="#p13">접속사</a><a href="#p14">절 · 관계사</a><a href="#p15">비교</a><a href="#p16">풀이 원칙</a>
+</nav>
+
+<section class="day" aria-label="이어 보기">
+  <h2>먼저 볼 것</h2>
+
+  <details class="next" open><summary><span class="no">▶</span><span class="t">이진희 1·2월 수업과 이어지는 곳</span><span class="cat">연결</span></summary><div class="body">
+    <ul>
+      <li>이진희 PART 03 절 (지금 진도) ↔ <a class="go" href="#p14">절 · 관계사</a> 번호 체계 — 명사절 ①–⑤ · 형용사절 ①–④</li>
+      <li>이진희 PART 04 준동사 (다음) ↔ <a class="go" href="#p5">부정사</a> · <a class="go" href="#p6">동명사</a> · <a class="go" href="#p7">분사</a> — 의미상 주어 트리 · 준V 성질</li>
+      <li>이진희 1·2월 = 해석 커리 ↔ 해석 순서(3·4·5형식) · 수식어 날리기 · 구문 표시 규칙</li>
+    </ul>
+  </div></details>
+
+  <details class="next"><summary><span class="no">≠</span><span class="t">두 강사가 다르게 정리한 것</span><span class="cat">주의</span></summary><div class="body">
+    <ul>
+      <li><b>명사절 번호</b>: 이수민 ① that ② what ③ if/whether ④ 간접의문문 ⑤ 의문사 + to V / <span class="g">이진희 that · what // if · whether // 의문사 // -ever</span> (-ever를 명사절에 넣음)</li>
+      <li><b>how절</b>: 이수민 "I don't know how they came ~ = 선행사 빠진 형용사절③" / <span class="g">이진희 "명사절인지 형용사절인지는 해석해 봐야"</span></li>
+      <li><b>helped her cleaning</b>: 이수민은 현재분사 OC로 그대로 설명 / <span class="g">이진희는 help O (to) V만</span></li>
+      <li><b>지각동사 원형 / -ing</b>: 이수민 "-ing = 보는 순간 하고 있던 중" (뜻 차이) / <span class="g">이진희 "구분 문제는 안 나옴"</span> → 둘 다 맞는 말, 시험은 구분 안 물음</li>
+    </ul>
+  </div></details>
+
+  <details class="next"><summary><span class="no">🏫</span><span class="t">학교별로 짚은 출제 경향</span><span class="cat">출제</span></summary><div class="body">
+    <ul>
+      <li>일반 학교 최다 유형 = <b>오류 찾기</b> · 빈칸은 아주대 · 세종대 정도 (10/28 3교시)</li>
+      <li>건대: 자동사 수동 "굉장히 많이" · 논리 빈칸을 보어 성질로 · of + 추상명사</li>
+      <li>서강 · 홍대: 자연계도 문법 못 버림 · 홍대 prevent O from 오류 · 서강 관사 오류찾기 · 형용사 능동/수동</li>
+      <li>세종대: 문법 30문항 · to V/Ving 목적어 · the 비교급 · too/enough 어순 (단국대도)</li>
+      <li>숭실대: 분사 비중 큼 · have 뒤 -ing ✕ (24학년도)</li>
+      <li>중앙대 24-12: 관사 + Ving + of · 한양대: 가정법 문장이 독해 답 근거</li>
+    </ul>
+    <p class="src">학교명 · 연도 일부는 자막이 흐려서 확인 필요</p>
+  </div></details>
+</section>
+
+<section class="day" id="p1">
+  <h2>문장 성분 · 품사 뽀개기 <small>문법 4–5 · 구문 6–9 · 9/7 · 9/9</small> <a class="go" href="u00.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">1</span><span class="t">성분 = 주성분 4 + 보조성분 · 자리마다 품사</span><span class="cat">성분</span></summary><div class="body">
+    <p>주어 · 목적어 · 보어 ← 명사 / 동사 ← 동사 / 보어 ← 형용사 · 보조성분 = 부사 · [전치사 + 명사]구 → <mark>날려 읽을 범위</mark></p>
+    <p>보어 품사: 명사 → 동격 · 형용사 → 성질 · 상태 · 부사 → 보어 자리 ✕</p>
+    <p>절 = 주술관계가 성립하는 최소 단위 → 명사절 · 형용사절 · 부사절</p>
+    <p class="src">9/7 1교시 0:46–1:22</p>
+  </div></details>
+
+  <details><summary><span class="no">2</span><span class="t">⭐ 논리 빈칸은 보어로 푼다</span><span class="cat">독해 · 논리</span></summary><div class="body">
+    <p>사람 주어 + be + ___ → 사람 성질 형용사 (똑똑한 ○ · 빨간 ✕). "건대 논리 거의 이렇게"</p>
+    <p>함정 = 주어와 be 사이의 긴 수식어</p>
+    <p class="src">9/7 1교시 1:09:53–1:13:47</p>
+  </div></details>
+
+  <details><summary><span class="no">3</span><span class="t">전명구는 "안 보려고 보는 것"</span><span class="cat">구문</span></summary><div class="body">
+    <p>부사 역할이면 버리고, 보어 자리 전명구만 잡음 · N of N 연쇄 = 수식어 → 중심 명사만 · A, B, C 나열은 가장 쉬운 하나만</p>
+    <p>⭐ of + 추상명사 = 형용사 (of no use = not useful) "건대 나왔다 · 종종 나와"</p>
+    <p class="src">9/9 1교시 0:41–1:01 · 2교시 0:35</p>
+  </div></details>
+
+  <details><summary><span class="no">4</span><span class="t">⭐ 문법 최다 출제 = 동사를 동사 아닌 형태로 (또는 그 반대)</span><span class="cat">출제</span></summary><div class="body">
+    <p>주어와 동사가 멀 때 특히 주의. 종강 때도 "항상 나오는 패턴"이라고 다시 말함.</p>
+    <p class="src">9/9 2교시 0:38:22 · 10/28 3교시 0:26:26</p>
+  </div></details>
+</section>
+
+<section class="day" id="p2">
+  <h2>문장 형식 <small>문법 6–11 · 구문 10–16 · 9/7–9/16</small> <a class="go" href="u01.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">5</span><span class="t">동사 도식: 자 / 타 × 완전 / 불완전</span><span class="cat">도식</span></summary><div class="body">
+    <p>1V: 출현 · 존재 · 발생 · 거주 · 왕래발착 + 유도부사 문두 → 도치 · 2V: be · 변화 · 유지 · 감각 · 판단 · 외견 (감각동사 + 형용사 / like + 명사)</p>
+    <p>3V: O 종류 (준V · 재귀 · that절) · <b>O + 전치사</b> ① from 방해 · 금지 ② of 분리 · 박탈 ③ for 칭찬 · 처벌 ④ to 책임 · 탓 ⑤ with 공급 · 대체</p>
+    <p>4V → 3형식: 이동 to · 혜택 for · 요구 of · 5V: OC 자리 준V면 O와 OC = 주술관계</p>
+    <p class="src">9/14 1교시 0:31:30 판서</p>
+  </div></details>
+
+  <details><summary><span class="no">6</span><span class="t">⭐ 자동사는 be p.p. ✕ · 타동사 수동 뒤 명사 ✕</span><span class="cat">자 / 타</span></summary><div class="body">
+    <p class="ex"><span class="x">✕</span> The accident <b>was happened</b>. → happened</p>
+    <p>"건대 굉장히 많이 · 서강 · 숭실 · 홍대 안 내는 학교가 없다"</p>
+    <p>⭐ participate <b>in</b> = "낚시 포인트" · 자타 판별 = 동사에 "무엇을" 붙여 보기 · 양쪽 다 되는 동사가 더 많음 (engage in)</p>
+    <p class="src">9/7 2교시 0:16:45 · 0:20:52 · 10/7 1교시 36:33</p>
+  </div></details>
+
+  <details><summary><span class="no">7</span><span class="t">⭐ 보어 자리 부사 · like / alike</span><span class="cat">2형식</span></summary><div class="body">
+    <p>보어 자리에 부사 = "생각보다 잘 틀려요" → 형용사로 (형용사 · 부사 단원 출제 1순위와 같은 말)</p>
+    <p>like = 전치사적 → 뒤에 명사 필수 · alike = 서술 형용사 (They look alike) · "문제에 나온다"</p>
+    <p class="src">9/7 2교시 0:40:21 · 9/9 2교시 1:00:28</p>
+  </div></details>
+
+  <details><summary><span class="no">8</span><span class="t">⭐ 3형식 출제: prevent from · forget 시제 · 구동사 대명사</span><span class="cat">3형식</span></summary><div class="body">
+    <p class="ex">prevent O <b>from</b> ~ing <span class="ko">(against ✕ · 홍대 오류찾기)</span></p>
+    <p>I forget = 지금 생각 안 남 / I forgot = 생각났음 → "제일 많이 틀림 · 출제된 적 있다"</p>
+    <p class="ex">pick <b>me</b> up ○ / pick up <b>me</b> ✕ <span class="ko">대명사는 가운데</span></p>
+    <p>to V = 미래지향 (의지 · 계획 · 희망) / Ving = 과거지향 (사실 · 선호) · decided ___ N → to V</p>
+    <p class="src">9/14 1교시 0:19:05 · 1:10:09 · 1:23:01 · 0:52–0:57</p>
+  </div></details>
+
+  <details><summary><span class="no">9</span><span class="t">해석 순서: 3 · 4 · 5형식</span><span class="cat">해석</span></summary><div class="body">
+    <p>3형식 = 주어 → 수식어 → 목적어 → 동사 마지막 (영어는 중요한 말 먼저, end-weight)</p>
+    <p>4형식 = DO가 길면 IO부터 · 5형식 = "O가 OC하도록 V하다" / 명사 OC = "~라고" · 사역 = "~하게 했다"</p>
+    <p class="src">9/16 1교시 0:31:46–0:38:30</p>
+  </div></details>
+
+  <details><summary><span class="no">10</span><span class="t">get은 원형 ✕ (준사역) · help는 다 됨 · 지각 -ing = 진행</span><span class="cat">5형식</span></summary><div class="body">
+    <p class="ex">get him <b>to fix</b> it · help him (to) fix / fixing · see him <b>crossing</b> <span class="ko">보는 순간 건너는 중</span></p>
+    <p>사역 · 지각 OC: 능동 = (to)V · Ving / 수동 = p.p. · 교재 p8 "p.p. + p.p.O + p.p.C"는 판서 &lt;pp ppOC&gt; (수동이면 O 없음)</p>
+    <p class="src">9/16 1교시 0:40–0:42 · 9/9 2교시 0:14:56</p>
+  </div></details>
+
+  <details><summary><span class="no">11</span><span class="t">⭐ think of O as → is thought of as (as 빠짐 함정) · announce 3형식</span><span class="cat">출제</span></summary><div class="body">
+    <p>as를 빠뜨린 문장이 출제됨 — 수동태가 포인트인 척 낚음</p>
+    <p class="ex">announce <span class="x">us</span> the news ✕ → announce the news <b>to</b> us <span class="ko">"문제에 종종 나옴"</span></p>
+    <p class="src">9/16 2교시 0:12:10 · 0:36:25</p>
+  </div></details>
+</section>
+
+<section class="day" id="p3">
+  <h2>시제 <small>문법 12–17 · 구문 20–26 · 9/14–9/23</small> <a class="go" href="u02.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">12</span><span class="t">완료 = 기준점부터 잡기</span><span class="cat">완료</span></summary><div class="body">
+    <p>현재 · 과거 · 미래완료는 기준점만 바꾼 것. 계속 신호 = since · for · during (+ so far) · 경험 = ever · never · once · before</p>
+    <p>미래완료 경험 = "그때쯤이면 몇 번은 해 봤을 것" · 과거완료 계속은 "해왔었다" 대신 단순과거처럼 해석</p>
+    <p class="src">9/16 3교시 0:11–0:32 · 9/21 1교시 0:24:47</p>
+  </div></details>
+
+  <details><summary><span class="no">13</span><span class="t">⭐ have 뒤 -ing ✕ → p.p.만</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">She has <span class="x">studying</span> ✕ → has <b>studied</b></p>
+    <p>"최근 몇 번 나옴 · 24년 숭실대". 함정 = 사이에 부사 · 뒤 관계사로 눈 돌리기. 조동사 단원에서도 "항상 나옴"</p>
+    <p class="src">9/14 2교시 0:50:23 · 10/5 2교시 15:14 · 10/7 2교시 35:57</p>
+  </div></details>
+
+  <details><summary><span class="no">14</span><span class="t">⭐ since 두 꼴 · ago + 현재완료 ✕</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">since + 과거시점 (전치사) / <b>Since</b> S + 과거V, S + have p.p.</p>
+    <p class="ex">I saw him two days <b>ago</b>. ○ / I have seen him two days ago. <span class="x">✕</span></p>
+    <p>ago = 현재로부터 얼마 전 → 단순과거만 · 앞에 "얼마만큼" 필수 · since는 "~부터"로 해석</p>
+    <p class="src">9/21 1교시 0:18:19–0:25:51 · 10/26 2교시 0:31:48</p>
+  </div></details>
+
+  <details><summary><span class="no">15</span><span class="t">시간 · 조건 부사절 · 주절 시제</span><span class="cat">미래</span></summary><div class="body">
+    <p class="ex">If the weather is fine, I <b>will</b> go. <span class="ko">교재 p13 would → will (판서 정정)</span></p>
+    <p>will be ~ing = "대화문 나와요" · 대과거(had p.p.) 고치는 문제는 안 나옴 · 명령문, and ~ 시제 문제</p>
+    <p class="src">9/14 2교시 1:04:00 · 1:06:49 · 1:24:21 · 9/16 2교시 0:04:58</p>
+  </div></details>
+
+  <details><summary><span class="no">16</span><span class="t">시제로 푸는 독해</span><span class="cat">독해</span></summary><div class="body">
+    <p>used to + hate = 과거의 문제 → 뒤에 해결 · 이후는 상술이라 더 읽으면 디테일 함정. "시제는 독해 힌트 · 필기해 두기"</p>
+    <p class="src">9/21 1교시 0:40–0:47</p>
+  </div></details>
+</section>
+
+<section class="day" id="p4">
+  <h2>수동태 <small>문법 42–45 · 구문 37–39 · 9/21 · 9/23</small> <a class="go" href="u06.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">17</span><span class="t">수동태가 안 되는 동사 · 쓰는 이유 3</span><span class="cat">원리</span></summary><div class="body">
+    <p>자동사(목적어 없음) ✕ · 타동사라도 상호적 의미(일방성 없음) ✕ (resemble · have 등)</p>
+    <p>쓰는 이유: 목적어 강조 · 주어 불분명 · 간결성 (and 뒤 주어 맞추기)</p>
+    <p class="src">9/21 2교시 0:14:30–0:18:00</p>
+  </div></details>
+
+  <details><summary><span class="no">18</span><span class="t">⭐ and 뒤 수동: 콤마 있으면 새 주어 · 없으면 같은 주어</span><span class="cat">구문</span></summary><div class="body">
+    <p class="ex">S V —, and S′ … (새 주어) / S V — and <b>be p.p.</b> … (같은 주어 생략)</p>
+    <p class="src">9/23 2교시 0:21:14 · <a class="go" href="ut.html">→ 꿀팁 22</a></p>
+  </div></details>
+
+  <details><summary><span class="no">19</span><span class="t">⭐ 5형식 수동: 사역은 make만 · regard류 as · 삼어동사</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">He was made <b>to study</b> harder. · Someone was heard <b>to shout</b>. <span class="ko">원형 → to V</span></p>
+    <p>let · have는 수동 대신 allow 등으로 → 독해 paraphrasing. "문법을 문법에서 끝내면 안 된다"</p>
+    <p class="ex">think of / look upon / regard / view O as → <b>be thought of as</b> <span class="ko">"시험에 자주"</span></p>
+    <p>삼어동사 수동 (be put up with · be gone through with) "많이 틀림"</p>
+    <p class="src">9/21 2교시 0:35:25 · 0:41:07 · 1:02:27</p>
+  </div></details>
+
+  <details><summary><span class="no">20</span><span class="t">that절 목적어 수동 2형태 · 의미상 주어</span><span class="cat">that절</span></summary><div class="body">
+    <p class="ex">They say that he is rich. → <b>It is said that</b> he is rich. / <b>He is said to be</b> rich.</p>
+    <p>"They know that"은 안 중요한 정보라 버리고 내용부터 · to V로 바꿀 땐 의미상 주어가 어디 들어가는지 따지기</p>
+    <p>4형식 수동은 전치사 정도 가끔 (단국 · 홍대 · 세종 성향) · 수동태 시제 직접 바꾸라는 문제는 없음</p>
+    <p class="src">9/21 2교시 0:48 · 0:53 · 9/23 3교시 0:00–0:19</p>
+  </div></details>
+
+  <details><summary><span class="no">21</span><span class="t">need · want · deserve + Ving = 수동 뜻</span><span class="cat">수동</span></summary><div class="body">
+    <p class="ex">The roof needs <b>painting</b>. <span class="ko">"지붕이 스스로 칠하나? 상식으로"</span></p>
+    <p>교재 정정: 구문 p39 04 loved <span class="x">my</span> others → loved <b>by</b> others</p>
+    <p class="src">9/23 3교시 0:23:44 · 0:25:00</p>
+  </div></details>
+</section>
+
+<section class="day" id="p5">
+  <h2>부정사 <small>문법 18–26 · 구문 27–30 · 9/21–10/7</small> <a class="go" href="u03.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">22</span><span class="t">⭐ 5형식 OC의 to V는 동격 ✕ → 형용사적 보어</span><span class="cat">용법</span></summary><div class="body">
+    <p class="ex">He asked me <b>to explain</b> ~ <span class="ko">목적어와 동격 아님 · 명사적 ✕</span></p>
+    <p>동격은 주격보어만 (The purpose is <b>to understand</b> ~). 교재 p19 "목적격 보어는 목적어와 동격"은 강사가 정정.</p>
+    <p class="src">9/21 3교시 0:22:04–0:23:19</p>
+  </div></details>
+
+  <details><summary><span class="no">23</span><span class="t">형용사적 to V: 뒤가 불완전 = 형용사절①과 같은 원리</span><span class="cat">용법</span></summary><div class="body">
+    <p class="ex">a book <b>to read</b> ___ <span class="ko">read의 목적어 = 앞 명사</span></p>
+    <p class="ex">It is a serious problem <b>to be dealt with</b>. = a problem that should be dealt with</p>
+    <p>명사 동격 to V는 앞 명사가 "사람의 의지"를 담아야 (decision · plan)</p>
+    <p class="src">9/23 4교시 0:14:29 · 9/28 2교시 0:41:30 · 9/21 3교시 0:17:06</p>
+  </div></details>
+
+  <details><summary><span class="no">24</span><span class="t">⭐⭐ 결과 only to — "잊혀질 때쯤 또 나와"</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">He hurried to the station, <b>only to</b> miss the train. <span class="ko">= but he missed · "오직 실패하기 위해서?" ✕</span></p>
+    <p>판단 근거: must = 틀림없다 · cannot = ~일 리 없다 + to V · too = 보통 부정 뉘앙스</p>
+    <p>too / enough 어순 빈칸 = 세종 · 단국 (old <b>enough to</b>) · 부사적 용법은 수식어 → 독해 땐 모르면 버려라</p>
+    <p class="src">9/28 1교시 0:41–0:52 · 10/5 1교시 30:29</p>
+  </div></details>
+
+  <details><summary><span class="no">25</span><span class="t">⭐⭐ 의미상 주어: 생략 3 · 표기 for / of · against N to V</span><span class="cat">의미상 주어</span></summary><div class="body">
+    <p>생략 = 알 수 있어서 (일반 주어 · 문장 주어 · 문장 목적어) / 표기 = 몰라서 · 알려 주려고</p>
+    <p class="ex">It is kind <b>of you</b> to help me. <span class="ko">인성 · 성격 형용사면 "혹시 of?"</span></p>
+    <p class="ex">It be V SC <b>against N to V</b> <span class="ko">판서 그대로 · for / of가 아닌 다른 전치사 + N + to V라도 N–V가 주술관계면 의미상 주어</span></p>
+    <p>"놓치지 마 · 밑줄이면 이게 출제 포인트"</p>
+    <p class="src">9/28 2교시 0:28:55–0:30:23</p>
+  </div></details>
+
+  <details><summary><span class="no">26</span><span class="t">완료부정사 · 분리부정사 · 독립부정사</span><span class="cat">형태</span></summary><div class="body">
+    <p class="ex">He seems <b>to have been</b> ill. <span class="ko">본동사보다 앞선 일</span></p>
+    <p>분리부정사 (to gradually relieve) = 원어민도 씀 · 일반 부사는 없다 치되 <b>부정부사(never)는 반드시 잡기</b></p>
+    <p>독립부정사 (to be honest · needless to say) = 단어처럼 · 논리 빈칸에 나옴</p>
+    <p class="src">9/28 2교시 0:13:00 · 0:44:47 · 0:46:21</p>
+  </div></details>
+
+  <details><summary><span class="no">27</span><span class="t">be to 5용법 = 바꿔 보기로 확인</span><span class="cat">be to</span></summary><div class="body">
+    <p>예정 · 의무 (must) · 가능 (can · 부정 + 수동이 보통 · Not a soul was to be seen) · 운명 (never와 · 과거에 많이) · 의도 (intend to)</p>
+    <p>"문제에 크게 안 나옴 · 있구나 정도" · 의문사 + to V에 why ✕</p>
+    <p class="src">9/21 3교시 0:38:51–0:43:14 · 9/30 3교시 29:14 · 10/21 2교시 1:32:26</p>
+  </div></details>
+
+  <details><summary><span class="no">28</span><span class="t">원형부정사: 조동사 뒤에 수식어가 끼면 놓침</span><span class="cat">원형</span></summary><div class="body">
+    <p>밑줄 동사는 조동사 바로 뒤인지 확인 · 사역 + O + 원형 = O가 하는 쪽 / 당하는 쪽이면 p.p.</p>
+    <p class="src">9/28 1교시 0:52:56–0:54:29</p>
+  </div></details>
+</section>
+
+<section class="day" id="p6">
+  <h2>동명사 <small>문법 28–33 · 구문 31–33 · 9/28 · 9/30</small> <a class="go" href="u04.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">29</span><span class="t">의미상 주어: 's를 붙일 수 있나 · to V와 관계가 다름</span><span class="cat">의미상 주어</span></summary><div class="body">
+    <p>소유격 vs 목적격 기준 = 's를 붙일 수 있는 명사인가, N of N으로 써야 하는가</p>
+    <p>to V 의미상 주어 = 5형식 주술 (want him to go) / Ving = 3형식 목적어와의 관계 (mind him smoking)</p>
+    <p class="src">9/30 2교시 21:57–23:17</p>
+  </div></details>
+
+  <details><summary><span class="no">30</span><span class="t">⭐ 관사 + Ving는 목적어를 못 받음 → of</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">the <b>measuring of</b> ~ / <b>measuring</b> the ~ <span class="ko">the measuring the ~ ✕</span></p>
+    <p>"중앙대 24년도 12번" · 형용사 + Ving (Loud talking)은 부사처럼 해석</p>
+    <p class="src">9/28 3교시 1:05:13–1:07:53 · 연도 · 번호는 자막 기준</p>
+  </div></details>
+
+  <details><summary><span class="no">31</span><span class="t">목적어 to V / Ving = 미래 · 희망 vs 과거 · 사실</span><span class="cat">목적어</span></summary><div class="body">
+    <p>동사 통암기 대신 범위 좁히기 · 세종 · 단국 · 토익 정도에서 나옴 · try Ving 시도 / try to V 노력 · stop · mean 추가</p>
+    <p class="ex">deny <b>having seen</b> (과거성) ↔ refuse <b>to go</b> (미래성)</p>
+    <p class="src">9/28 3교시 0:30–1:12:40 · 10/28 3교시 0:30:17</p>
+  </div></details>
+
+  <details><summary><span class="no">32</span><span class="t">⭐ It is ~ Ving → for가 있으면 100% to V</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">It is helpful <b>for you to talk</b> about it. <span class="ko">talking ✕</span></p>
+    <p>동명사 주어 = 단수 · 단 A and B 두 개면 복수 · 보어 동명사 = 동격 → 2V 빈칸이 이걸로 풀림</p>
+    <p class="src">9/30 3교시 8:58–13:43 · 9/28 3교시 0:42:58</p>
+  </div></details>
+</section>
+
+<section class="day" id="p7">
+  <h2>분사 <small>문법 34–40 · 구문 34–36 · 10/5 · 10/7</small> <a class="go" href="u05.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">33</span><span class="t">⭐ 타동사 뒤 명사 없이 전치사 · ing → p.p.</span><span class="cat">출제</span></summary><div class="body">
+    <p>"어지간한 문제는 이걸로 다 틀린다" · 자타 판별 = "무엇을" 붙여 보기 · 현재 / 과거분사 뜻은 대부분 단어장으로</p>
+    <p class="src">10/7 2교시 35:57–38:25 · 1교시 36:33</p>
+  </div></details>
+
+  <details><summary><span class="no">34</span><span class="t">자동사 p.p.로 뒤에서 꾸미기 ✕ · 서술 excited = 2형식</span><span class="cat">분사</span></summary><div class="body">
+    <p>자동사는 수동이 안 되니 p.p. 후치수식 ✕ (완료 의미면 예외 · "자주 안 나옴")</p>
+    <p class="ex">He was <b>excited</b>. <span class="ko">흥분한 상태 (2형식) · "당했다" ✕</span></p>
+    <p>분사복합어 밑줄: 목적어–동사(English-speaking)냐 주어–동사냐 · 의사분사 = 형용사 + 명사-ed (bad-tempered)</p>
+    <p class="src">10/5 1교시 51:05–1:10:30</p>
+  </div></details>
+
+  <details><summary><span class="no">35</span><span class="t">⭐ 콤마 = 부사절과 주절의 경계 · 분사구문에도 남음</span><span class="cat">분사구문</span></summary><div class="body">
+    <p>뒤에 오는 부사절은 접속사가 경계라 콤마 불필요 · 독립분사구문은 문법 문제에선 부사절 쪽 선호 · 중간 삽입 분사구문은 독해 땐 날림</p>
+    <p class="src">10/7 1교시 30:02–35:18 · 10/5 1교시 1:23 · 1:31</p>
+  </div></details>
+
+  <details><summary><span class="no">36</span><span class="t">⭐ 재귀대명사 "실제로 굉장히 많이 나온다"</span><span class="cat">출제</span></summary><div class="body">
+    <p>밑줄 재귀 판단 (주어 = 목적어인가) + 형태 스위치 <span class="x">themself</span> ✕ · 재귀용법 = 성분 / 강조용법 = 수식어 (빼도 됨)</p>
+    <p class="src">10/7 1교시 55:55–57:05 · 9/14 1교시 1:19:00</p>
+  </div></details>
+</section>
+
+<section class="day" id="p8">
+  <h2>조동사 <small>문법 46–51 · 구문 40–43 · 10/5 · 10/7 · 10/14</small> <a class="go" href="u07.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">37</span><span class="t">⭐ should 당위절 — 편입에도 토익에도</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">The theory required that all physical laws <b>be</b> expressed ~ <span class="ko">were ✕ (기출)</span></p>
+    <p>주장 · 요구 · 명령 · 제안 동사 + that S (should) 원형 · 단 사실 전달이면 수 일치 ("상위권 학교는 한 번 더 생각")</p>
+    <p class="src">10/5 2교시 34:47 · 10/14 1교시 0:28:46 · 10/28 3교시 0:19:53</p>
+  </div></details>
+
+  <details><summary><span class="no">38</span><span class="t">may / might = 약한 어조 → 선지가 강해지면 오답</span><span class="cat">독해</span></summary><div class="body">
+    <p>might는 반드시 과거 아님 · 가능성 표 could &gt; may · 조동사 여러 개 순서 = 서법 → have → be → p.p.</p>
+    <p>had better not (not 위치, 하위권 학교) · used to (빈도 높음) vs would · ought to = should보다 강, must보다 약</p>
+    <p class="src">10/5 2교시 31:28–59:19 · 10/14 1교시 0:32:47 · 10/7 2교시 59:02</p>
+  </div></details>
+
+  <details><summary><span class="no">39</span><span class="t">⭐ 조동사 + have p.p.: 문법은 시제만 · 독해는 뒤집기</span><span class="cat">have p.p.</span></summary><div class="body">
+    <p class="ex">You <b>should have</b> come. <span class="ko">왔어야 했는데 → 실제론 안 옴 (긍정 ↔ 부정)</span></p>
+    <p>유감 (should · could · need not have p.p.)만 반대로, 나머지는 과거의 약한 추측 · would rather have p.p. ≈ had better have p.p. "아직 안 나옴"</p>
+    <p class="src">10/5 2교시 54:13 · 10/7 2교시 48:42–54:37</p>
+  </div></details>
+</section>
+
+<section class="day" id="p9">
+  <h2>가정법 <small>문법 52–57 · 구문 44–46 · 10/12 · 10/14</small> <a class="go" href="u08.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">40</span><span class="t">⭐ 포인트는 전부 동사 시점</span><span class="cat">원리</span></summary><div class="body">
+    <p>빈칸 · 밑줄 = if절 / 주절 동사. 주절 조동사 + 원형 → if절 과거 · 혼합 = 주절에 now · today · these days</p>
+    <p>빈칸 순서: 출제 의도 → 주절 시제 → 어순 소거 · "해석 전혀 필요 없다"</p>
+    <p class="src">10/12 1교시 0:27:26 · 0:51:45 · 2교시 0:41:20</p>
+  </div></details>
+
+  <details><summary><span class="no">41</span><span class="t">⭐ 독해에선 긍정 ↔ 부정 뒤집어 사실 잡기</span><span class="cat">독해</span></summary><div class="body">
+    <p>가정법 문장이 답 근거로 나옴 (한양대) · 앞 직설 · 뒤 가정이면 꼬이는 건 시제가 아니라 해석</p>
+    <p class="src">10/12 1교시 0:53:11 · 2교시 0:24:03</p>
+  </div></details>
+
+  <details><summary><span class="no">42</span><span class="t">⭐ if 생략 도치: 첫 동사만 앞으로 · not은 제자리</span><span class="cat">도치</span></summary><div class="body">
+    <p class="ex"><b>Had it not been for</b> him, I wouldn't have achieved ~ · <b>Were</b> I you, ~</p>
+    <p>if만 빼면 콤마 스플라이스(비문) → 그래서 도치 · 교재 p56 "If + S + were to" → were · p57 → Had it not been for (슬라이드 정정)</p>
+    <p class="src">10/12 2교시 0:26:01–0:33:30</p>
+  </div></details>
+
+  <details><summary><span class="no">43</span><span class="t">⭐ It's time · otherwise — "모르면 손해"</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">It's (high / about) time you <b>went</b> to bed. · I was tired; <b>otherwise</b> I <b>would have</b> cooked.</p>
+    <p>were to는 과거형만 · be는 were만 · 미래 3종 의미 구별 · 가정법 현재는 안 나옴 · as if = 완료부정사 논리 · I wish 시점은 따로 놂</p>
+    <p class="src">10/12 2교시 0:12:03–0:18:59 · 1교시 0:40–1:08</p>
+  </div></details>
+</section>
+
+<section class="day" id="p10">
+  <h2>명사 · 관사 <small>문법 58–62 · 10/12 · 10/19</small> <a class="go" href="u09.html">→ 명사</a> <a class="go" href="u10.html">→ 관사</a></h2>
+
+  <details><summary><span class="no">44</span><span class="t">가산 = 수 · 불가산 = 양 · 집합명사 3형</span><span class="cat">명사</span></summary><div class="body">
+    <p>집합적 물질명사 furniture 등 = 단수 취급 · family(단 / 복) · police(항상 복수) · cattle(복수) · 명사 전환은 잘 안 나옴</p>
+    <p>추상명사: of + N = 형용사 (of importance) · 전치사 + N = 부사 (with ease)</p>
+    <p class="src">10/12 2교시 1:02:02 · 10/19 1교시 무음 판서 (설명 소리가 없어 동사 수는 일반 문법 기준으로 적음)</p>
+  </div></details>
+
+  <details><summary><span class="no">45</span><span class="t">⭐ 관사 출제 = 오류 찾기: 가산명사 밑줄 → 한정사 빠졌나</span><span class="cat">관사</span></summary><div class="body">
+    <p>"서강대에서 1년에 두 문제 (성대였나?)" · 해석: the = 그 N / a = 하나의 N · a = per (twice a week)</p>
+    <p>한정어구(to V · 분사 · 절) 수식 → the · 유일 · 서수 · 최상급 · only · very · same → the · 고유명사 the ✕ (이름 일부면 The United States)</p>
+    <p>무관사: 교통수단 · 과목 (추상) · 가족 호칭 · 관용 표현은 변형 ✕</p>
+    <p class="src">10/19 1교시 0:32:42–0:50:56</p>
+  </div></details>
+</section>
+
+<section class="day" id="p11">
+  <h2>전치사 · 대명사 <small>문법 63–71 · 10/19</small> <a class="go" href="u10.html">→ 전치사</a> <a class="go" href="u11.html">→ 대명사</a></h2>
+
+  <details><summary><span class="no">46</span><span class="t">⭐ among / between — Among A and B 함정</span><span class="cat">전치사</span></summary><div class="body">
+    <p class="ex"><b>Between</b> A and B ○ / <span class="x">Among</span> A and B ✕ <span class="ko">A · B 뒤 수식어가 길어 놓침</span></p>
+    <p>beside = 물리적 옆 / next to = 순서상 옆 · 단어 뒤 전치사는 문법책 말고 단어와 함께 외우기</p>
+    <p class="src">10/19 2교시 0:44:05–0:46:12 · 0:18:39</p>
+  </div></details>
+
+  <details><summary><span class="no">47</span><span class="t">⭐ that of — "중요해. 나와."</span><span class="cat">대명사</span></summary><div class="body">
+    <p class="ex">The climate of Seoul is milder than <b>that of</b> Moscow. <span class="ko">반복 명사 대신 · 복수면 those of</span></p>
+    <p>others (나머지 일부) vs the others (나머지 전부) · some 긍정 / any 불확실 · none of ~ = 단 · 복수 모두 (교재 p70 "복수"는 슬라이드가 정정)</p>
+    <p>one / another / the other · either = 둘 중 하나만 yes / neither = 둘 다 no</p>
+    <p class="src">10/19 2교시 1:06:53 · 1:16–1:28</p>
+  </div></details>
+</section>
+
+<section class="day" id="p12">
+  <h2>형용사 · 부사 <small>문법 72–85 · 10/26</small> <a class="go" href="u12.html">→ 형용사</a> <a class="go" href="u13.html">→ 부사</a></h2>
+
+  <details><summary><span class="no">48</span><span class="t">⭐ 출제 1순위: 보어 자리에 부사 = 정답</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">She looked <span class="x">happily</span>. → <b>happy</b></p>
+    <p>"부사는 이게 거의 전부" · very / much는 최근 안 나옴</p>
+    <p class="src">10/26 1교시 0:16:14 · 2교시 0:21:42 · 0:30:22</p>
+  </div></details>
+
+  <details><summary><span class="no">49</span><span class="t">형용사 어순은 한정사 → 서수 → 기수만</span><span class="cat">형용사</span></summary><div class="body">
+    <p class="ex">the first three chapters</p>
+    <p>대소 · 신구 · 재료 순서는 강조에 따라 바뀌고 안 나옴 · -thing 후치 = some이 한정사라 성상형용사가 뒤로</p>
+    <p class="src">10/26 1교시 0:15:41 · 0:38–0:44</p>
+  </div></details>
+
+  <details><summary><span class="no">50</span><span class="t">⭐ 형용사에도 능동 / 수동 · 분사형용사는 별개 단어</span><span class="cat">어휘 빈칸</span></summary><div class="body">
+    <p>pernicious (해를 주는)를 피해 입은 쪽에 쓰면 오답 (서강 빈칸이었던 듯) · influential = 능동</p>
+    <p>compelling = 설득력 있는 (동사 성질 잃음 · 목적어 ✕) · 수 / 양 형용사 + 가산 / 불가산 확인 · There is much hope (서강 가끔)</p>
+    <p class="src">10/26 1교시 0:22:06–0:32:22</p>
+  </div></details>
+
+  <details><summary><span class="no">51</span><span class="t">부사 어순 · 종류</span><span class="cat">부사</span></summary><div class="body">
+    <p>빈도부사 = be 뒤 · 일반동사 앞 · 조동사와 동사 사이 / 양태 → 장소 → 시간 (왕래발착 동사면 장소가 앞) · 같은 종류는 작은 범위부터</p>
+    <p>초점부사 even은 명사도 꾸밈 · 의문부사 = 명사절④ · 관계부사 = 형용사절③</p>
+    <p class="src">10/26 2교시 0:20–0:27:30</p>
+  </div></details>
+</section>
+
+<section class="day" id="p13">
+  <h2>접속사 · 간접의문문 <small>문법 86–91 · 10/19 · 10/21 · 10/26</small> <a class="go" href="u14.html">→ 접속사</a> <a class="go" href="uq.html">→ 의문문</a></h2>
+
+  <details><summary><span class="no">52</span><span class="t">⭐ 상관접속사 = 병렬 · 짝 · 수 일치</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">both A <span class="x">or</span> B ✕ → both A <b>and</b> B <span class="ko">짝 틀린 것 밑줄</span></p>
+    <p>복수: both A and B / B에 일치: neither A nor B · either A or B · not A but B · not only A but also B · B as well as A</p>
+    <p>not only의 only ↔ merely · simply "나중에 많이 나옴"</p>
+    <p class="src">10/26 2교시 1:01:30 · 1:06 판서 · 10/19 2교시 1:42:24</p>
+  </div></details>
+
+  <details><summary><span class="no">53</span><span class="t">⭐ 간접의문문은 어순 하나만 나온다</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">I wonder <b>where he lives</b>. <span class="ko">where does he live ✕</span></p>
+    <p>바꾸는 순서: 접속사 고르기 (yes/no면 if · whether) → 주어 + 동사 어순 → do 지우고 시제는 동사에</p>
+    <p>의문대명사 = 명사 빠짐 (불완전) / 의문형용사 = 명사와 함께 이동 (완전) / 의문부사 = 완전</p>
+    <p class="src">10/21 2교시 0:17:20–0:48 · 10/26 2교시 1:23:13</p>
+  </div></details>
+
+  <details><summary><span class="no">54</span><span class="t">lest · for fear that = 자체 부정 · 부사절 that은 걱정 마</span><span class="cat">부사절</span></summary><div class="body">
+    <p class="ex">~ lest he (should) <span class="x">not</span> fall ✕ → lest he (should) fall</p>
+    <p>so that · in order that · I'm glad that 같은 부사절 that = "나올 가능성 가장 적다" · whether 앞 전치사 생략은 안 나옴</p>
+    <p class="src">10/26 2교시 1:25:02 · 10/28 3교시 0:14:26 · 9/23 4교시 0:34:09 · 10/28 2교시 0:15:39</p>
+  </div></details>
+</section>
+
+<section class="day" id="p14">
+  <h2>절 3종 · 관계사 · 구문 표시 <small>문법 88–96 · 구문 50–59 · 9/23 · 10/21–10/28</small> <a class="go" href="u16.html">→ 절</a> <a class="go" href="u15.html">→ 관계사</a></h2>
+
+  <details><summary><span class="no">55</span><span class="t">⭐ 명사절 ①–⑤ · 형용사절 ①–④ 번호 순서 암기</span><span class="cat">번호</span></summary><div class="body">
+    <p><b>명사절</b> ① that + 완 ② what + 불 ③ if / whether ④ 간접의문문 ⑤ 의문사 + to V</p>
+    <p><b>형용사절</b> ① 관대 + 불 ② 전 + 관대 + 완 ③ 관부 + 완 ④ 소유관대 + 완</p>
+    <p>"다른 건 안 시키지만 이건 정확도 · 속도 때문" · 문제 풀이에서도 번호로 부름 · "모든 학교 출제"</p>
+    <p class="src">10/21 1교시 0:20:28 · 10/26 2교시 1:28:44 · 9/23 1교시 0:14:38</p>
+  </div></details>
+
+  <details><summary><span class="no">56</span><span class="t">⭐ 시험은 ① that vs ② what = 뒤가 완전 / 불완전</span><span class="cat">명사절</span></summary><div class="body">
+    <p>② what과 ④ 의문사 what은 구조로 구별 불가 → 해석 (것 / 무엇) · 시험은 ①②를 물음</p>
+    <p>전치사 뒤엔 반드시 명사 → 비면 불완전 · what 앞에 선행사 ✕ · What I need is all here → 절 주어 단수</p>
+    <p>전치사 뒤 that절 ✕ · 예외 in that · except / but / save that (접속사 · 뒤 완전)</p>
+    <p class="src">10/21 1교시 0:22:19–0:53:48</p>
+  </div></details>
+
+  <details><summary><span class="no">57</span><span class="t">⭐ 형용사절 2단계 풀이 (factory 원리)</span><span class="cat">관계사</span></summary><div class="body">
+    <p class="ex">the factory <b>in which</b> Charlie makes chocolates <span class="ko">→ in the factory로 되돌려 보기</span></p>
+    <p>① 뒤가 완전한지 확인 → ② 전 + 관대형이면 전치사가 선행사와 맞는지 / 관계부사형이면 선행사 종류 (장소 · 시간 · 방법 · 이유)</p>
+    <p>⭐ 전치사 뒤는 whom만 (who ✕) · that은 전치사 뒤 · 콤마 뒤 ✕</p>
+    <p class="src">10/21 1교시 0:38:30–0:50:20 · 2교시 1:43:47 · 9/23 4교시 0:33:20</p>
+  </div></details>
+
+  <details><summary><span class="no">58</span><span class="t">⭐ the way · how 같이 ✕ → how절 = 형용사절③</span><span class="cat">관계부사</span></summary><div class="body">
+    <p class="ex">I don't know <b>how</b> they came into the room. <span class="ko">선행사 the way가 빠진 형용사절③ (이 강사 기준)</span></p>
+    <p>관계부사 = 형용사절 ②(전 + 관대)에서 선행사가 장소 · 시간 · 방법 · 이유일 때</p>
+    <p class="src">10/21 2교시 1:50:24 · 10/26 2교시 1:41</p>
+  </div></details>
+
+  <details><summary><span class="no">59</span><span class="t">관계사 생략: 전치사 목적어 빈자리를 놓치기 쉬움</span><span class="cat">생략</span></summary><div class="body">
+    <p>주격관대 + be 생략 → N + V-ing / p.p. / 형용사 · 목적격 생략 → N + N V ∅ (동사 목적어 또는 전치사 목적어 빈자리)</p>
+    <p class="ex">the man (whom) I talked <b>to</b> ∅</p>
+    <p class="src">10/26 2교시 1:50:58–1:52</p>
+  </div></details>
+
+  <details><summary><span class="no">60</span><span class="t">that의 종류 5 · what on earth</span><span class="cat">that</span></summary><div class="body">
+    <p>접속사 that (명사절, 완전) vs 관계대명사 that (형용사절, 불완전) → 완전 / 불완전으로 구분 · 문법 문제로 나옴</p>
+    <p>what on earth = 의문사 강조 "가끔 나와"</p>
+    <p class="src">9/23 4교시 0:35:27 · 1교시 0:26:01</p>
+  </div></details>
+
+  <details><summary><span class="no">61</span><span class="t">⭐ 구문 표시 규칙 — 2월까지 귀찮아도 무조건</span><span class="cat">표기</span></summary><div class="body">
+    <p>[전 + N] · &lt;준V&gt; · (a절) ①–④ · (n절) ①–⑤ · 주절 / 부사절 · 수식어 취소선</p>
+    <p>괄호 열고 닫는 중간 과정 건너뛰지 말 것 — 복잡해지면 절에서 많이 틀림 · 초점은 내용 (I've heard that ~ → "I부터 that까지 날려")</p>
+    <p class="src">9/23 3교시 0:48:30 · 10/21 1:00 · 10/28 2교시 0:00:21 · 0:20:50</p>
+  </div></details>
+
+  <details><summary><span class="no">62</span><span class="t">⭐ it ~ to V: 가주어 vs 가리키는 대상 있는 it</span><span class="cat">구문</span></summary><div class="body">
+    <p>it이 가리키는 대상이 맥락에 있나 → 없으면 가주어 우선 · "강사들끼리도 논쟁한 문제라 헷갈려도 괜찮다"</p>
+    <p class="src">10/28 2교시 0:43:10–0:45:15</p>
+  </div></details>
+
+  <details><summary><span class="no">63</span><span class="t">부사절은 "진짜 쉽다" — 접속사로 끊기</span><span class="cat">부사절</span></summary><div class="body">
+    <p>접속사 (as · because · before · after · if) 기준으로 끊고, 앞에 오면 콤마 기준 · 콤마 없으면 N V 반복으로 절 찾기 · 부사절 먼저 해석</p>
+    <p>부사절 종류 표 · not until은 "다 보면 종강 못 해"로 생략 → 이진희 12/08 수업이 메워 줌 (<a class="go" href="uj.html#d1208">필기노트</a>)</p>
+    <p class="src">10/28 3교시 0:00:42–0:02:45 · 9/23 1교시 0:27:49</p>
+  </div></details>
+</section>
+
+<section class="day" id="p15">
+  <h2>비교구문 <small>문법 98–102 · 구문 60–64 · 10/14 · 10/28</small> <a class="go" href="u17.html">→ 한 장</a></h2>
+
+  <details><summary><span class="no">64</span><span class="t">⭐ 두 번째 as · than 이하는 싹 치우고 읽기</span><span class="cat">구문</span></summary><div class="body">
+    <p class="ex">I have many books / as you have <span class="ko">주절부터 잡고 다시 붙이기</span></p>
+    <p>비교구문은 "거의 다 생략(날림)" · 남길 건 정도(형 / 부)만</p>
+    <p class="src">10/14 2교시 0:36:18 · 10/28 1교시 0:11:27 · 2교시 0:52:32</p>
+  </div></details>
+
+  <details><summary><span class="no">65</span><span class="t">⭐ 비교 대상은 항상 대조 → 논리 빈칸</span><span class="cat">독해</span></summary><div class="body">
+    <p>글쓴이가 극명한 두 대상을 고르니까 · 빈칸은 형용사 자리</p>
+    <p class="src">10/28 1교시 0:17:14–0:21:15</p>
+  </div></details>
+
+  <details><summary><span class="no">66</span><span class="t">⭐ 어순 · 형태 출제 4</span><span class="cat">출제</span></summary><div class="body">
+    <p class="ex">as <b>good a player</b> as ~ <span class="ko">as + 형 + 관사 + 명 + as · 앞 as 있으면 뒤 as 필수</span></p>
+    <p class="ex"><b>The more</b> you read, <b>the more</b> you learn. <span class="ko">세종 · 아주 출제</span></p>
+    <p class="ex">He is <b>the taller of the two</b>. <span class="ko">of the two를 앞으로 빼고 긴 S V로 내면 "보통 틀린다"</span></p>
+    <p class="ex"><b>Few</b> things are as precious as time. <span class="ko">no other보다 few / little 부정주어가 더 많이 나옴</span></p>
+    <p>any other + 단수 / all the other + 복수 · 배수 위치는 옛날에 많이 · 교재 p98 twice → three times (슬라이드)</p>
+    <p class="src">10/28 1교시 0:16:28–0:49:39</p>
+  </div></details>
+</section>
+
+<section class="day" id="p16">
+  <h2>공부법 · 문제 풀이 원칙 <small>전 기간</small></h2>
+
+  <details><summary><span class="no">67</span><span class="t">⭐ 문법 문제는 보기(출제 의도)부터 · 해석 금지</span><span class="cat">풀이</span></summary><div class="body">
+    <p>예: 수 + 태 문제 → 주어 단수로 2개 소거 → 뒤 p.p.로 정답 · 답 근거 문장만 정확히 · "영수통합 15분"</p>
+    <p class="src">10/28 3교시 0:17:26 · 10/12 2교시 0:43:45 · 10/14 1교시 0:29:55</p>
+  </div></details>
+
+  <details><summary><span class="no">68</span><span class="t">⭐ 오류 찾기 = 밑줄부터 "왜 이렇게 생겼지?"</span><span class="cat">풀이</span></summary><div class="body">
+    <p>밑줄을 먼저 보고 다른 부분과 대조 (가정법 시제 등) · 시제가 안 맞으면 밑줄 없는 동사로 시제 확인 · 해석은 최후 수단</p>
+    <p class="src">10/28 3교시 0:25:07 · 0:32:01 · 9/7 2교시 0:09:35</p>
+  </div></details>
+
+  <details><summary><span class="no">69</span><span class="t">30%만 이해 → 반복으로 80–90% · 도식화</span><span class="cat">공부법</span></summary><div class="body">
+    <p>노트 옮겨 쓰기 대신 도식화 → 백지로 그려지면 내 것 · 출제자 시각으로 보면 공부 폭이 좁아짐 · "나온다"고 한 건 노트 옆에 표시</p>
+    <p>모르면 그 자리에서 질문 (영상 다시 봐도 같은 데서 막힘) · 문법은 빨리, 시간은 독해에 · 편입은 독해로 간다</p>
+    <p class="src">9/7 1교시 0:38–0:39 · 9/28 1교시 0:51:04 · 10/28 2교시 0:28 · 0:47</p>
+  </div></details>
+</section>
+
+<footer>⭐ = 강사가 "나온다 · 중요 · 출제"라고 직접 말한 것. 시각 = 영상 시각. 근거 = 교시별 튜터 보고서 39개 (자막 · 칠판 · 교재 대조). 초록 글씨 = 이진희 쪽 정리.</footer>
+</main>
+<script>
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+</script>
+<script src="find.js"></script>
+</body>
+</html>

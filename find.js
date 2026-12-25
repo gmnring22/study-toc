@@ -1,0 +1,81 @@
+/* 한 장 목차 검색 — 목차(index)와 각 장이 같이 쓰는 파일.
+   #q=<칸 › (소제목) › 줄> : 글자로 그 줄을 찾아감(구문 예문 페이지의 버튼). 줄이 늘어도 글자만 같으면 맞게 감.
+   units(doc): 검색 단위(줄)를 문서 순서대로. 링크 #s-<번호>는 이 순서의 번호라서, 두 쪽이 같은 함수를 써야 함. */
+(function(){
+  var SEL='.frame .fh,.frame h3,.frame li,.frame tr,.frame p,.band .r,.board li,.board tr,.signals li';
+  function units(doc){
+    var m=doc.querySelector('main')||doc.body, a;
+    if(m.querySelector('.frame')) a=m.querySelectorAll(SEL);
+    else a=m.querySelectorAll('details').length&&!m.querySelector('article')?m.querySelectorAll('details'):m.querySelectorAll('article');
+    return [].filter.call(a,function(e){return !e.classList.contains('vexrow')&&!(e.closest&&e.closest('.vexrow,.vex'));});
+  }
+  /* 글자로 줄 찾기: path = [칸, (소제목…), 줄]. 못 찾으면 칸, 그것도 없으면 null. */
+  function locate(doc, units, path){
+    var N=function(s){return (s||'').replace(/[\s▸▾]+/g,'').toLowerCase();};
+    var T=function(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('.h,.tg,.fold'),function(x){x.remove();});return N(c.textContent);};
+    var own=function(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('.h,.tg,.fold,li,tr,ul,ol,table'),function(x){x.remove();});return N(c.textContent);};
+    if(!path.length) return null;
+    var frames=[].slice.call(doc.querySelectorAll('.frame')), k=N(path[0]), fr=null;
+    frames.forEach(function(f){var n=f.querySelector('.name');if(!fr&&n&&N(n.textContent)===k)fr=f;});
+    if(!fr) frames.forEach(function(f){var n=f.querySelector('.name');if(!fr&&n&&(N(n.textContent).indexOf(k)===0||k.indexOf(N(n.textContent))===0))fr=f;});
+    if(path.length===1) return fr?{el:fr.querySelector('.fh')||fr,how:'칸'}:null;
+    var pool=units.filter(function(e){return fr?fr.contains(e):true;});
+    var mids=path.slice(1,-1).map(N), L=N(path[path.length-1]);
+    // 소제목 구역: h3가 나오면 그 뒤 줄들은 그 소제목 아래
+    var cur='', sec=pool.map(function(e){ if(e.tagName==='H3') cur=own(e); if(e.classList&&e.classList.contains('fh')) cur=''; return cur; });
+    var best=null,bs=0;
+    var V=function(e,drop){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll(drop),function(x){x.remove();});return N(c.textContent);};
+    pool.forEach(function(e,i){
+      var s=0;
+      [T(e),own(e),V(e,'.h,.tg,.fold,small'),V(e,'.h,.tg,.fold,small,li,tr,ul,ol,table,.ex,.note')].forEach(function(o){
+        var x=0; if(o===L) x=100; else if(o.indexOf(L)===0) x=80; else if(L.length>=4&&o.indexOf(L)>=0) x=55; else if(o.length>=6&&L.indexOf(o)===0) x=40;
+        if(x>s) s=x; });
+      if(!s) return;
+      if(mids.length){ var m=mids[mids.length-1]; if(sec[i]&&(sec[i]===m||sec[i].indexOf(m)===0||m.indexOf(sec[i])===0)) s+=15; else if(e.tagName==='H3'&&(o===m)) s+=5; }
+      if(e.tagName==='LI'||e.tagName==='TR') s+=3;
+      if(s>bs){bs=s;best=e;}
+    });
+    if(best) return {el:best,how:bs>=95?'줄':bs>=75?'줄(앞부분)':'줄(일부)',score:bs};
+    if(mids.length){ var h=null; pool.forEach(function(e){ if(!h&&e.tagName==='H3'&&(own(e)===mids[mids.length-1]||own(e).indexOf(mids[mids.length-1])===0)) h=e; }); if(h) return {el:h,how:'소제목'}; }
+    return fr?{el:fr.querySelector('.fh')||fr,how:'칸'}:null;
+  }
+  window.FIND={units:units,locate:locate};
+  function go(){
+    var h=/^#s-(\d+)$/.exec(location.hash), q=/^#q=(.+)$/.exec(location.hash), el=null;
+    if(h) el=units(document)[+h[1]];
+    else if(q){ var p=q[1]; try{p=decodeURIComponent(p);}catch(e){} var r=locate(document,units(document),p.split(' \u203a ')); el=r&&r.el; }
+    if(!el) return;
+    for(var d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) d.open=true;
+    if(el.classList.contains('fx')) el.classList.add('open');
+    el.style.outline='3px solid #f59e0b'; el.style.outlineOffset='3px'; el.style.background='rgba(245,158,11,.14)';
+    setTimeout(function(){el.scrollIntoView({block:'center'});},80);
+    setTimeout(function(){el.style.outline=el.style.outlineOffset=el.style.background='';},5000);
+  }
+  /* 이 탭에서 목차 안을 돌아다닌 길을 적어 둠(sessionStorage). 앞에 본 쪽이 있으면 true. */
+  var seen=(function(){
+    try{
+      var K='hj-nav', s=JSON.parse(sessionStorage.getItem(K)||'null'), here=location.pathname.split('/').pop()||'index.html';
+      var t=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type;
+      if(!s||!s.st||history.length<s.base) s={base:history.length,st:[]};
+      var i=s.st.lastIndexOf(here), top=s.st[s.st.length-1];
+      if(t==='back_forward'&&i>=0) s.st.length=i+1; else if(top!==here) s.st.push(here);
+      sessionStorage.setItem(K,JSON.stringify(s));
+      return s.st.length>1;
+    }catch(e){ return history.length>1; }
+  })();
+  /* 화면 아래에 떠 있는 뒤로 버튼: 앞에 본 쪽이 있으면 방금 보던 곳으로, 처음 연 쪽이면 목차로. (목차 자신에는 없음) */
+  function backBtn(){
+    if(document.getElementById('findbox')||document.getElementById('fbk')) return;
+    var same=seen;
+    var a=document.createElement('a'); a.id='fbk'; a.href='index.html'; a.textContent=same?'\u2190 뒤로':'\u2190 목차';
+    a.setAttribute('aria-label',same?'방금 보던 곳으로 돌아가기':'목차로 가기');
+    a.style.cssText='position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;font:600 14px/1 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--mute,#647083);background:var(--chip,#eef2f7);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:11px 15px;text-decoration:none;opacity:.88;box-shadow:0 1px 4px rgba(0,0,0,.08)';
+    if(same) a.addEventListener('click',function(e){e.preventDefault();history.back();});
+    document.body.appendChild(a);
+    var st=document.createElement('style'); st.textContent='@media print{#fbk{display:none}}'; document.head.appendChild(st);
+  }
+  if(document.body) backBtn(); else addEventListener('DOMContentLoaded',backBtn);
+  if(document.getElementById('findbox')) return;
+  addEventListener('hashchange',go);
+  if(document.readyState==='complete') go(); else addEventListener('load',go);
+})();

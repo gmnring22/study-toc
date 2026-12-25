@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동명사 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+
+:root{}
+.ex.note{font-style:normal;color:var(--mute)}
+.ex.note b{color:var(--ink)}
+.lad{display:grid;gap:4px}
+.blank.vx:not(.hid){cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
+.blank.vx.on{background:color-mix(in srgb,var(--line) 22%,transparent);border-radius:4px}
+.vex{display:block;margin:5px 0 2px;padding:5px 9px;border-left:2px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400}
+.vexrow td{color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400;padding:5px 9px;border-left:2px solid var(--line)}
+.vex .vw,.vexrow .vw{font-weight:600}
+.vex .ve,.vexrow .ve{display:block;font-style:italic}
+.vex .vk,.vexrow .vk{display:block;font-size:12px}
+.board .vex,.board .vexrow td{color:var(--chalk-dim);border-left-color:var(--chalk-dim);font-family:var(--f-body)}
+.board .vex .vw,.board .vexrow .vw{color:#fff}
+.board .blank.vx:not(.hid){text-decoration-color:var(--chalk-dim)}
+.board .blank.vx.on{background:rgba(255,255,255,.12)}
+.board .vexrow td{white-space:normal}
+.board .vex{font-size:13px;line-height:1.55;margin:0}
+button.mo{font:inherit;font-size:11.5px;font-weight:500;color:var(--mute);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:4px;cursor:pointer;vertical-align:2px;line-height:1.6}
+button.mo.on{background:color-mix(in srgb,var(--line) 22%,transparent)}
+h3 button.mo{font-family:var(--f-body)}
+.more{display:block;margin:6px 0 4px;padding:6px 10px;border-left:2px solid var(--line);color:var(--mute);font-size:12.8px;line-height:1.6;font-weight:400;font-family:var(--f-body)}
+.more[hidden]{display:none}
+.more b{color:var(--ink);font-weight:600}
+.more .me{display:block;margin:4px 0;font-style:italic}
+.board tr.sub.folded{display:none}
+.board button.fold{font:inherit;font-size:13px;color:var(--chalk-dim);background:transparent;border:1px solid var(--chalk-dim);border-radius:6px;padding:0 6px;margin-left:6px;cursor:pointer;line-height:1.4;vertical-align:2px}
+.frame li.fx>.ex,.frame tr.fx .ex{display:none}
+.frame li.fx.open>.ex,.frame tr.fx.open .ex{display:block}
+.frame h3.fx.open+p.ex.note{display:block}
+.frame li.fx,.frame tr.fx,.frame h3.fx{cursor:pointer}
+.frame .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.frame .open>.tg,.frame tr.open .tg,.frame h3.open .tg{transform:rotate(90deg)}
+#page.hide-ex .frame li.fx.open>.ex,#page.hide-ex .frame tr.fx.open .ex,#page.hide-ex .frame h3.fx.open+p.ex.note{display:none}
+.frame .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px;font-style:normal}
+.frame .note b{color:var(--ink)}
+.frame p.note{margin:0 0 6px}
+.frame li.fx>.note,.frame h3.fx+p.note{display:none}
+.frame li.fx.open>.note{display:block}
+.frame h3.fx.open+p.note{display:block}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 28–33 · 구문 31–33 · 9/28–9/30 강사 설명 반영</div>
+    <h1>동명사 한 장</h1>
+    <p class="rule">Ving가 명사 자리에 있으면 동명사. 동사 성질(의미상 주어·목적어·시제·태)은 그대로 갖고 있다. <small>강사 설명 요약 · 9/28 3교시</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (시험용)</span>
+      <span class="st"><b>1</b>Ving 한눈에</span>
+      <span class="st"><b>2</b>명사 자리 4</span>
+      <span class="st"><b>3</b>to V vs Ving</span>
+      <span class="st"><b>4</b>의미상 주어 · 시제 · 태</span>
+      <span class="st"><b>5</b>특이점 · 해석</span>
+      <span class="st"><b>6</b>관용표현</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">강사 칠판 9/28 3교시 · 9/30 2교시 그대로 · 이것만 손으로 쓸 수 있으면 통과</span></div>
+    <div class="tbl"><table class="bt">
+      <tr class="axis"><td></td><td>자리</td><td>여기에 오는 것</td></tr>
+      <tr><td><i class="br">명사 자리</i></td><td>S</td><td>&lt;Ving&gt; + V <i class="k">단수</i> · A and B면 <i class="k">복수</i></td></tr>
+      <tr><td></td><td>O</td><td>타V + Ving = <i class="k">과거성 · 사실</i> │ to V = <i class="k">미래성 · 의지</i></td></tr>
+      <tr><td></td><td>전 O</td><td>[전 + &lt;Ving&gt;] ○ · [전 + &lt;to V&gt;] <i class="k">✕</i></td></tr>
+      <tr><td></td><td>C</td><td>2V + Ving = 주어와 <i class="k">동격</i></td></tr>
+      <tr class="sub"><td></td><td colspan="2">↘ 해석 : <i class="k">~하는 것</i> (은 · 을 · 이다) · 의S 있으면 <i class="k">N이 ~하는 것</i></td></tr>
+      <tr class="axis"><td></td><td colspan="2">준V의 성질 ① 의S ② O/C ③ ad의 수식 ④ 시제/태</td></tr>
+      <tr><td><i class="br">의미상 S</i></td><td>생략</td><td>① <i class="k">일반S</i> ② <i class="k">문장의 S</i> ③ <i class="k">문장의 O</i> (S 3V O 전 Ving)</td></tr>
+      <tr><td></td><td>표기</td><td><i class="k">소유격</i> ('s) │ <i class="k">목적격</i> (N of N형 명사)</td></tr>
+      <tr id="j-tae"><td><i class="br">시제 · 태</i></td><td colspan="2">같은 때 &lt;Ving&gt; │ 이전 &lt;<i class="k">having p.p.</i>&gt; │ 수동 &lt;<i class="k">being p.p.</i>&gt;</td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* Ving 한눈에 : be + Ving · N 꾸밈 = <i class="k">분사</i> │ 명사 자리 = <i class="k">동명사</i></li>
+      <li>* to V 의S = <i class="k">5형식</i> 주술 (allowed me to go) │ Ving 의S = <i class="k">3형식 O</i> (prevented the plants from polluting)</li>
+      <li>* 관사 + Ving = 명사화 → 목적어 바로 ✕ · the measure of ~ → <i class="k">measuring</i> ~</li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li>It is helpful talking ~ → <i class="k">to talk</i> · 앞에 for ~ 있으면 100% to V <small>— 9/30 3교시</small></li>
+        <li>try Ving <i class="k">시도</i> / try to V <i class="k">노력</i> <small>— 9/28</small></li>
+        <li id="j-deny">deny(과거성) + <i class="k">Ving</i> vs refuse(미래성) + <i class="k">to V</i> <small>— 10/28 3교시</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="핵심 원리">
+    <h3>핵심 원리 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 28 · 강사 설명</small></h3>
+    <span class="r"><b>①</b> Ving는 <i class="k">자리</i>로 가른다 — 명사 자리면 동명사</span>
+    <span class="r"><b>②</b> 동명사 = <i class="k">과거 · 사실</i> / 부정사 = <i class="k">미래 · 의지</i></span>
+    <span class="r"><b>③</b> 전치사 뒤엔 <i class="k">Ving</i>만 (to V ✕)</span>
+    <span class="r"><b>④</b> 동사 통암기 ✕ → 성향으로 <i class="k">범위 좁히기</i></span>
+  </section>
+  <div class="root-pill">동명사</div>
+<section id="m01" class="frame" style="--c:var(--c-root)" aria-label="Ving 한눈에"><div class="fh"><span class="name"><i class="br">Ving</i> 한눈에</span><span class="gist">9/28 3교시 · 생김새가 같아서 같이 정리 — 자리로 가른다</span></div><div class="tbl"><table class="big"><tr><th>자리</th><th>이름</th><th>예문</th></tr><tr><td>be + Ving (동사 자리)</td><td>현재<i class="k">분사</i> · 진행</td><td><span class="ex">I <b>was writing</b> a letter.</span><span class="note">be = 기능 조동사 + 현재분사</span></td></tr><tr><td>명사 앞뒤에서 꾸밈</td><td>현재<i class="k">분사</i> · 형용사</td><td><span class="ex">a <b>sleeping</b> baby</span></td></tr><tr><td>S · O · C · 전O (명사 자리)</td><td><i class="k">동명사</i></td><td><span class="ex">I like <b>writing</b> letters.</span></td></tr><tr><td>동사 성질을 다 잃음</td><td>분사형 형용사</td><td><span class="ex">a <b>challenging</b> task · a <b>taxing</b> job · <b>exciting</b></span><span class="note">taxing = 힘든 (중세 소작농이 내던 세금 tax에서) — 9/28</span></td></tr></table></div><div class="card"><ul><li>준V의 성질 4 : ① <i class="k">의미상 주어</i> ② O / C ③ 부사 수식 ④ <i class="k">시제 · 태</i><span class="ex">&lt;Being a parent&gt; is hard. (being 뒤 보어) / &lt;Sleeping well&gt; matters. (부사 수식)</span><span class="note">to V 틀(for 의S · to have p.p. · to be p.p.)을 ing로 바꾸면 동명사 — 9/28 18:44. 부정사 = 명 · 형 · 부, 동명사 = <b>오로지 명사</b>.</span></li></ul></div></section>
+<section id="m02" class="frame" style="--c:var(--c-past)" aria-label="명사 자리 4"><div class="fh"><span class="name">명사 자리 <i class="br">4</i></span><span class="gist">문법 29–30 · S · O · 전O · C</span></div><div class="card"><h3>주어 <small>~하는 것은 · 단수</small></h3><p class="note">동명사 주어 = <b>단수</b>. 단 A and B 두 개면 <b>복수</b> — 9/30 (08 require). 부정사처럼 가주어로 뒤로 보내는 일은 드묾.</p><ul><li><i class="k">Ving</i> + V(단수)<i class="gi" role="img" aria-label="중요"></i><span class="ex"><b>Taking pictures</b> is very exciting. / <b>Sleeping</b> is necessary to us.</span></li><li>A and B → <i class="k">복수</i><span class="ex"><b>Reading and writing</b> require practice.</span></li><li>It is ~ Ving → <i class="k">to V</i>로<span class="ex">It is helpful talking about it. → It is helpful <b>to talk</b> about it.</span><span class="note">동명사 가주어 구문은 드물고 책마다 설명이 다름. 문법 문제로 나오면 to V로 바꾸는 게 포인트, 앞에 <b>for ~</b>(의미상 주어)가 있으면 <b>100% to V</b> — 9/30 3교시</span></li></ul></div><div class="card"><h3>목적어 <small>타V + Ving · 과거성 · 사실</small></h3><p class="note">모든 타동사가 Ving를 받는 건 아님. 교재 4묶음 — 동사를 누르면 예문. 통암기보다 <b>과거지향 · 사실 · 부정적 감정</b>이면 Ving로 범위 좁히기 (강사 9/28).</p><ul><li>제안 · 고려 : <i class="k" data-ex="제안하다|She suggested going for a walk.|그녀는 산책하러 가자고 제안했다.">suggest</i> · <i class="k" data-ex="추천하다|I recommend reading this book.|이 책 읽는 걸 추천해.">recommend</i> · <i class="k" data-ex="고려하다|He is considering moving abroad.|그는 해외 이주를 고려 중이다.">consider</i></li><li>중지 · 연기 : <i class="k" data-ex="끝내다|I finished writing the report.|나는 보고서 쓰기를 끝냈다.">finish</i> · <i class="k" data-ex="그만두다|He quit smoking last year.|그는 작년에 담배를 끊었다.">quit</i> · <i class="k" data-ex="포기하다|You shouldn&amp;#x27;t give up following your dreams.|꿈을 좇는 걸 포기하면 안 돼.">give up</i> · <i class="k" data-ex="연기하다|They postponed holding the meeting.|그들은 회의 개최를 연기했다.">postpone</i></li><li>부정적 의미 : <i class="k" data-ex="싫어하다|I dislike waiting in line.|줄 서서 기다리는 게 싫다.">dislike</i> · <i class="k" data-ex="부인하다|He denied stealing the money.|그는 돈을 훔친 걸 부인했다.">deny</i> · <i class="k" data-ex="꺼리다|I don&amp;#x27;t mind writing my report this evening.|오늘 저녁에 보고서 쓰는 거 괜찮아.">mind</i> · <i class="k" data-ex="피하다|She avoided answering the question.|그녀는 질문에 답하는 걸 피했다.">avoid</i> · <i class="k" data-ex="위험을 무릅쓰다|He risked losing everything.|그는 전부 잃을 위험을 무릅썼다.">risk</i><span class="note">mind = 강한 감정이라 Ving. "꺼린다"로만 외우지 말고 맥락대로 — 9/30</span></li><li>기타 : <i class="k" data-ex="즐기다|He enjoys fishing in the lake.|그는 호수에서 낚시를 즐긴다.">enjoy</i> · <i class="k" data-ex="상상하다|Imagine living on the moon.|달에 사는 걸 상상해 봐.">imagine</i> · <i class="k" data-ex="허용하다|They don&amp;#x27;t allow smoking here.|여기선 흡연을 허용하지 않는다.">allow</i> · <i class="k" data-ex="계속하다|She kept talking.|그녀는 계속 말했다.">keep</i><span class="note">allow는 사람 O가 있으면 5형식 allow O to V (allowed me to go).</span></li></ul></div><div class="card"><h3>전치사의 목적어 · 보어 <small>[전 + Ving] ○ · 보어 = 동격</small></h3><ul><li>[전 + <i class="k">Ving</i>] ○ · [전 + to V] ✕<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">I am very fond <b>of listening</b> to her music. / He left <b>without saying</b> anything.</span><span class="note">동명사와 부정사의 가장 큰 차이 = 동명사는 전치사 뒤에 올 수 있음 — 9/28 24:10</span></li><li>전치사인 줄 모르면 놓치는 것 : besides · far from · close to · instead of<i class="gi" role="img" aria-label="중요"></i><span class="ex"><b>Besides being</b> cheap, it is light. (to be ✕)<span style="font-style:normal;opacity:.78"> → 싼 데다 가볍다</span><br>He is <b>far from being</b> lazy. (be ✕)<span style="font-style:normal;opacity:.78"> → 전혀 게으르지 않다</span></span></li><li>2V + Ving = 주어와 <i class="k">동격</i><span class="ex">Her job is <b>selling</b> flowers. (그녀의 일 = 꽃 파는 것) / The key to getting good grades is <b>reviewing</b> every day.</span><span class="note">⭐ 이 보어 자리가 빈칸으로 나와서 동격 관계로 푸는 문제가 가끔 있음 — 9/28 42:38</span></li></ul></div></section>
+<section id="m03" class="frame" style="--c:var(--c-fut)" aria-label="to V vs Ving"><div class="fh"><span class="name">목적어 <i class="br">to V vs Ving</i></span><span class="gist">9/28 판서 표 · 세종 · 단대 정도만 출제 · 줄을 누르면 예문</span></div><div class="card"><h3>큰 기준<i class="gi" role="img" aria-label="중요"></i> <small>to V = 미래 지향 · Ving = 과거 지향</small></h3><p class="note">처음 보는 동사도 방향으로 범위를 좁히기 — 강사 9/28 "과거지향 · 사실 · 부정적 감정이면 Ving" 기준을 정리. 동사를 누르면 예문.</p><ul><li>to V = <i class="k">미래 지향</i> (의지 · 계획 · 희망) <small>아직 안 한 일</small><span class="ex">She <b>decided to study</b> abroad. — 유학하기로 결심했다 (아직 안 감)</span></li><li>의지 : <i class="k" data-ex="결심하다|She decided to study abroad.|그녀는 유학하기로 결심했다.">decide</i> · <i class="k" data-ex="거절하다|He refused to sign the contract.|그는 계약서 서명을 거부했다.">refuse</i> · <i class="k" data-ex="약속하다|He promised to call me tonight.|그는 오늘 밤 전화하겠다고 약속했다.">promise</i></li><li>계획 : <i class="k" data-ex="계획하다|We plan to leave at six.|우리는 6시에 떠날 계획이다.">plan</i> · <i class="k" data-ex="의도하다|I intend to finish it by Friday.|금요일까지 끝낼 생각이다.">intend</i> · <i class="k" data-ex="준비하다 · 정하다|They arranged to meet at the station.|그들은 역에서 만나기로 했다.">arrange</i></li><li>희망 : <i class="k" data-ex="원하다|I want to travel alone.|혼자 여행하고 싶다.">want</i> · <i class="k" data-ex="바라다|I hope to see you soon.|곧 보길 바라.">hope</i> · <i class="k" data-ex="바라다|She wishes to speak to the manager.|그녀는 매니저와 이야기하길 원한다.">wish</i> · <i class="k" data-ex="기대하다|We expect to win the game.|우리는 그 경기를 이길 거라 기대한다.">expect</i></li><li>Ving = <i class="k">과거 지향</i> (사실 · 선호 · 강한 감정) <small>이미 했거나 실제로 하는 일</small><span class="ex">He <b>admitted lying</b> to me. — 거짓말한 걸 인정했다 (이미 함)</span></li><li>사실 : <i class="k" data-ex="인정하다|He admitted lying to me.|그는 나에게 거짓말한 걸 인정했다.">admit</i> · <i class="k" data-ex="부인하다|She denied breaking the vase.|그녀는 꽃병을 깬 걸 부인했다.">deny</i> · <i class="k" data-ex="끝내다|I finished cleaning my room.|방 청소를 끝냈다.">finish</i></li><li>선호 : <i class="k" data-ex="즐기다|He enjoys cooking for friends.|그는 친구들에게 요리해 주는 걸 즐긴다.">enjoy</i> · <i class="k" data-ex="싫어하다|I dislike getting up early.|일찍 일어나는 게 싫다.">dislike</i> · <i class="k" data-ex="꺼리다|Do you mind opening the window?|창문 좀 열어 줄래요? (여는 거 꺼리세요?)">mind</i></li><li>강한 감정 : <i class="k" data-ex="못 참다|I can&#x27;t stand waiting in line.|줄 서서 기다리는 걸 못 참겠다.">can&#x27;t stand</i> · <i class="k" data-ex="분개하다|She resented being treated like a child.|그녀는 아이 취급받는 데 분개했다.">resent</i> · <i class="k" data-ex="몹시 싫어하다|He detests talking on the phone.|그는 통화하는 걸 몹시 싫어한다.">detest</i><span class="note">⭐ 튜터 : 기준 밖 = like · love · hate (선호인데 둘 다 ○) · stop · mean (뜻이 갈림) → 아래 표로 따로 외우기</span></li></ul></div><div class="tbl"><table class="big"><tr><th>동사</th><th>+ Ving (과거성 · 사실)</th><th>+ to V (미래성 · 의지)</th></tr><tr><td>remember / forget<i class="gi" role="img" aria-label="중요"></i></td><td><i class="k">(과거에) ~한 것</i><span class="ex">I remember <b>attending</b> the conference.</span></td><td>(앞으로) ~할 것<span class="ex">I remember <b>to attend</b> the conference.</span></td></tr><tr><td>regret</td><td>~한 것을 후회<span class="ex">I regret <b>saying</b> so.</span></td><td>~하게 되어 유감<span class="ex">I regret <b>to say</b> so.</span></td></tr><tr><td>stop</td><td>~하던 것을 멈춤 (목적어)<span class="ex">He stopped <b>smoking</b>.</span></td><td>~하려고 멈춤 (<i class="k">부사적 목적</i>)<span class="ex">He stopped <b>to smoke</b>.</span></td></tr><tr><td>mean</td><td>~라는 의미이다 (사실)<span class="ex">Missing the bus <b>means being</b> late.</span></td><td>~할 작정이다 (의지)<span class="ex">I <b>meant to call</b> you.</span></td></tr><tr><td>try</td><td><i class="k">시도</i>로 해 보다<span class="ex"><b>Try pressing</b> the button.</span></td><td>~하려고 <i class="k">노력</i>하다<span class="ex">I <b>tried to open</b> the door.</span></td></tr></table></div><div class="card"><ul><li>둘 다 · 뜻 같음 : 시작 · 계속 · 좋고 싫음 (begin · start · continue · like · love · hate)<span class="ex">It began <b>raining</b>. = It began <b>to rain</b>.</span><span class="note">단 would가 붙으면 to V만 — would like <b>to</b> V (9/28 69:04)</span></li><li>Ving만 <i class="k">deny</i> (과거성) ↔ to V만 <i class="k">refuse</i> (미래성)<span class="ex">He denied <b>taking</b> it. / He refused <b>to take</b> it.</span><span class="note">10/28 3교시 — 뜻이 비슷해도 방향이 반대</span></li></ul></div></section>
+<div class="sheet2"><section id="m04" class="frame" style="--c:var(--c-mix)" aria-label="의미상 주어"><div class="fh"><span class="name"><i class="br">의미상</i> 주어</span><span class="gist">9/30 판서 트리 · to V와 기준이 다르다</span></div><div class="card"><h3>알 수 있다 → 생략 <small>부정사와 같은 3경우</small></h3><ul><li>① <i class="k">일반 주어</i><span class="ex"><b>Smoking</b> cigarettes is bad for you.</span></li><li>② <i class="k">문장의 S</i><span class="ex">He succeeded in <b>passing</b> the exam. / He was punished for <b>stealing</b> her purse.</span></li><li>③ <i class="k">문장의 O</i> — S 3V O 전 Ving<span class="ex">I blamed <b>him</b> for <b>breaking</b> my car.</span><span class="note">O와 Ving가 주어–동사 관계</span></li></ul></div><div class="card"><h3>알 수 없다 · 강조 → 표기 <small>소유격 vs 목적격</small></h3><p class="note">기준 = <b>'s</b>를 붙일 수 있나, N of N로 써야 하는 명사인가 — 9/30 21:57</p><ul><li><i class="k">소유격</i> ('s 가능)<i class="gi" role="img" aria-label="중요"></i><span class="ex">He is sure of <b>her</b> passing the exam. / I'm proud of <b>Tom's</b> winning.</span></li><li><i class="k">목적격</i> (some · any · all of them · 무생물)<span class="ex">He hated <b>his room</b> being searched by his brother.</span><span class="note">some's ✕ · any's ✕ · table's ✕. 고유명사는 구어체에서 목적격도 많이 씀 — 9/28 60:00</span></li><li>to V : 5형식 주술 ↔ Ving : <i class="k">3형식 O</i><span class="ex">My parents allowed <b>me</b> to go. / The policy prevented <b>the plants</b> from polluting the water.</span><span class="note">9/30 22:13 "다르다". 이미 아는 사이면 표기 안 함</span></li></ul></div></section><section id="m05" class="frame" style="--c:var(--c-time)" aria-label="시제 · 태"><div class="fh"><span class="name"><i class="br">시제 · 태</i></span><span class="gist">본V 기준 · 9/28 43:36</span></div><div class="card"><ul><li>같은 때 = <i class="k">Ving</i><span class="ex">They admitted not <b>improving</b> the sales. = that they didn't improve</span><span class="note">부정 = not + Ving</span></li><li>미래 뉘앙스도 Ving<span class="ex">He is sure of her <b>passing</b> the exam. = that she <b>will pass</b></span><span class="note">아직 결과가 안 나온 시험 — 9/28 46:49</span></li><li>더 앞 = <i class="k">having p.p.</i><i class="gi" role="img" aria-label="중요"></i><span class="ex">He is sure of her <b>having passed</b>. = that she passed<br>He was sure of her having passed. = that she <b>had passed</b></span></li><li>수동 = <i class="k">being p.p.</i><i class="gi" role="img" aria-label="중요"></i><span class="ex">I don't like <b>being treated</b> like a child.</span></li><li>앞 + 수동 = having been p.p.<span class="ex">He complained of <b>having been insulted</b>.</span><span class="note">complain한 때보다 모욕당한 때가 앞</span></li></ul></div></section></div>
+<div class="sheet2"><section id="m06" class="frame" style="--c:var(--c-idiom)" aria-label="특이점"><div class="fh"><span class="name">명사 같은 <i class="br">특이점</i></span><span class="gist">문법 32 · 9/28 64:00</span></div><div class="card"><ul><li>-s · 's도 붙음<span class="ex">Their <b>comings and goings</b> were frequent. / for reading's sake</span><span class="note">문제엔 안 나옴 — 어색하다고만 여기지 말 것</span></li><li>관사 + Ving = 완전 명사화 → 목적어 바로 ✕ · <i class="k">of</i><i class="gi" role="img" aria-label="중요"></i><span class="ex"><b>The singing of</b> carols … / the measure of → <b>measuring</b> + 명사 · measurement</span><span class="note">⭐ 중앙대 24 12번 (강사 기억) — 시험에선 틀린 곳 마킹만</span></li><li>뒤에 <i class="k">목적어</i>가 바로 오면 명사 ✕ → Ving<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">We succeeded in <b>reduction</b> costs. ✕ → <b>reducing</b> costs<span style="font-style:normal;opacity:.78"> → 비용을 줄이는 데</span><br>명사를 쓰려면 of : the reduction <b>of</b> costs</span><span class="note">동명사는 동사라서 목적어를 바로 받고, 명사는 못 받음.</span></li><li>형용사 + Ving → <i class="k">부사처럼</i> 해석<span class="ex"><b>Loud talking</b> is not allowed. = 크게 떠드는 것</span></li></ul></div></section><section id="m07" class="frame" style="--c:var(--c-modal)" aria-label="해석"><div class="fh"><span class="name"><i class="br">해석</i> 순서</span><span class="gist">구문 32 · 9/30</span></div><div class="card"><ul><li>&lt;Ving N&gt; + V : 주어 덩어리 먼저 → "<i class="k">N을 ~하는 것은</i>"<span class="ex"><b>Playing the piano</b> needs practice.</span></li><li>목적어 덩어리 3모양 : Ving / Ving N / Ving N [ ]<span class="ex">I hate <b>waking up</b> early. / He likes <b>playing tennis</b>.</span></li><li>On arriving ~, : 한 덩어리지만 의미상 <i class="k">콤마</i>에서 끊기<span class="ex">[On &lt;seeing the dog&gt;], the girl began to cry.</span></li></ul></div></section></div>
+<section id="m08" class="frame" style="--c:var(--c-wish)" aria-label="관용표현"><div class="fh"><span class="name">전치사 + Ving · <i class="br">관용표현</i></span><span class="gist">9/30 전치사 4 = 강사 · 관용표 = 교재 33 (수업 미진도) · 표현을 누르면 예문</span></div><div class="card"><h3>전치사 + Ving 4 <small>"관용표현 외울 때 도움, 미리 알아 둬"</small></h3><ul><li><i class="k">On</i> Ving ~하자마자 = as soon as<span class="ex"><b>On arriving</b> at home, it rained.</span></li><li><i class="k">In</i> Ving ~하는 데 있어<span class="ex"><b>In studying</b> foreign languages, understanding their culture is important.</span></li><li><i class="k">By</i> Ving ~함으로써 · <i class="k">Without</i> Ving ~하지 않고<span class="ex"><b>By honing</b> my skills, I could do a lot better.</span></li></ul></div><div class="card"><h3>to가 전치사<i class="gi hi" role="img" aria-label="꼭"></i> <small>to 뒤 = Ving (to부정사 ✕)</small></h3><p class="note">앞 단원 "to 뒤 원형?" 함정과 같은 자리. 단어와 같이 외우기.</p><ul><li><i class="k" data-ex="~에 공헌하다|He contributed to solving the problem.|그는 그 문제 해결에 기여했다.">contribute to</i> · <i class="k" data-ex="~로 이어지다 · 원인이 되다|Stress can lead to losing sleep.|스트레스는 수면 부족으로 이어질 수 있다.">lead to</i> · <i class="k" data-ex="~의 탓 · 덕이다|His success is attributed to working hard.|그의 성공은 열심히 일한 덕이다.">be attributed to</i></li><li><i class="k" data-ex="~에 전념하다|We are committed to protecting the environment.|우리는 환경 보호에 전념한다.">be committed to</i> · <i class="k" data-ex="~에 헌신하다|She is dedicated to helping children.|그녀는 아이들을 돕는 데 헌신한다.">be dedicated to</i> · <i class="k" data-ex="~에 익숙하다|I am used to getting up early.|나는 일찍 일어나는 데 익숙하다.">be used to</i></li><li id="j-forward"><i class="k" data-ex="~를 고대하다|I look forward to seeing you.|너를 만나길 고대해.">look forward to</i> · <i class="k" data-ex="~에 반대하다|They objected to changing the plan.|그들은 계획 변경에 반대했다.">object to</i> · <i class="k" data-ex="~을 인정하다|He admitted (to) lying.|그는 거짓말한 걸 인정했다.">admit (to)</i><span class="note">⭐ 튜터 : be used to <b>Ving</b>(익숙하다) ↔ be used to <b>V</b>(~하는 데 쓰이다) ↔ used to <b>V</b>(~하곤 했다)</span></li><li>그 밖 : be accustomed to · come close to · be opposed to<span class="ex">She <b>is accustomed to getting</b> up early. (get ✕)<span style="font-style:normal;opacity:.78"> → 일찍 일어나는 데 익숙하다</span></span></li></ul></div><div class="card"><h3>그 밖의 관용표현<i class="gi hi" role="img" aria-label="꼭"></i> <small>교재 33</small></h3><ul><li><i class="k" data-ex="~하느라 바쁘다|She is busy preparing for the exam.|그녀는 시험 준비로 바쁘다.">be busy Ving</i> · <i class="k" data-ex="~할 가치가 있다|This book is worth reading.|이 책은 읽을 가치가 있다.">be worth Ving</i> · <i class="k" data-ex="~해도 소용없다|It&amp;#x27;s no use crying over spilt milk.|엎질러진 우유에 울어도 소용없다.">It's no use Ving</i></li><li><i class="k" data-ex="~하지 않을 수 없다|He cannot help distrusting his own eyes.|그는 자기 눈을 의심하지 않을 수 없다.">cannot help Ving</i> = have no choice but to V</li><li><i class="k" data-ex="~하는 데 어려움을 겪다|Young boys often have difficulty (in) focusing in class.|어린 남자아이들은 수업에 집중하는 데 자주 어려움을 겪는다.">have difficulty (in) Ving</i> · trouble · a problem도 같은 틀</li><li>spend 시간 · 돈 (in) Ving · There is no point (in) Ving · be on the verge of Ving<i class="gi" role="img" aria-label="중요"></i><span class="ex">He <b>spent</b> a year <b>writing</b> it. (to write ✕)<span style="font-style:normal;opacity:.78"> → 쓰는 데 1년을 보냈다</span><br><b>There is no point arguing</b>.<span style="font-style:normal;opacity:.78"> → 말싸움해 봐야 소용없다</span><br>She was <b>on the verge of crying</b>.<span style="font-style:normal;opacity:.78"> → 막 울 참이었다</span></span></li><li>keep · stop · prevent O <i class="k">from Ving</i> = O가 ~ 못 하게 하다<span class="ex">Rain <b>kept</b> us <b>from going</b> out.<span style="font-style:normal;opacity:.78"> → 비 때문에 못 나갔다</span></span><span class="note">keep O Ving (from 없음) = 계속 ~하게 하다. 뜻이 반대.</span></li></ul></div></section>
+<section class="signals" aria-label="시험 신호"><h2>⭐ 시험 신호 10</h2><ol><li>the + 명사 + of 자리 → Ving + 목적어 (중앙대)</li><li>동명사 주어 + 복수 동사 ✕ (A and B면 복수)</li><li>전치사 + to V → Ving</li><li>It is ~ Ving 가주어 → to V (for ~ 있으면 100%)</li><li>remember · forget · regret · stop · try + Ving / to V</li><li>deny + Ving · refuse + to V</li><li>의미상 주어 's vs 목적격</li><li>시간 차이 → having p.p.</li><li>2V + 보어 빈칸 → 주어와 동격인 Ving</li><li>to가 전치사인 표현 (look forward to · object to) + Ving</li></ol></section>
+<section class="checklist" aria-label="백지 체크">
+    <div class="ch-head"><h2>내일 백지 체크</h2><span class="score" id="score"></span><button type="button" class="tool" id="ch-clear">체크 지우기</button></div>
+    <ul id="chlist"></ul>
+  </section>
+  <footer>근거: 문법 28–33 · 구문 31–33 · 9/28 3교시 · 9/30 2·3교시 · 10/28 강사 판서·자막. ⭐ = 강사가 "나온다 · 출제됨"이라고 한 것 · ⭐ 튜터 = 튜터 보강. 관용표현 목록은 교재 33 (수업 미진도). 12/25에 3300제 8장 · 김영 기출 1단계 7장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('m4-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('m4-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  if (el.dataset.ex){ b.dataset.ex = el.dataset.ex; b.classList.add('vx'); }
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '✍ 명사 자리 4 (S · O · 전O · C)',
+  '✍ 준V의 성질 4',
+  '✍ 의미상 주어 생략 3 / 표기 2',
+  '✍ 시제 · 태 (having p.p. · being p.p.)',
+  'Ving 한눈에 — 분사 vs 동명사',
+  '목적어 Ving 교재 4묶음',
+  'to V vs Ving 5동사 표 + 예문',
+  'to V 의S(5형식) vs Ving 의S(3형식 O)',
+  '관사 + Ving → of 함정',
+  '전치사 + Ving 4',
+  'to가 전치사인 표현',
+  'It is ~ Ving → to V'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+// 동사 누르면 예문 (뜻 · 예문 · 해석)
+let vxSkip = false;
+document.addEventListener('click', e => { const b = e.target.closest('.blank'); vxSkip = !!(b && b.classList.contains('hid')); }, true);
+function vxClear(){ document.querySelectorAll('.vex, .vexrow').forEach(x => x.remove()); document.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on')); }
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', vxClear));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.blank.vx');
+  if (!b || vxSkip) return;
+  let host = b.closest('li, tr');
+  if (!host) return;
+  // 칠판판 표 안이면 표 아래에 설명 칸 하나 (표가 가로로 길어서)
+  if (host.tagName === 'TR' && host.closest('.board')) host = host.closest('.tbl');
+  const isRow = host.tagName === 'TR';
+  let box = isRow ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vexrow') ? host.nextElementSibling : null)
+                  : host.classList.contains('tbl') ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vex') ? host.nextElementSibling : null)
+                  : host.querySelector(':scope > .vex');
+  if (box && box.dataset.for === b.dataset.id){ box.remove(); b.classList.remove('on'); return; }
+  host.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on'));
+  if (!box){
+    if (isRow){ box = document.createElement('tr'); box.className = 'vexrow'; const td = document.createElement('td'); td.colSpan = host.children.length; box.appendChild(td); host.after(box); }
+    else { box = document.createElement('div'); box.className = 'vex'; if (host.classList.contains('tbl')) host.after(box); else host.appendChild(box); }
+  }
+  const t = isRow ? box.firstChild : box;
+  const [m, en, ko] = b.dataset.ex.split('|');
+  t.innerHTML = '<span class="vw"></span> <span class="vm"></span><span class="ve"></span><span class="vk"></span>';
+  t.querySelector('.vw').textContent = b.dataset.answer;
+  t.querySelector('.vm').textContent = m || '';
+  t.querySelector('.ve').textContent = en || '';
+  t.querySelector('.vk').textContent = ko || '';
+  box.dataset.for = b.dataset.id; b.classList.add('on');
+});
+// 풀이 버튼 (추가 설명 + 예문)
+function moTarget(btn){ return btn.parentElement.tagName === 'H3' ? btn.parentElement.nextElementSibling : btn.nextElementSibling; }
+document.querySelectorAll('button.mo').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const t = moTarget(btn); if (!t || !t.classList.contains('more')) return;
+  t.hidden = !t.hidden; btn.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); btn.classList.toggle('on', !t.hidden);
+}));
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', () => {
+  document.querySelectorAll('.more').forEach(m => m.hidden = true);
+  document.querySelectorAll('button.mo').forEach(b => { b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
+}));
+// 칠판판 ↘ 줄 접기 (foldable 표만)
+document.querySelectorAll('table.bt.foldable tr.sub').forEach(sub => {
+  let par = sub.previousElementSibling;
+  while (par && par.classList.contains('sub')) par = par.previousElementSibling;
+  if (!par) return;
+  sub.classList.add('folded');
+  let tg = par.querySelector('button.fold');
+  if (!tg){
+    tg = document.createElement('button'); tg.type = 'button'; tg.className = 'fold'; tg.textContent = '▸';
+    tg.setAttribute('aria-expanded','false'); tg.setAttribute('aria-label','아래 줄 펼치기');
+    par.firstElementChild.appendChild(tg);
+    tg.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = tg.getAttribute('aria-expanded') !== 'true';
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.textContent = open ? '▾' : '▸';
+      let n = par.nextElementSibling;
+      while (n && (n.classList.contains('sub') || n.classList.contains('vexrow'))){ if (n.classList.contains('sub')) n.classList.toggle('folded', !open); n = n.nextElementSibling; }
+    });
+  }
+});
+
+apply();
+})();
+// 제목(줄) 누르면 아래 설명·예문 열기
+(function(){
+  const mk = () => { const t = document.createElement('span'); t.className = 'tg'; t.textContent = '▸'; t.setAttribute('aria-hidden','true'); return t; };
+  document.querySelectorAll('.frame li').forEach(li => {
+    const ex = [...li.children].filter(c => c.classList.contains('ex') || c.classList.contains('note'));
+    if (!ex.length) return;
+    li.classList.add('fx'); li.insertBefore(mk(), ex[0]);
+  });
+  document.querySelectorAll('.frame tr').forEach(tr => {
+    if (!tr.querySelector('.ex')) return;
+    tr.classList.add('fx'); const td = tr.querySelector('td'); if (td) td.appendChild(mk());
+  });
+  document.querySelectorAll('.frame h3').forEach(h => {
+    const n = h.nextElementSibling;
+    if (!n || !n.matches('p.note, p.ex.note')) return;
+    h.classList.add('fx'); n.classList.add('fx'); h.appendChild(mk());
+  });
+  let skip = false;
+  document.addEventListener('click', e => { skip = !!e.target.closest('.blank, .vex, .vexrow, button, a'); }, true);
+  document.addEventListener('click', e => {
+    if (skip) return;
+    const host = e.target.closest('.frame li.fx, .frame tr.fx, .frame h3.fx');
+    if (!host || e.target.closest('.ex')) return;
+    host.classList.toggle('open');
+  });
+})();
+
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>

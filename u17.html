@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비교구문 한 장</title>
+<meta name="claude:search" content="편입 영어 비교구문을 한 장으로 정리한 노트. 원급, 비교급, 최상급, no more than 류를 줄별로 보고, 누르면 예문이 펼쳐진다. 핵심어를 가리고 외우는 연습 모드와 시험 신호, 백지 체크가 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 모눈 노트 한 장 — 위에 4규칙 띠, 왼쪽 '기능' 가지, 오른쪽 큰 틀 '서법' 안에 가지 카드들, 맨 아래 have p.p.와 시험 신호 */
+:root{
+  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
+  --pen:#c4372b; --hl:#fff1a8;
+  --c-root:#1f2a3a; --c-func:#0f7b75; --c-modal:#284b8f; --c-dyn:#3c7d2a; --c-epi:#2d5fc4; --c-deo:#b1452f; --c-sh:#8a3d8f; --c-may:#5b6b1f; --c-past:#7a4bb0; --c-idiom:#a46b00; --c-perf:#3f4a5c;
+  --f-display:"Gowun Batang", "AppleMyungjo", serif;
+  --f-body:"IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --f-pen:"Nanum Pen Script", "Gowun Batang", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
+  --pen:#ff7c6b; --hl:#5a4b12;
+  --c-root:#e7ebf1; --c-func:#4fc9c0; --c-modal:#8fb0ff; --c-dyn:#86cf6b; --c-epi:#7fa8ff; --c-deo:#ff8a70; --c-sh:#e39ae8; --c-may:#c3d36b; --c-past:#c39cff; --c-idiom:#f2b84b; --c-perf:#b5bfcf;
+  color-scheme:dark}
+
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:26px 48px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.rule{font-family:var(--f-pen);font-size:23px;color:var(--pen);line-height:1.25;margin:0}
+.rule small{font-family:var(--f-body);font-size:12px;color:var(--mute);margin-left:6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.tool{font:inherit;font-size:13px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.progress{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.order{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.order .lab{font-weight:700;color:var(--mute);margin-right:4px}
+.order span.st{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
+.order span.st b{color:var(--pen);margin-right:4px;font-variant-numeric:tabular-nums}
+
+.band{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.band h3{margin:0;font-family:var(--f-display);font-size:16px}
+.band .r{white-space:nowrap}
+.band .r b{color:var(--pen);font-variant-numeric:tabular-nums}
+
+.root-pill{justify-self:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--ink);border-radius:999px;padding:4px 22px;background:var(--card)}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+
+.frame{border:2px solid var(--c);border-radius:16px;padding:12px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+.frame>.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fh .name{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--c)}
+.fh .gist{font-size:12.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+
+.card{background:var(--card);border:1px solid var(--edge);border-top:4px solid var(--c);border-radius:12px;padding:11px 13px;display:grid;gap:7px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:18px;color:var(--c);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.card h3 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
+.card ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.card li{padding-left:1px}
+.card li::marker{color:var(--c)}
+.wide{grid-column:1/-1}
+
+.ex{display:block;font-size:12.5px;color:var(--mute);font-style:italic;line-height:1.45}
+.hide-ex .ex{display:none}
+.must{color:var(--pen);font-weight:700}
+.warn{color:var(--pen)}
+.pen{font-family:var(--f-pen);font-size:20px;color:var(--pen);line-height:1.2}
+.flip{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.word{font-weight:700}
+
+.scale{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.scale .end{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.scale .arr{color:var(--line);font-size:11px}
+.chip{font-weight:700;font-size:13.5px;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+/* 가리기 칸 */
+.blank{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:default;font-weight:inherit;letter-spacing:inherit}
+.blank.chip{padding:2px 8px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.blank.hid{cursor:pointer;color:var(--mute);border-bottom:2px dashed var(--line);border-radius:3px;min-width:2.4em;text-align:left;font-weight:500}
+.blank.chip.hid{border:1.5px dashed var(--line);border-radius:8px}
+.blank.hid .ans{display:none}
+.blank:not(.hid) .h{display:none}
+.blank.pop .ans{animation:pop .4s ease}
+@keyframes pop{from{background:var(--hl)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.blank.pop .ans{animation:none}}
+
+.signals{background:var(--card);border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.signals h2,.checklist h2{margin:0;font-family:var(--f-display);font-size:20px}
+.signals ol{margin:0;padding-left:20px;display:grid;gap:4px;columns:2 300px;column-gap:28px}
+.signals li{break-inside:avoid}
+.checklist{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.checklist .ch-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px 18px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+.checklist input{margin-top:4px;accent-color:var(--pen)}
+.checklist .score{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--mute);line-height:1.6}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+
+:root{--c-past:#2d5fc4;--c-mix:#0f7b75;--c-fut:#8a3d8f;--c-wish:#3c7d2a;--c-time:#a46b00;--c-inv:#b1452f;--c-without:#5b6b1f;--c-solve:#c4372b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}}
+:root[data-theme="dark"]{--c-past:#7fa8ff;--c-mix:#4fc9c0;--c-fut:#e39ae8;--c-wish:#86cf6b;--c-time:#f2b84b;--c-inv:#ff8a70;--c-without:#c3d36b;--c-solve:#ff7c6b}
+.sheet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.sheet2{grid-template-columns:minmax(0,1fr)}}
+.tbl table.big{font-size:14px;min-width:640px}
+.tbl table.big td:first-child{white-space:nowrap}
+.frame>*,.sheet2>*,.wrap>*{min-width:0}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.band .r{white-space:normal}
+.frame>.tbl{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:6px 8px}
+/* 시험지에 적을 판 — 칠판 느낌 */
+.board{--chalk:#eef3ea;--chalk-dim:#b9c9b6;--slate:#24443a;background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.board .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.board h2{margin:0;font-family:var(--f-display);font-size:21px;color:#fff}
+.board .src{font-size:12px;color:var(--chalk-dim)}
+.board .tbl table{border-collapse:collapse;min-width:620px;font-family:var(--f-pen);font-size:23px;line-height:1.25}
+.board .tbl td{border:0;padding:3px 8px;vertical-align:baseline;white-space:nowrap;color:var(--chalk)}
+.board .tbl table{color:var(--chalk)}
+.board .tbl td:first-child{color:#ffe08a;font-size:20px}
+.board tr.axis td{font-family:var(--f-body);font-size:12.5px;color:var(--chalk-dim);border-bottom:1.5px solid var(--chalk-dim);padding-bottom:6px}
+.board tr.sub td{font-size:19px;color:#9fe0d6}
+.board .side{list-style:none;margin:0;padding:0;font-family:var(--f-pen);font-size:22px;line-height:1.3;display:grid;gap:2px}
+.board small{font-family:var(--f-body);font-size:11.5px;color:var(--chalk-dim)}
+.board .must{color:#ffb3a7}
+.board .add{font-size:13px;color:var(--chalk);border-top:1px dashed var(--chalk-dim);padding-top:8px}
+.board .add ol{margin:4px 0 0;padding-left:20px;display:grid;gap:2px}
+.board .blank.hid{color:var(--chalk-dim);border-bottom-color:var(--chalk-dim)}
+
+:root{}
+.ex.note{font-style:normal;color:var(--mute)}
+.ex.note b{color:var(--ink)}
+.lad{display:grid;gap:4px}
+.blank.vx:not(.hid){cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
+.blank.vx.on{background:color-mix(in srgb,var(--line) 22%,transparent);border-radius:4px}
+.vex{display:block;margin:5px 0 2px;padding:5px 9px;border-left:2px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400}
+.vexrow td{color:var(--mute);font-size:12.5px;line-height:1.5;font-weight:400;padding:5px 9px;border-left:2px solid var(--line)}
+.vex .vw,.vexrow .vw{font-weight:600}
+.vex .ve,.vexrow .ve{display:block;font-style:italic}
+.vex .vk,.vexrow .vk{display:block;font-size:12px}
+.board .vex,.board .vexrow td{color:var(--chalk-dim);border-left-color:var(--chalk-dim);font-family:var(--f-body)}
+.board .vex .vw,.board .vexrow .vw{color:#fff}
+.board .blank.vx:not(.hid){text-decoration-color:var(--chalk-dim)}
+.board .blank.vx.on{background:rgba(255,255,255,.12)}
+.board .vexrow td{white-space:normal}
+.board .vex{font-size:13px;line-height:1.55;margin:0}
+button.mo{font:inherit;font-size:11.5px;font-weight:500;color:var(--mute);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:4px;cursor:pointer;vertical-align:2px;line-height:1.6}
+button.mo.on{background:color-mix(in srgb,var(--line) 22%,transparent)}
+h3 button.mo{font-family:var(--f-body)}
+.more{display:block;margin:6px 0 4px;padding:6px 10px;border-left:2px solid var(--line);color:var(--mute);font-size:12.8px;line-height:1.6;font-weight:400;font-family:var(--f-body)}
+.more[hidden]{display:none}
+.more b{color:var(--ink);font-weight:600}
+.more .me{display:block;margin:4px 0;font-style:italic}
+.board tr.sub.folded{display:none}
+.board button.fold{font:inherit;font-size:13px;color:var(--chalk-dim);background:transparent;border:1px solid var(--chalk-dim);border-radius:6px;padding:0 6px;margin-left:6px;cursor:pointer;line-height:1.4;vertical-align:2px}
+.frame li.fx>.ex,.frame tr.fx .ex{display:none}
+.frame li.fx.open>.ex,.frame tr.fx.open .ex{display:block}
+.frame h3.fx.open+p.ex.note{display:block}
+.frame li.fx,.frame tr.fx,.frame h3.fx{cursor:pointer}
+.frame .tg{display:inline-block;font-size:11px;color:var(--mute);margin-left:5px;transition:transform .15s;user-select:none}
+.frame .open>.tg,.frame tr.open .tg,.frame h3.open .tg{transform:rotate(90deg)}
+#page.hide-ex .frame li.fx.open>.ex,#page.hide-ex .frame tr.fx.open .ex,#page.hide-ex .frame h3.fx.open+p.ex.note{display:none}
+.frame .note{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px;font-style:normal}
+.frame .note b{color:var(--ink)}
+.frame p.note{margin:0 0 6px}
+.frame li.fx>.note,.frame h3.fx+p.note{display:none}
+.frame li.fx.open>.note{display:block}
+.frame h3.fx.open+p.note{display:block}
+.gi{display:inline-block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:11.5px;line-height:1.55;color:var(--mute);border:1px solid var(--edge);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.gi::before{content:"중요"}
+.gi.hi{color:var(--pen);border-color:color-mix(in srgb,var(--pen) 45%,transparent)}
+.gi.hi::before{content:"꼭"}
+.gi-key{font-size:12px;color:var(--mute);margin:0}
+.gi-key .gi{margin:0 4px 0 0}
+details.rest{border:1px dashed var(--line);border-radius:14px;padding:0 14px}
+details.rest>summary{cursor:pointer;padding:12px 2px;font-size:13.5px;color:var(--mute)}
+details.rest[open]{padding-bottom:14px}
+details.rest>.frame{margin-top:12px}
+</style>
+
+<main class="wrap" id="page">
+  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
+  <header>
+    <div class="eyebrow">편입 선행반 · 문법 98–102 · 구문 60–64 · 10/14 · 10/28 강사 설명 반영</div>
+    <h1>비교구문 한 장</h1>
+    <p class="rule">비교 부분(두 번째 as · than 이하 · 최상급 범위)은 싹 치워라. 정도(형·부)만 남기면 원래 문장이 보인다. <small>강사 설명 요약 · 10/28 1교시</small></p>
+    <div class="order" aria-label="그리는 순서">
+      <span class="lab">그리는 순서</span>
+      <span class="st"><b>0</b>✍ 칠판판 (시험용)</span>
+      <span class="st"><b>1</b>세 얼굴 · 지우고 읽기</span>
+      <span class="st"><b>2</b>원급 · 배수</span>
+      <span class="st"><b>3</b>비교급 · no more than</span>
+      <span class="st"><b>4</b>최상급 · 최상급 의미 표현</span>
+    </div>
+    <p class="gi-key"><i class="gi hi" role="img" aria-label="꼭"></i> 이것부터 · <i class="gi" style="margin-left:0" role="img" aria-label="중요"></i> 그다음 · 표시 없으면 알아만 두기</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="연습 모드">
+    <div class="seg" id="modes">
+      <button type="button" id="m-view" data-mode="view">보기</button>
+      <button type="button" id="m-br" data-mode="br">가지 이름 가리기</button>
+      <button type="button" id="m-k" data-mode="k">핵심어 가리기</button>
+      <button type="button" id="m-all" data-mode="all">전부 가리기</button>
+    </div>
+    <label class="check" for="exToggle"><input type="checkbox" id="exToggle"> 예문 숨기기</label>
+    <label class="check" for="hint"><input type="checkbox" id="hint" checked> 첫 글자 힌트</label>
+    <button type="button" class="tool" id="reset">다시 가리기</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <section class="board" aria-label="시험지에 적을 판">
+    <div class="bh"><h2>✍ 시험지에 적을 판</h2><span class="src">강사 칠판 10/28 1교시 비교구문 판서 그대로 · 이것만 손으로 쓸 수 있으면 통과</span></div>
+    <div class="tbl"><table class="bt">
+      <tr class="axis"><td></td><td>모양</td><td>뜻</td></tr>
+      <tr><td><i class="br">원급</i></td><td><i class="k">as</i> 원급 <i class="k">as</i></td><td>~만큼 ~한 · 앞 as 나오면 뒤 as <i class="k">필수</i></td></tr>
+      <tr><td><i class="br">비교급</i></td><td>비교급 <i class="k">than</i></td><td>~보다 더 · more A than B = A ↔ B <i class="k">대조</i></td></tr>
+      <tr><td><i class="br">최상급</i></td><td><i class="k">the</i> 최상급 (in / of ~)</td><td>셋 이상에서 가장</td></tr>
+      <tr class="sub"><td></td><td colspan="2">↘ He is <s>as</s> tall <s>as I am</s> → 비교 부분 지우면 <i class="k">원래 성분</i>이 보인다</td></tr>
+      <tr><td><i class="br">어순</i></td><td colspan="2"><i class="k">as + 형 + 관사 + 명사 + as</i> (관사 + 형 + 명 ✕) · 배수 × <i class="k">(as ~ as)</i> — 배수는 괄호 앞</td></tr>
+      <tr><td><i class="br">최상급 the</i></td><td colspan="2"><i class="k">서술적</i> 용법 · <i class="k">부사</i> 최상급 · 소유격 있으면 (His best) → the ✕ (한정사 1 : 1)</td></tr>
+    </table></div>
+    <ul class="side">
+      <li>* 최상급 = <i class="k">No other</i> N is as 원급 as / 비교급 than = 비교급 than <i class="k">any other 단수N</i> / <i class="k">all the other 복수N</i></li>
+      <li>* 강조 : 원급 <i class="k">very</i> / 비교급 <i class="k">much · far · even · still · a lot</i> / 최상급 + <i class="k">the very</i></li>
+      <li>* <i class="k">the 비교급 ~, the 비교급 …</i> = <i class="k">~할수록 더 …하다</i> · as ~ as possible = <i class="k">가능한 한 ~</i></li>
+      <li>* -ior 비교 (superior · inferior · senior · junior) + <i class="k">to</i></li>
+    </ul>
+    <div class="add"><b>칠판에 없지만 덧붙이면 좋은 3줄</b> (시간 남으면)
+      <ol>
+        <li><i class="k">the 비교급, the 비교급</i> — 요즘도 세종 · 아주대 <small>— 10/28</small></li>
+        <li>the 비교급 <i class="k">of the two</i> — 앞으로 빼고 긴 S V 뒤에 → "보통 틀린다" <small>— 10/28</small></li>
+        <li>no other보다 <i class="k">few / little 부정주어</i> 형태가 더 많이 나온다 <small>— 10/28</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="--c:var(--c-root)" aria-label="핵심 원리">
+    <h3>핵심 원리 <small style="font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500">문법 98 · 강사 설명</small></h3>
+    <span class="r"><b>①</b> 비교 부분은 <i class="k">날린다</i> (구문 · 독해)</span>
+    <span class="r"><b>②</b> 비교 대상 둘은 <i class="k">항상 대조</i> (논리 빈칸)</span>
+    <span class="r"><b>③</b> 원급 · 비교급 · 최상급은 <i class="k">서로 바꿔 쓸 수</i> 있다</span>
+    <span class="r"><b>④</b> 출제 빈도 자체는 <i class="k">높지 않음</i> — 어순 · 짝만</span>
+  </section>
+  <div class="root-pill">비교구문</div>
+<section id="m01" class="frame" style="--c:var(--c-root)" aria-label="비교의 세 얼굴"><div class="fh"><span class="name">비교의 <i class="br">세 얼굴</i></span><span class="gist">교재 98 · 구문 62 · 강사 10/28</span></div><div class="tbl"><table class="big"><tr><th>종류</th><th>형태</th><th>해석</th></tr><tr><td>원급</td><td>as ~ as</td><td>~만큼 ~한<span class="ex">She is <b>as smart as</b> him.<span style="font-style:normal;opacity:.78"> → 그녀는 그만큼 똑똑하다</span></span></td></tr><tr><td>비교급</td><td>비교급 than</td><td>~보다 ~한<span class="ex">She is <b>smarter than</b> him.</span></td></tr><tr><td>최상급</td><td>the -est</td><td>가장 ~한<span class="ex">She is <b>the smartest</b> of all.</span></td></tr></table></div><div class="card"><ul><li>⭐ 구문 분석 : 비교 부분은 지우고 읽기<span class="ex">He is as tall <s>as I am</s>. → He(S) is(2V) tall(SC)</span><span class="note">두 번째 as · than 이하 · 최상급 범위를 치우면 원래 성분이 보임 (강사 10/14 · 10/28)</span></li><li>⭐ 논리 빈칸 : 비교 대상 둘은 대조<span class="ex">more A than B → A ↔ B</span><span class="note">강사 10/28</span></li></ul></div></section>
+<section id="m02" class="frame" style="--c:var(--c-past)" aria-label="원급"><div class="fh"><span class="name"><i class="br">원급</i></span><span class="gist">교재 98–99 · 구문 62</span></div><div class="card"><ul><li>⭐ as + 형용사 + 관사 + 명사 + as<span class="ex">He is as <b>fast a runner</b> as his brother.<span style="font-style:normal;opacity:.78"> → 형만큼 빠른 주자다 (as a fast runner as ✕)</span></span><span class="note">어순 출제 (강사 10/28)</span></li><li>as가 하나만 보이면 <i class="k">나머지 as</i> 찾기<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">She is <b>as</b> busy <b>than</b> me ✕ → <b>as</b> busy <b>as</b><span style="font-style:normal;opacity:.78"> → 나만큼 바쁘다</span><br>He is <b>so</b> tall <b>as</b> you. ✕ → <b>as</b> tall <b>as</b></span><span class="note">so ~ as는 not이 있을 때만.</span></li><li>부정 : not as (so) ~ as<span class="ex">He is <b>not as(so) good a writer as</b> me.<span style="font-style:normal;opacity:.78"> → 나만큼 좋은 작가는 아니다</span></span></li><li>not so much A as B = A라기보다 B<span class="ex">It's not so much a trend as an evolution.<span style="font-style:normal;opacity:.78"> → 유행이라기보다 진화다</span></span></li><li>as good as = no better than = ~나 다름없는<span class="ex">He is as good as a beggar.<span style="font-style:normal;opacity:.78"> → 거지나 다름없다</span></span></li><li>as many / much (as) = 같은 수 · 양만큼의 · ~만큼 많은<span class="ex">I have as many books as you have.</span></li><li>as ~ as possible = 가능한 한 ~하게<span class="ex">Come back as soon as possible.</span></li><li>as ~ as any = 가장 ~한<span class="ex">She is as smart as any other student in school.<span style="font-style:normal;opacity:.78"> → 학교의 누구 못지않게 똑똑하다 = 가장 똑똑하다</span></span><span class="note">구문 62</span></li></ul></div></section>
+<section id="m03" class="frame" style="--c:var(--c-mix)" aria-label="배수 비교"><div class="fh"><span class="name"><i class="br">배수</i> 비교</span><span class="gist">교재 98 · 강사 10/28</span></div><div class="card"><ul><li>배수 + as ~ as (배수는 as 앞)<i class="gi" role="img" aria-label="중요"></i><span class="ex">China's economy was <b>half as big as</b> Japan's just five years ago.<span style="font-style:normal;opacity:.78"> → 일본의 절반 크기</span><br>The school has raised its fee nearly <b>three times as fast as</b> inflation.</span><span class="note">as three times ✕ · 옛날에 많이 나옴</span></li><li>배수 + more than = 3배 이상만 · 2배는 twice as ~ as<span class="ex">We paid <b>three times more than</b> anybody else. = We paid <b>three times as much as</b> anybody else.<span style="font-style:normal;opacity:.78"> → 남들보다 세 배 더 냈다</span></span><span class="note">교재 = twice as much as는 오류 → 슬라이드가 three times로 정정 (10/28)</span></li></ul></div></section>
+<section id="m04" class="frame" style="--c:var(--c-fut)" aria-label="비교급"><div class="fh"><span class="name"><i class="br">비교급</i></span><span class="gist">교재 99–101 · 구문 63</span></div><div class="card"><ul><li>우등 -er than · more ~ than / 열등 less ~ than<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">They are cheaper than other imported fruits.<br>His proposal was <b>less</b> feasible than her proposal.<span style="font-style:normal;opacity:.78"> → 덜 실현 가능</span></span></li><li>than이 보이면 앞은 <i class="k">비교급</i> · 비교급이 보이면 뒤는 <i class="k">than</i><i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">This road is <b>long than</b> that one. ✕ → <b>longer than</b><span style="font-style:normal;opacity:.78"> → 저 길보다 길다</span><br>It is <b>more</b> useful <b>as</b> I thought. ✕ → <b>than</b></span><span class="note">둘 사이에 말을 길게 끼워 놓고 한쪽을 바꿔 냄.</span></li><li>more와 -er을 같이 쓰면 ✕ · 동사를 꾸미면 more + <i class="k">부사</i><i class="gi" role="img" aria-label="중요"></i><span class="ex"><b>more faster</b> ✕ → faster · <b>more wealthy</b> → wealthier<br>Prices rose <b>more quickly</b> than wages. (more quick ✕)<span style="font-style:normal;opacity:.78"> → 월급보다 빨리 올랐다</span></span><span class="note">favorite · perfect처럼 이미 "최고" 뜻이면 비교급 · 최상급 ✕.</span></li><li>than 뒤 대명사는 비교하는 상대와 <i class="k">같은 격</i><i class="gi" role="img" aria-label="중요"></i><span class="ex">She works harder <b>than he</b> (does). (him ✕)<span style="font-style:normal;opacity:.78"> → 그보다 열심히 일한다</span></span><span class="note">주어끼리 비교 → 주격. 말할 땐 him도 쓰지만 시험은 he.</span></li><li>라틴어 비교 -or + to (than ✕)<i class="gi" role="img" aria-label="중요"></i><span class="ex">No one is <b>superior or inferior to</b> anyone else.<span style="font-style:normal;opacity:.78"> → 누구도 남보다 뛰어나거나 못하지 않다</span></span><span class="note">superior · inferior · senior · junior · prior to</span></li><li id="j-thecomp">⭐ The 비교급 ~, the 비교급 … = ~할수록 더 …<i class="gi" role="img" aria-label="중요"></i><span class="ex">The more I studied, the more I wanted to know.<span style="font-style:normal;opacity:.78"> → 공부할수록 더 알고 싶었다</span><br>The sooner (it is), the better (it is).</span><span class="note">요즘도 세종 · 아주 출제 (강사 10/28)</span></li><li>비교급 and 비교급 = 점점 더<span class="ex">The weather is getting hotter and hotter.</span></li><li>⭐ the 비교급 of the two<i class="gi" role="img" aria-label="중요"></i><span class="ex">He is <b>the taller of the two</b>.<span style="font-style:normal;opacity:.78"> → 둘 중에 더 큰 쪽</span></span><span class="note">of the two를 앞으로 빼고 긴 S V로 내면 "보통 틀린다" (강사 10/28)</span></li><li>비교 대상 맞추기 : that of · those of<i class="gi hi" role="img" aria-label="꼭"></i><span class="ex">The tail of a fox is longer than <b>that of</b> a cat.<span style="font-style:normal;opacity:.78"> → 교재 69 · 11 대명사</span></span></li><li>비교급 강조 : much · far · even · still · a lot (very ✕)<i class="gi" role="img" aria-label="중요"></i><span class="ex">This sequel is <b>much</b> more interesting than the original.<br>Price was only a marginal issue; quality mattered <b>far</b> more.</span><span class="note">by far는 주로 최상급 (<b>by far the most</b> interesting) · 비교급이면 뒤에 붙임 (better <b>by far</b>)</span></li></ul></div></section>
+<section id="m05" class="frame" style="--c:var(--c-time)" aria-label="no more than 류"><div class="fh"><span class="name"><i class="br">no more than</i> 류</span><span class="gist">교재 100 · 구문 63 · "문제에서도 나옴" (강사 10/14)</span></div><div class="tbl"><table class="big"><tr><th>표현</th><th>뜻</th></tr><tr><td>no more than</td><td>겨우 · 단지 (= only)<span class="ex">He is no more than ten years old.<span style="font-style:normal;opacity:.78"> → 10살밖에 안 됐다</span></span></td></tr><tr><td>not more than</td><td>많아야 · 기껏해야 (= at most)<span class="ex">He is not more than ten years old.<span style="font-style:normal;opacity:.78"> → 많아야 10살이다</span></span></td></tr><tr><td>no less than</td><td>~이나 · ~만큼이나 (= as many / much as)<span class="ex">He is no less than ten years old.<span style="font-style:normal;opacity:.78"> → 10살이나 먹었다</span></span></td></tr><tr><td>not less than</td><td>적어도 (= at least)<span class="ex">He is not less than ten years old.<span style="font-style:normal;opacity:.78"> → 적어도 10살이다</span></span></td></tr><tr><td>nothing more than</td><td>~에 불과한</td></tr></table></div></section>
+<div class="sheet2"><section id="m06" class="frame" style="--c:var(--c-idiom)" aria-label="최상급"><div class="fh"><span class="name"><i class="br">최상급</i></span><span class="gist">교재 101–102 · 강사 10/28</span></div><div class="card"><ul><li>범위 표시<i class="gi" role="img" aria-label="중요"></i><span class="ex">It is the smallest bird <b>in</b> the aviary.<br>The dress was the most expensive <b>of</b> all the dresses.</span><span class="note">in · of · (that) S have ever p.p. 같은 범위가 보이면 the + 최상급.</span></li><li>the를 안 쓰는 경우 : 같은 대상의 성질 비교 · 부사 · 소유격 · 보어<span class="ex">The lake is deepest at this point.<span style="font-style:normal;opacity:.78"> → 이 지점에서 가장 깊다 (같은 호수끼리)</span><br>I get up earliest in my family. / This is my best work.</span><span class="note">소유격 · 관사는 한정사 → 명사 하나에 하나만 (강사 10/28)</span></li><li>one of the 최상급 + 복수명사<span class="ex">one of the most famous singers</span><span class="note">강사 10/28</span></li><li>최상급 강조 : much · by far · the very<span class="ex">This sequel is <b>by far</b> the most interesting in the series.</span></li></ul></div></section><section id="m07" class="frame" style="--c:var(--c-modal)" aria-label="최상급 의미 표현"><div class="fh"><span class="name">최상급 의미의 <i class="br">원급 · 비교급</i></span><span class="gist">교재 102 · 구문 62 · ~만큼 ~한 것은 없다</span></div><div class="card"><ul><li>부정주어 + 원급 : Nothing (no / few N) is so 원급 as<span class="ex">Nothing is so precious as intelligence.<span style="font-style:normal;opacity:.78"> → 지성만큼 소중한 것은 없다</span></span></li><li>부정주어 + 비교급<span class="ex">No other city is more beautiful than Seoul. / Few men are more good-looking than him.</span><span class="note">⭐ no other보다 few · little 형태가 더 많이 나옴 (강사 10/28)</span></li><li>비교급 than any other + 단수명사<i class="gi" role="img" aria-label="중요"></i><span class="ex">Intelligence is more precious than any other <b>quality</b>.</span></li><li>비교급 than all the other + 복수명사<span class="ex">Seoul is more beautiful than all the other <b>cities</b>.</span><span class="note">any other 단수 / all the other 복수 구별 출제</span></li></ul></div></section></div>
+<section class="signals" aria-label="시험 신호"><h2>⭐ 시험 신호 10</h2><ol><li>as + 형 + a + 명 + as 어순</li><li>앞 as 있는데 뒤 than ✕</li><li>배수는 as 앞</li><li>the 비교급, the 비교급</li><li>the 비교급 of the two</li><li>-or 라틴 비교 + to</li><li>any other 단수 / all the other 복수</li><li>비교급 강조 very ✕ → much · far · still</li><li>비교 대상 that of 빠짐</li><li>Few · Little 부정주어 + 원급 / 비교급</li></ol></section>
+<section class="checklist" aria-label="백지 체크">
+    <div class="ch-head"><h2>내일 백지 체크</h2><span class="score" id="score"></span><button type="button" class="tool" id="ch-clear">체크 지우기</button></div>
+    <ul id="chlist"></ul>
+  </section>
+  <footer>근거: 교재 문법 98–102 · 구문 62–64 (예문 = 교재) · 10/14 2교시 · 10/28 1·2교시 강사 판서·자막. ⭐ = 강사가 "나온다 · 출제됨"이라고 한 것. 12/25에 3300제 13장 · 김영 기출 1단계 17장 대조로 더한 줄의 예문은 새로 씀.</footer>
+</main>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('m17-' + k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('m17-' + k, v); }catch(e){} }
+};
+let mode = store.get('mode', 'view');
+let hint = store.get('hint', '1') === '1';
+let hideEx = store.get('ex', '0') === '1';
+const revealed = new Set();
+
+// .k(핵심어) .br(가지 이름)을 가리기 칸으로 바꾸기
+let uid = 0;
+document.querySelectorAll('i.k, i.br').forEach(el => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const kind = el.classList.contains('br') ? 'br' : 'k';
+  b.className = 'blank ' + (el.classList.contains('chip') ? 'chip ' : '') ;
+  b.dataset.kind = kind;
+  b.dataset.id = 'b' + (uid++);
+  b.dataset.answer = el.textContent;
+  if (el.dataset.ex){ b.dataset.ex = el.dataset.ex; b.classList.add('vx'); }
+  b.innerHTML = '<span class="ans"></span><span class="h"></span>';
+  b.querySelector('.ans').textContent = el.textContent;
+  b.addEventListener('click', () => {
+    if (!b.classList.contains('hid')) return;
+    revealed.add(b.dataset.id); b.classList.add('pop'); apply();
+  });
+  el.replaceWith(b);
+});
+
+function apply(){
+  let total = 0, open = 0;
+  document.querySelectorAll('.blank').forEach(b => {
+    const eligible = mode === 'all' || mode === b.dataset.kind;
+    const hid = eligible && !revealed.has(b.dataset.id);
+    if (eligible){ total++; if (!hid) open++; }
+    b.classList.toggle('hid', hid);
+    b.querySelector('.h').textContent = hid ? (hint ? b.dataset.answer[0] + '…' : '?') : '';
+    b.setAttribute('aria-label', hid ? '가려진 칸, 눌러서 열기' : b.dataset.answer);
+  });
+  document.querySelectorAll('#modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mode ? 'true' : 'false'));
+  $('#progress').textContent = mode === 'view' ? '모드를 고르고 가린 칸을 눌러 여세요' : `연 칸 ${open} / ${total}`;
+  $('#page').classList.toggle('hide-ex', hideEx);
+}
+
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; revealed.clear(); store.set('mode', mode); apply();
+}));
+$('#hint').checked = hint;
+$('#hint').addEventListener('change', e => { hint = e.target.checked; store.set('hint', hint ? '1' : '0'); apply(); });
+$('#exToggle').checked = hideEx;
+$('#exToggle').addEventListener('change', e => { hideEx = e.target.checked; store.set('ex', hideEx ? '1' : '0'); apply(); });
+$('#reset').addEventListener('click', () => { revealed.clear(); apply(); });
+
+// 백지 체크리스트
+const CHECK = [
+  '✍ 비교의 세 얼굴',
+  '✍ 지우고 읽기',
+  '원급 어순 · 부정 · 표현 4',
+  '배수 비교 (교재 오류 주의)',
+  '비교급 표현 (라틴 · the 비교급 · of the two)',
+  'no more than 4종',
+  '최상급 the 생략 4 · 범위',
+  '최상급 의미 표현 4'
+];
+const ul = $('#chlist');
+let saved = {};
+try{ saved = JSON.parse(store.get('check', '{}')) || {}; }catch(e){ saved = {}; }
+CHECK.forEach((t, i) => {
+  const li = document.createElement('li');
+  const id = 'chk' + i;
+  li.innerHTML = `<label for="${id}"><input type="checkbox" id="${id}"><span></span></label>`;
+  li.querySelector('span').textContent = t;
+  const cb = li.querySelector('input');
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => { saved[i] = cb.checked; store.set('check', JSON.stringify(saved)); score(); });
+  ul.appendChild(li);
+});
+function score(){
+  const n = CHECK.filter((_, i) => saved[i]).length;
+  $('#score').textContent = `${n} / ${CHECK.length}`;
+}
+$('#ch-clear').addEventListener('click', () => {
+  saved = {}; store.set('check', '{}');
+  ul.querySelectorAll('input').forEach(c => c.checked = false); score();
+});
+score();
+// 동사 누르면 예문 (뜻 · 예문 · 해석)
+let vxSkip = false;
+document.addEventListener('click', e => { const b = e.target.closest('.blank'); vxSkip = !!(b && b.classList.contains('hid')); }, true);
+function vxClear(){ document.querySelectorAll('.vex, .vexrow').forEach(x => x.remove()); document.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on')); }
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', vxClear));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.blank.vx');
+  if (!b || vxSkip) return;
+  let host = b.closest('li, tr');
+  if (!host) return;
+  // 칠판판 표 안이면 표 아래에 설명 칸 하나 (표가 가로로 길어서)
+  if (host.tagName === 'TR' && host.closest('.board')) host = host.closest('.tbl');
+  const isRow = host.tagName === 'TR';
+  let box = isRow ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vexrow') ? host.nextElementSibling : null)
+                  : host.classList.contains('tbl') ? (host.nextElementSibling && host.nextElementSibling.classList.contains('vex') ? host.nextElementSibling : null)
+                  : host.querySelector(':scope > .vex');
+  if (box && box.dataset.for === b.dataset.id){ box.remove(); b.classList.remove('on'); return; }
+  host.querySelectorAll('.blank.vx.on').forEach(x => x.classList.remove('on'));
+  if (!box){
+    if (isRow){ box = document.createElement('tr'); box.className = 'vexrow'; const td = document.createElement('td'); td.colSpan = host.children.length; box.appendChild(td); host.after(box); }
+    else { box = document.createElement('div'); box.className = 'vex'; if (host.classList.contains('tbl')) host.after(box); else host.appendChild(box); }
+  }
+  const t = isRow ? box.firstChild : box;
+  const [m, en, ko] = b.dataset.ex.split('|');
+  t.innerHTML = '<span class="vw"></span> <span class="vm"></span><span class="ve"></span><span class="vk"></span>';
+  t.querySelector('.vw').textContent = b.dataset.answer;
+  t.querySelector('.vm').textContent = m || '';
+  t.querySelector('.ve').textContent = en || '';
+  t.querySelector('.vk').textContent = ko || '';
+  box.dataset.for = b.dataset.id; b.classList.add('on');
+});
+// 풀이 버튼 (추가 설명 + 예문)
+function moTarget(btn){ return btn.parentElement.tagName === 'H3' ? btn.parentElement.nextElementSibling : btn.nextElementSibling; }
+document.querySelectorAll('button.mo').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const t = moTarget(btn); if (!t || !t.classList.contains('more')) return;
+  t.hidden = !t.hidden; btn.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); btn.classList.toggle('on', !t.hidden);
+}));
+document.querySelectorAll('#modes button, #reset').forEach(x => x.addEventListener('click', () => {
+  document.querySelectorAll('.more').forEach(m => m.hidden = true);
+  document.querySelectorAll('button.mo').forEach(b => { b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
+}));
+// 칠판판 ↘ 줄 접기 (foldable 표만)
+document.querySelectorAll('table.bt.foldable tr.sub').forEach(sub => {
+  let par = sub.previousElementSibling;
+  while (par && par.classList.contains('sub')) par = par.previousElementSibling;
+  if (!par) return;
+  sub.classList.add('folded');
+  let tg = par.querySelector('button.fold');
+  if (!tg){
+    tg = document.createElement('button'); tg.type = 'button'; tg.className = 'fold'; tg.textContent = '▸';
+    tg.setAttribute('aria-expanded','false'); tg.setAttribute('aria-label','아래 줄 펼치기');
+    par.firstElementChild.appendChild(tg);
+    tg.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = tg.getAttribute('aria-expanded') !== 'true';
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.textContent = open ? '▾' : '▸';
+      let n = par.nextElementSibling;
+      while (n && (n.classList.contains('sub') || n.classList.contains('vexrow'))){ if (n.classList.contains('sub')) n.classList.toggle('folded', !open); n = n.nextElementSibling; }
+    });
+  }
+});
+
+apply();
+})();
+// 제목(줄) 누르면 아래 설명·예문 열기
+(function(){
+  const mk = () => { const t = document.createElement('span'); t.className = 'tg'; t.textContent = '▸'; t.setAttribute('aria-hidden','true'); return t; };
+  document.querySelectorAll('.frame li').forEach(li => {
+    const ex = [...li.children].filter(c => c.classList.contains('ex') || c.classList.contains('note'));
+    if (!ex.length) return;
+    li.classList.add('fx'); li.insertBefore(mk(), ex[0]);
+  });
+  document.querySelectorAll('.frame tr').forEach(tr => {
+    if (!tr.querySelector('.ex')) return;
+    tr.classList.add('fx'); const td = tr.querySelector('td'); if (td) td.appendChild(mk());
+  });
+  document.querySelectorAll('.frame h3').forEach(h => {
+    const n = h.nextElementSibling;
+    if (!n || !n.matches('p.note, p.ex.note')) return;
+    h.classList.add('fx'); n.classList.add('fx'); h.appendChild(mk());
+  });
+  let skip = false;
+  document.addEventListener('click', e => { skip = !!e.target.closest('.blank, .vex, .vexrow, button, a'); }, true);
+  document.addEventListener('click', e => {
+    if (skip) return;
+    const host = e.target.closest('.frame li.fx, .frame tr.fx, .frame h3.fx');
+    if (!host || e.target.closest('.ex')) return;
+    host.classList.toggle('open');
+  });
+})();
+
+</script>
+<!--jump-v1--><style>.jt{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:6px;background:rgba(245,158,11,.14)!important}</style>
+<script>(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.classList.add('jt');setTimeout(function(){el.scrollIntoView({block:'center'})},60);setTimeout(function(){el.classList.remove('jt')},5000);}window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script src="find.js"></script>
