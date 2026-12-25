@@ -47,6 +47,16 @@
             <div class="target-gap-grid"><div class="target-gap-box"><span>지금</span><b id="roadNow"></b></div><div class="target-gap-box"><span id="roadEndName"></span><b class="accent" id="roadEnd"></b></div></div>
           </div></div></div>
 
+      <section class="section"><div class="section-title"><h3>과목별 진도</h3><span>누르면 자세히</span></div><div class="subject-grid" id="subjectGrid"></div></section>
+
+      <div class="bottom-grid">
+        <article class="card gap-card" data-need="data"><div class="section-title"><h3>약한 목차 줄</h3><span>누르면 한장목차의 그 줄로</span></div><div class="gap-list" id="gapList"></div></article>
+        <article class="card benchmark-card" data-feature="studyTime" data-need="time"><div class="section-title"><h3>이번 주 공부</h3><button data-go="planner">시간표 →</button></div>
+          <div class="benchmark-summary"><div class="bench"><div class="name">이번 주</div><strong id="wkSum"></strong><span id="wkVs"></span></div><div class="bench"><div class="name">하루 평균</div><strong id="wkAvg"></strong><span id="wkDays"></span></div></div>
+          <div class="evidence" id="weekBars"></div></article>
+      </div>
+      <div class="goal-strip" id="recentStrip" data-need="data"></div>
+
       <div class="today-live-grid" data-need="time">
         <article class="card today-card" data-feature="planner">
           <div class="today-head"><div><span class="today-kicker" id="todayKicker"></span><h3>오늘 시간표</h3></div><div class="today-head-actions"><button class="btn" data-go="planner">전체 시간표</button></div></div>
@@ -61,16 +71,6 @@
           <div class="days" id="days"></div>
         </article>
       </div>
-
-      <section class="section"><div class="section-title"><h3>과목별 진도</h3><span>누르면 자세히</span></div><div class="subject-grid" id="subjectGrid"></div></section>
-
-      <div class="bottom-grid">
-        <article class="card gap-card" data-need="data"><div class="section-title"><h3>약한 목차 줄</h3><span>누르면 한장목차의 그 줄로</span></div><div class="gap-list" id="gapList"></div></article>
-        <article class="card benchmark-card" data-feature="studyTime" data-need="time"><div class="section-title"><h3>이번 주 공부</h3><button data-go="planner">시간표 →</button></div>
-          <div class="benchmark-summary"><div class="bench"><div class="name">이번 주</div><strong id="wkSum"></strong><span id="wkVs"></span></div><div class="bench"><div class="name">하루 평균</div><strong id="wkAvg"></strong><span id="wkDays"></span></div></div>
-          <div class="evidence" id="weekBars"></div></article>
-      </div>
-      <div class="goal-strip" id="recentStrip" data-need="data"></div>
     </section>
 
     <section class="view" id="subjectDetail"><div class="subject-detail-wrap">
