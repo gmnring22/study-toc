@@ -528,7 +528,7 @@ html[data-theme=dark] .brandmark{filter:drop-shadow(0 6px 12px rgba(91,124,250,.
 button{color:inherit}
 h1,h2,h3,h4,b,strong{color:inherit}
 .nav button i{margin-left:auto;font-style:normal;font-size:12px;color:var(--soft)}
-.brandcopy strong{font-size:18px}
+.brandcopy strong{font-size:17px;font-weight:800;letter-spacing:.02em}
 .topbar{min-height:44px}
 .score-line small{font-size:12px;color:var(--muted);font-weight:750}
 .gap-row{grid-template-columns:minmax(0,190px) minmax(0,1fr) 76px;border:0;background:transparent;text-align:left;width:100%;padding:2px 0;color:inherit}

@@ -1,2 +1,2 @@
-{"name":"서포터","short_name":"서포터","lang":"ko","start_url":"./","scope":"./","display":"standalone","background_color":"#11151c","theme_color":"#11151c",
+{"name":"SUPPORTER","short_name":"SUPPORTER","lang":"ko","start_url":"./","scope":"./","display":"standalone","background_color":"#11151c","theme_color":"#11151c",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
