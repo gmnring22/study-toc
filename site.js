@@ -126,7 +126,9 @@ const GI={see:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 11 4.189 C 8.2
 /* 길라잡이 글(AI): 자정마다 Claude가, 또는 사용자가 지피티 · 클로드에 부탁했을 때 새로 씀. 오늘 쓴 글만 보이고, 없으면 아래 guide()가 스스로 고름.
    글은 AI 것 · 문제 수와 끝남 표시는 지금 기록으로 다시 셈 */
 function aiGuide(left,wrong,syn){
-  const a=D?.a;if(!a||typeof a.title!=='string'||typeof a.why!=='string'||!Array.isArray(a.steps)||!a.steps.length||dayNo(Date.parse(a.at))!==M.t)return false;
+  const a=D?.a;if(!a||typeof a.title!=='string'||typeof a.why!=='string'||!Array.isArray(a.steps)||!a.steps.length)return false;
+  /* 아침 6시에 새 글이 오므로 7시 전까지는 어제 글을 그대로 둠 */
+  const old=M.t-dayNo(Date.parse(a.at));if(old!==0&&!(old===1&&(now()+KST)%DAY<7*36e5))return false;
   let first=null;
   const rows=a.steps.slice(0,4).filter(x=>x&&typeof x.text==='string').map(x=>{const k=x.kind,to=k==='toc'?placeOf(x.toc):null,s=typeof x.note==='string'?x.note:'';if(to)first||=to;
     if(k==='toc')return to?['see',`<a href="${esc(to.href)}"`,x.text,s||`${to.unit} 한장목차`,'','a']:['see','<div',x.text,s,'','div'];
@@ -135,7 +137,7 @@ function aiGuide(left,wrong,syn){
     if(k==='syntax')return syn?['again','<button data-bad="syntax"',x.text,s||'애매 · 모름',syn+'문장','button']:['again done','<div',x.text,'다 고쳤어요','','div'];
     return [k==='word'?'solve word':'solve etc','<div',x.text,s||(k==='word'?'부스터에서':''),'','div'];});
   const k=new Date(Date.parse(a.at)+KST).toISOString();
-  return {title:a.title,why:esc(a.why),to:first,rows,by:`${a.by==='chatgpt'?'지피티':'클로드'} · ${k.slice(11,16)}`};
+  return {title:a.title,why:esc(a.why),to:first,rows,by:`${a.by==='chatgpt'?'지피티':'클로드'} · ${old?'어제 ':''}${k.slice(11,16)}`};
 }
 /* 길라잡이: 최근 7일에 가장 많이 틀린 단원 → 그 안에서 가장 많이 막힌 줄 → 오늘 몫 → 다시 볼 것 */
 function guide(min){
