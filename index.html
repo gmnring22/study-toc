@@ -6,6 +6,7 @@
 <title>서포터</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11151c">
+<script src="look.js"></script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
@@ -14,14 +15,14 @@
 <body>
 <div class="app">
   <aside class="sidebar">
+    <p class="saved" id="gotAt" title="부스터에서 기록을 받은 때"></p>
     <div class="brand"><div class="brandmark"><img src="logo.png" alt=""></div><div class="brandcopy"><strong>서포터</strong></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="side-footer"><div class="eyebrow">기록 받은 때</div><strong id="gotAt">아직 없음</strong><p id="gotHow">부스터의 「서포터」 버튼으로 열면 기록이 와요.</p></div>
   </aside>
   <main>
     <div class="topbar">
       <div class="titleblock"><div class="eyebrow" id="topEye"></div><h1 id="topTitle"></h1></div>
-      <div class="top-actions"><button class="btn" id="displaySettingsBtn">화면 설정</button><button class="btn" id="replayGrowthBtn">↗ 성장 애니메이션</button></div>
+      <div class="top-actions"><button class="btn" id="displaySettingsBtn">화면 설정</button></div>
     </div>
 
     <section class="view" id="overview">
@@ -159,7 +160,7 @@
 </div>
 <div class="mobile-nav" id="mnav"></div>
 <div class="modal-backdrop" id="displaySettingsModal"><div class="modal"><div class="modal-head"><div><h3>화면 설정</h3><p>끈 칸은 숨기기만 하고 기록은 그대로예요.</p></div><button class="xbtn" data-close aria-label="닫기">×</button></div>
-  <div class="feature-toggle-list"><label class="feature-switch"><span><b>어두운 화면</b><small>한장목차 장은 늘 어두워요</small></span><input type="checkbox" id="darkToggle"><i></i></label><label class="feature-switch"><span><b>오늘 시간표</b><small>홈의 시간표 카드</small></span><input type="checkbox" data-feature-toggle="planner"><i></i></label><label class="feature-switch"><span><b>공부 시간</b><small>오늘 · 이번 주 시간</small></span><input type="checkbox" data-feature-toggle="studyTime"><i></i></label><label class="feature-switch"><span><b>움직임</b><small>막대 · 숫자 · 단계 오르기</small></span><input type="checkbox" id="motionEnabledToggle"><i></i></label></div>
+  <div class="feature-toggle-list"><label class="feature-switch"><span><b>한장목차 어둡게</b><small>목차 · 장 · 가지표 · 액기스</small></span><input type="checkbox" id="tocDarkToggle"><i></i></label><label class="feature-switch"><span><b>다른 화면 어둡게</b><small>홈 · 오답노트 · 독해 · 대학 · 시간표</small></span><input type="checkbox" id="restDarkToggle"><i></i></label><label class="feature-switch"><span><b>오늘 시간표</b><small>홈의 시간표 카드</small></span><input type="checkbox" data-feature-toggle="planner"><i></i></label><label class="feature-switch"><span><b>공부 시간</b><small>오늘 · 이번 주 시간</small></span><input type="checkbox" data-feature-toggle="studyTime"><i></i></label><label class="feature-switch"><span><b>움직임</b><small>막대 · 숫자 · 단계 오르기</small></span><input type="checkbox" id="motionEnabledToggle"><i></i></label></div>
   <div class="field full motion-level-field"><label for="motionIntensitySelect">움직임 세기</label><select id="motionIntensitySelect"><option value="minimal">최소</option><option value="default">기본</option><option value="rich">풍부</option></select></div>
   <div class="modal-actions"><button class="btn primary" id="saveDisplaySettings">적용</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>

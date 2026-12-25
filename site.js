@@ -33,7 +33,7 @@ const place=href=>{const [file,q='']=String(href||'').split('#q=');if(!/^u\w+\.h
 const ROUNDS='mokcha-rounds',rounds=()=>store.get(ROUNDS,{})||{};
 
 /* ---- 받은 기록에서 셈 ---- */
-let ui={dark:true,planner:true,studyTime:true,motion:true,level:'default',...store.get('sup-ui',{})},D=null,cur='overview',det='grammar',wf='all',ug='all',school='',paper='',weekAt=0,M=null;
+let ui={tocDark:true,restDark:false,planner:true,studyTime:true,motion:true,level:'default',...store.get('sup-ui',{})},D=null,cur='overview',det='grammar',wf='all',ug='all',school='',paper='',weekAt=0,M=null;
 const good=g=>g==='easy'||g==='know';
 function read(){
   const raw=store.get('sup-data',null);D=raw?.v===1?raw:null;const t=today(),d=D||{},g=d.g||{log:[],p:{},meta:[]},s=d.s||{log:[],p:{}};
@@ -135,16 +135,6 @@ function fillOverview(){
   const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);$('solved').textContent=num(M.g.length);track($$('#gapList i,#weekBars i,#subjectGrid .subject-bar i,#dayBar'));$$('#days i').forEach(i=>i.style.height='0');
   raf2(()=>{ring(p);animateValue($('readinessNumber'),0,p);$$('#days i').forEach(i=>i.style.height=i.dataset.h*1.4+'px');if(M.time){const m=Math.round(timeOf(M.t));animateValue($('tH'),0,Math.floor(m/60));animateValue($('tM'),0,m%60);}});
 }
-/* 원본 replayGrowthAnimation 그대로: 7일 앞의 값에서 지금 값으로. 단계를 넘었으면 이번 단계의 처음부터 */
-function replayGrowth(){
-  const pc=document.querySelector('.profile-card'),l=subjects(),g=l[0],st=step(g.n,roadOf(D?.g?.total||1000)),from=g.prev<st.a?0:Math.round((g.prev-st.a)/(st.b-st.a)*100),mp=$('masterProgress'),r=$('readinessRing');
-  scrollTo({top:0,behavior:'smooth'});pc.classList.remove('growth-pulse');void pc.offsetWidth;pc.classList.add('growth-pulse');mp.style.transition=r.style.transition='none';ring(from);$('readinessNumber').textContent=from;$('solved').textContent=num(g.prev);
-  raf2(()=>{mp.style.transition='width 1.05s cubic-bezier(.2,.75,.2,1)';r.style.transition='stroke-dasharray 1.05s cubic-bezier(.2,.75,.2,1)';ring(st.p);animateValue($('readinessNumber'),from,st.p,900);animateValue($('solved'),g.prev,g.n,900);});
-  l.forEach((s,i)=>{if(s.off||s.n===s.prev)return;const card=document.querySelector(`.subject-card[data-key="${s.key}"]`),bar=card.querySelector('.subject-bar i'),sc=card.querySelector('.score'),fl=card.querySelector('.growth-float');
-    bar.style.transition='none';bar.style.width=(s.key==='grammar'?from:s.pct*s.prev/s.n)+'%';sc.textContent=num(s.prev);
-    setTimeout(()=>{card.classList.remove('growth-pulse');fl.classList.remove('show');void card.offsetWidth;card.classList.add('growth-pulse');fl.classList.add('show');bar.style.transition='width .9s cubic-bezier(.2,.75,.2,1)';bar.style.width=s.pct+'%';animateValue(sc,s.prev,s.n,900);},180+i*125);});
-  setTimeout(()=>toast('7일 전에서 지금까지 자란 만큼이에요'),1200);
-}
 
 /* ---- 과목 자세히 ---- */
 const lv=v=>[0,50,60,70,80,90,100].filter(x=>x<=v).pop(),nx=v=>[50,60,70,80,90,100].find(x=>x>v)||100,seg=v=>v>=100?100:Math.round((v-lv(v))/(nx(v)-lv(v))*100);
@@ -176,22 +166,18 @@ function compare(){
   $$('#detailMetricList .metric-row').forEach((r,i)=>{const m=rows[i];r.querySelector('.metric-target-rail').classList.toggle('show',open);if(!open)return;const f=r.querySelector('.metric-target-from'),a=r.querySelector('.metric-abs-current'),b=r.querySelector('.metric-abs-target');f.style.width='0%';a.style.left=b.style.left=m[3]+'%';setTimeout(()=>{f.style.width=m[2]+'%';b.style.left=m[2]+'%';},80);});
 }
 /* 원본 승급 연출 그대로: 핀이 끝에 닿으면 단계가 오르고 막대가 새로 시작 */
-function growDetail(){
-  const up=rows.findIndex(m=>lv(m[2])>lv(m[3]));
-  $$('#detailMetricList .metric-row').forEach((r,i)=>{const m=rows[i],f=r.querySelector('.metric-progress-fill'),p=r.querySelector('.metric-current-pin'),l=r.querySelector('.metric-rankline b'),n=r.querySelector('.metric-rankline span'),ups=lv(m[2])>lv(m[3]);
-    f.style.transition=p.style.transition='none';setM(r,seg(m[3]));l.textContent=lv(m[3])+'%';n.textContent=`다음 ${nx(m[3])}%`;r.classList.remove('motion-active');
-    raf2(()=>{f.style.transition=p.style.transition='';r.classList.add('motion-active');setM(r,ups?100:seg(m[2]));
-      if(ups)setTimeout(()=>{l.textContent=lv(m[2])+'%';n.textContent=m[2]>=100?'끝':`다음 ${nx(m[2])}%`;f.style.transition=p.style.transition='none';setM(r,0);raf2(()=>{f.style.transition=p.style.transition='';setM(r,seg(m[2]));});
-        if(i===up){$('rankUpText').textContent=`${m[0]} ${lv(m[3])}% → ${lv(m[2])}%`;for(const [e,c] of [[$('rankUpBanner'),'show'],[$('metricPanel'),'rank-flash']]){e.classList.remove(c);void e.offsetWidth;e.classList.add(c);}}},slow(900)+i*60);});});
-}
 
 /* ---- 한장목차 ---- */
+const GROUP_NOTE={g0:'<a href="tree.html#k">★ 영어의 기본 구조</a> · <a href="tree.html#p">가지표로 한눈에 보기</a> · <a href="tree.html#t">용어 가지표</a>',g1:'문법 4–57 · 구문 Ch01–02',g2:'문법 58–85',g3:'문법 86–102 · 구문 Ch03–04',g4:'종합 · 1–3부를 다 본 뒤'};
 function toc(){
   const r=rounds(),weak=new Map(),all=new Map(),did=new Map();for(const w of M.weak)weak.set(w.to.file,(weak.get(w.to.file)||0)+w.miss);
   for(const x of M.meta)if(x[2])all.set(x[2],(all.get(x[2])||0)+1);for(const x of M.g)if(x.to)did.set(x.to.file,(did.get(x.to.file)||0)+1);
-  $('tocGroups').innerHTML=Object.keys(GN).map(g=>{const l=UNITS.filter(u=>u.g===g);return `<section class="unit-group"><div class="section-title"><h3>${GN[g]}</h3><span>${l.length}장</span></div><div class="unit-grid">${l.map(u=>{const tot=all.get(u.file)||0,n=did.get(u.file)||0,k=r[u.id]||{},w=weak.get(u.file);
-    return `<article class="card subject-card interactive unit${k[1]?' done':''}" data-unit="${esc(u.id)}" style="--accent:${GC[g]};--soft-accent:${soft(GC[g])}"><a class="cover" href="${esc(u.file)}" aria-label="${esc(u.name)}"></a><div class="subject-top"><div class="subject-icon">${u.no}</div><span class="mark"></span>${w?`<span class="bad">막힘 ${w}</span>`:''}</div><h4>${esc(u.name)}<i class="tg ${u.tag}" title="${{t:'강사 반영',x:'튜터 보강'}[u.tag]||'교재 기준'}"></i></h4><p>${esc(u.gist)}</p><small class="pg">${esc(u.pages)}</small>${tot?`<div class="subject-bar"><i data-w="${pct(n,tot)}"></i></div><div class="subject-meta"><span>기출 <b>${n}</b> / ${tot}</span></div>`:''}
-    <div class="unit-foot">${TREE[u.id]?`<a href="tree.html#${TREE[u.id]}">가지표</a>`:''}${ESS[u.id]?`<a href="ex.html#${ESS[u.id]}">액기스</a>`:''}${u.extra?`<a href="${esc(A(u.extra[1]))}">연습판</a>`:''}<span class="rnd" role="group" aria-label="복습 회차">${[1,2,3].map(i=>`<button type="button" data-round="${i}" aria-pressed="${!!k[i]}" title="${i}회">${i}</button>`).join('')}</span></div></article>`;}).join('')}</div></section>`;}).join('');
+  $('tocGroups').innerHTML=Object.keys(GN).map(g=>{const l=UNITS.filter(u=>u.g===g);return `<section class="unit-group"><div class="section-title"><h3>${GN[g]}</h3><span>${GROUP_NOTE[g]||l.length+'장'}</span></div><div class="unit-list">${l.map(u=>{const tot=all.get(u.file)||0,n=did.get(u.file)||0,k=r[u.id]||{},w=weak.get(u.file);
+    return `<article class="card unit-row${k[1]?' done':''}" data-unit="${esc(u.id)}" style="--accent:${GC[g]};--soft-accent:${soft(GC[g])}"><a class="cover" href="${esc(u.file)}" aria-label="${esc(u.name)}"></a><div class="subject-icon">${u.no}</div>
+    <div class="unit-main"><h4>${esc(u.name)}${w?`<span class="bad">막힘 ${w}</span>`:''}</h4><p><span class="tag ${u.tag}">${{t:'강사 반영',x:'튜터 보강'}[u.tag]||'교재 기준'}</span><span>${esc(u.pages)}</span><span>${esc(u.gist)}</span></p></div>
+    ${tot?`<div class="unit-exam"><span>기출 <b>${n}</b> / ${tot}</span><div class="subject-bar"><i data-w="${pct(n,tot)}"></i></div></div>`:''}
+    <div class="unit-links">${TREE[u.id]?`<a href="tree.html#${TREE[u.id]}">가지표</a>`:''}${ESS[u.id]?`<a href="ex.html#${ESS[u.id]}">액기스</a>`:''}${u.extra?`<a href="${esc(A(u.extra[1]))}">연습판</a>`:''}</div>
+    <span class="rnd" role="group" aria-label="복습 회차">${[1,2,3].map(i=>`<button type="button" data-round="${i}" aria-pressed="${!!k[i]}" title="${i}회">${i}</button>`).join('')}</span></article>`;}).join('')}</div></section>`;}).join('');
   track($$('#tocGroups .subject-bar i'));
 }
 function round(b){
@@ -260,18 +246,18 @@ const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,wro
 const hashOf=()=>cur==='overview'?'':cur==='subjectDetail'?'#'+(det==='toc'?'toc-progress':det):'#'+cur;
 function show(id,top=true){
   cur=id;$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));const n=id==='subjectDetail'?'overview':id;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
-  const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'서포터':'서포터 - '+title;$('replayGrowthBtn').style.display=D&&(id==='overview'||id==='subjectDetail')?'':'none';
+  const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'서포터':'서포터 - '+title;LOOK(ui,id==='toc');
   VIEWS[id]();if(top)scrollTo({top:0,behavior:'instant'});
 }
 function go(id){const was=hashOf();if(id==='planner'&&cur!=='planner')weekAt=0;show(id);if(hashOf()!==was)history.pushState(null,'',hashOf()||location.pathname+location.search);}
 function route(top){const h=location.hash.slice(1);if(['grammar','syntax','toc-progress'].includes(h)){det=h==='toc-progress'?'toc':h;return show('subjectDetail',top);}show(VIEWS[h]&&h!=='subjectDetail'?h:'overview',top);}
 function nav(){const n=M.open.length;$('nav').innerHTML=NAV.map(x=>`<button data-view="${x[0]}" class="${x[0]===(cur==='subjectDetail'?'overview':cur)?'active':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${x[2]}</svg><span>${x[1]}</span>${x[0]==='wrongs'&&n?`<i>${n}</i>`:''}</button>`).join('');}
 function applyUi(){
-  document.documentElement.dataset.theme=ui.dark?'dark':'light';document.body.classList.toggle('motion-off',!ui.motion);document.body.dataset.motion=ui.level;
+  LOOK(ui,cur==='toc');document.body.classList.toggle('motion-off',!ui.motion);document.body.dataset.motion=ui.level;
   $$('[data-need],[data-feature]').forEach(e=>e.hidden=e.dataset.need==='data'&&!D||e.dataset.need==='time'&&!M.time||!!e.dataset.feature&&!ui[e.dataset.feature]);
   document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';document.querySelector('.bottom-grid').style.gridTemplateColumns=M.time&&ui.studyTime&&D?'':'1fr';
 }
-function got(){if(!D)return;const t=Date.parse(D.at),k=new Date(t+KST).toISOString();$('gotAt').textContent=`${ago(dayNo(t))} ${k.slice(11,16)}`;$('gotHow').textContent='부스터가 켜져 있으면 이 탭을 볼 때마다 새로 와요.';}
+function got(){if(!D)return;const t=Date.parse(D.at),k=new Date(t+KST).toISOString();$('gotAt').textContent='저장됨 '+(dayNo(t)===today()?'':md(dayNo(t))+' ')+k.slice(11,16);}
 function refresh(top){read();nav();got();applyUi();route(top);}
 
 document.addEventListener('click',e=>{
@@ -287,10 +273,10 @@ document.addEventListener('click',e=>{
   else if(d.week){weekAt+=+d.week;planner();}else if(d.toast)toast(d.toast);else if('close' in d)$('displaySettingsModal').classList.remove('show');
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('displaySettingsModal').classList.remove('show');if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.key){e.preventDefault();e.target.click();}});
-$('metricTargetBtn').onclick=compare;$('replayGrowthBtn').onclick=()=>cur==='subjectDetail'?growDetail():replayGrowth();
+$('metricTargetBtn').onclick=compare;
 $('overallTargetToggle').onclick=()=>{const b=$('overallTargetToggle'),o=$('overallTargetShell').classList.toggle('open');b.classList.toggle('open',o);b.firstElementChild.textContent=o?'전체 단계 접기':'전체 단계 보기';};
-$('displaySettingsBtn').onclick=()=>{$('darkToggle').checked=ui.dark;$('motionEnabledToggle').checked=ui.motion;$('motionIntensitySelect').value=ui.level;$$('[data-feature-toggle]').forEach(x=>x.checked=ui[x.dataset.featureToggle]);$('displaySettingsModal').classList.add('show');};
-$('saveDisplaySettings').onclick=()=>{ui.dark=$('darkToggle').checked;$$('[data-feature-toggle]').forEach(x=>ui[x.dataset.featureToggle]=x.checked);ui.motion=$('motionEnabledToggle').checked;ui.level=$('motionIntensitySelect').value;store.set('sup-ui',ui);applyUi();$('displaySettingsModal').classList.remove('show');toast('화면 설정을 바꿨어요');};
+$('displaySettingsBtn').onclick=()=>{$('tocDarkToggle').checked=ui.tocDark;$('restDarkToggle').checked=ui.restDark;$('motionEnabledToggle').checked=ui.motion;$('motionIntensitySelect').value=ui.level;$$('[data-feature-toggle]').forEach(x=>x.checked=ui[x.dataset.featureToggle]);$('displaySettingsModal').classList.add('show');};
+$('saveDisplaySettings').onclick=()=>{ui.tocDark=$('tocDarkToggle').checked;ui.restDark=$('restDarkToggle').checked;$$('[data-feature-toggle]').forEach(x=>ui[x.dataset.featureToggle]=x.checked);ui.motion=$('motionEnabledToggle').checked;ui.level=$('motionIntensitySelect').value;store.set('sup-ui',ui);applyUi();$('displaySettingsModal').classList.remove('show');toast('화면 설정을 바꿨어요');};
 $('mnav').innerHTML=NAV.map(n=>`<button data-view="${n[0]}">${n[1]}</button>`).join('');
 addEventListener('popstate',()=>route(false));
 /* 기록이 새로 왔을 때(find.js가 알림): 보던 자리에서 숫자만 새로 */
