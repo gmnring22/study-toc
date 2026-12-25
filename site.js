@@ -31,7 +31,7 @@ const unitOf=file=>UNITS.find(u=>u.file===file),numOf=id=>UNITS.find(u=>u.id===i
 /* 한 줄의 자리: "u15.html#q=칸%20›%20줄" → {file, unit, line, path, href} */
 const place=href=>{const [file,q='']=String(href||'').split('#q=');if(!/^u\w+\.html$/.test(file))return null;let path=q;try{path=decodeURIComponent(q);}catch{}const u=unitOf(file),steps=path.split(' › ');return {file,unit:u?.name||'',line:steps.at(-1).split(' — ')[0]||u?.name||'',path,href:file+(q?'#q='+encodeURIComponent(path):'')};};
 /* AI가 적은 한 장 목차 줄 이름 "수동태 › 동사 나무 › …"(맨 앞 = 단원 이름, 단원만도 됨) → 자리. 모르는 단원이면 null */
-const placeOf=t=>{const p=String(t||'').split(' › ').map(x=>x.trim()).filter(Boolean),u=UNITS.find(u=>u.name===p[0]&&/^u\d/.test(u.file));return u?place(u.file+(p.length>1?'#q='+encodeURIComponent(p.slice(1).join(' › ')):'')):null;};
+const placeOf=t=>{const p=String(t||'').split(' › ').map(x=>x.trim()).filter(Boolean),u=UNITS.find(u=>u.name===p[0]&&/^u\w+\.html$/.test(u.file));return u?place(u.file+(p.length>1?'#q='+encodeURIComponent(p.slice(1).join(' › ')):'')):null;};
 const ROUNDS='mokcha-rounds',rounds=()=>store.get(ROUNDS,{})||{};
 
 /* ---- 받은 기록에서 셈 ---- */
