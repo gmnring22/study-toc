@@ -294,7 +294,7 @@ const esc=t=>t.replace(/&/g,'&amp;').replace(/~([^~]+)~/g,'<span class="x">$1</s
 const row=r=>`<button class="r" aria-expanded="false"><span class="f">${r[0]}</span><span class="en">${esc(r[1])}</span><span class="d"><span>${r[2]}</span><span>${r[3]}</span></span></button>`;
 const all=()=>[...out.querySelectorAll('.r')];
 function count(){const v=all().filter(r=>!r.closest('details:not([open])')),n=v.filter(r=>r.getAttribute('aria-expanded')=='true').length;$('cnt').textContent=q?`연 줄 ${n} / ${v.length}`:''}
-function draw(){const c=C[cur];document.title='액기스 · '+c[0];$('h').textContent=c[0];$('how').innerHTML='<b>푸는 순서</b> '+c[2]+(c[5]?'<br>'+c[5]:'');
+function draw(){const c=C[cur];document.title='서포터 - 액기스 · '+c[0];$('h').textContent=c[0];$('how').innerHTML='<b>푸는 순서</b> '+c[2]+(c[5]?'<br>'+c[5]:'');
  $('full').textContent=c[0]+' 한 장 전체 보기';$('full').href=c[1];
  out.innerHTML=`<section class="box"><h2>꼭 ${c[3].length}줄</h2>${c[3].map(row).join('')}</section><details class="box"><summary>중요 ${c[4].length}줄 더 보기</summary>${c[4].map(row).join('')}</details>`;
  out.querySelector('details').ontoggle=count;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==cur));$('open').setAttribute('aria-pressed',false);count();const n=$('tabs'),b=n.querySelector('[aria-pressed=true]');n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}
