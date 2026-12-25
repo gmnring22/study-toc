@@ -703,7 +703,7 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .guide-step>i svg{width:22px;height:22px}
 .guide-step.solve>i{background:var(--c2);color:var(--c2t)}
 .guide-step.again>i{background:var(--c3);color:var(--c3t)}
-.guide-step b{display:block;font-size:16px;line-height:22px;font-weight:700;color:var(--text);letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guide-step b{display:block;font-size:16px;line-height:22px;font-weight:700;color:var(--text);letter-spacing:-.015em;word-break:keep-all}
 .guide-step small{display:block;margin-top:2px;font-size:14px;line-height:19px;color:var(--soft);word-break:keep-all}
 .guide-step em{font-style:normal;font-size:16px;font-weight:700;color:var(--text);white-space:nowrap}
 .guide-step>svg{width:14px;height:14px;color:var(--soft)}
