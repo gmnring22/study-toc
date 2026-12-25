@@ -29,7 +29,7 @@
   --slate:#1d3a31; --chalk:#e6efe2; --pen:#ff7c6b;
   --c1:#7fb0ef; --c2:#72c993; --c3:#f0a066; --c4:#c3a0f5; --c5:#5fd0c6; --c6:#ff8f7a; --c7:#e2c25a; color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
 .eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
 h1{font-family:var(--f-display);font-size:clamp(26px,4.4vw,36px);margin:2px 0 0;line-height:1.15;text-wrap:balance}
@@ -122,7 +122,6 @@ footer{font-size:12px;color:var(--mute);line-height:1.6}
 </head>
 <body>
 <main class="wrap">
-  <a class="backlink" href="index.html" onclick="if(history.length>1){history.back();return false}" aria-label="한 장 목차로 돌아가기" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f-body,sans-serif);color:var(--ink,#1f2a3a);background:var(--card,#fff);border:1px solid var(--edge,#d9dfe8);border-radius:999px;padding:10px 16px;text-decoration:none">← 목차</a>
   <header>
     <div class="eyebrow">편입 선행반 · 한 장 목차 · 나무 도식</div>
     <h1>가지표</h1>

@@ -44,7 +44,7 @@ details{margin-top:14px}
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
 @media(max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}nav button{flex:none}}
 </style></head><body><main>
-<div class="top"><a href="index.html">← 목차</a><a id="full" href="#"></a></div>
+<div class="top"><a id="full" href="#"></a></div>
 <nav id="tabs" aria-label="단원"></nav>
 <h1 id="h"></h1><p class="how" id="how"></p>
 <div class="bar"><button id="quiz" aria-pressed="false">가리고 풀기</button><button id="open" aria-pressed="false">설명 다 열기</button><span id="cnt"></span></div>
@@ -305,4 +305,5 @@ out.onclick=e=>{const r=e.target.closest('.r');if(!r||String(getSelection()))ret
 $('quiz').onclick=()=>{q=!q;$('quiz').setAttribute('aria-pressed',q);out.classList.toggle('quiz',q);$('open').setAttribute('aria-pressed',false);all().forEach(r=>r.setAttribute('aria-expanded',false));count()};
 $('open').onclick=()=>{const v=$('open').getAttribute('aria-pressed')!='true';$('open').setAttribute('aria-pressed',v);all().forEach(r=>r.setAttribute('aria-expanded',v));count()};
 const go=()=>{const k=+location.hash.slice(1);if(C[k])cur=k;draw()};onhashchange=go;go();
-}</script></body></html>
+}</script>
+<script src="find.js"></script></body></html>
