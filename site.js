@@ -81,7 +81,20 @@ const roadOf=total=>[...ROAD.filter(x=>x<total),total];
 /* ---- 화면 ---- */
 const NAV=[['overview','홈','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['toc','한장목차','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3" stroke-linecap="round"/>'],['wrongs','오답노트','<path d="M6 3h9l4 4v14H6z"/><path d="m10 11 5 5M15 11l-5 5"/>'],['reading','독해','<path d="M3 5.500A3.500 3.500 0 0 1 6.500 2H11v17H6.500A3.500 3.500 0 0 0 3 22V5.500Z"/><path d="M21 5.500A3.500 3.500 0 0 0 17.500 2H13v17h4.500A3.500 3.500 0 0 1 21 22V5.500Z"/>'],['universities','대학','<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M6 12.500V17l6 3 6-3v-4.500"/><path d="M21 10v6"/>'],['planner','시간표','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17h3"/>']];
 const dayName=n=>{const k=keyOf(n);return `${Number(k.slice(5,7))}월 ${Number(k.slice(8))}일 ${W[wday(n)]}요일`;};
-const TITLE={overview:()=>[dayName(M.t),'지금 위치와 오늘 남은 것'],subjectDetail:()=>['과목별 진도',subjects().find(s=>s.key===det).name],toc:()=>['문법 한 장씩','한장목차'],wrongs:()=>['틀린 문제와 애매 · 모름 문장','오답노트'],reading:()=>['지문과 문제','독해'],universities:()=>['대학별 기출','대학'],planner:()=>['계획과 실제','시간표']};
+/* 홈 인사: 열 때마다 그 시간대에서 하나(바로 앞에 나온 것은 빼고). 시간대가 바뀌면 새로 */
+const HELLO={
+  새벽:['조용해서 집중하기 좋은 시간이에요','새벽에도 왔네요','딱 한 장만 보고 잘까요?','오늘은 여기까지 해도 돼요','늦은 시간까지 고생 많아요','물 한 잔 마시고 할까요?','졸리면 내일 해도 괜찮아요'],
+  아침:['좋은 아침이에요','오늘은 뭐부터 볼까요?','가볍게 한 문제부터 시작해요','어제 틀린 것부터 볼까요?','머리가 제일 맑은 시간이에요','커피 한 잔 하고 시작할까요?','오늘도 와 줘서 반가워요'],
+  낮:['오후도 가 볼까요?','밥은 먹었어요?','졸리면 짧은 것부터 해요','지금 한 문제, 어때요?','다시 앉은 것부터 대단해요','오늘 어디까지 왔는지 볼까요?','한 단원만 집중해 볼까요?'],
+  저녁:['저녁은 먹었어요?','오늘 남은 것만 볼까요?','한 단원만 더 볼까요?','여기서부터는 천천히 가요','오늘도 잘 버텼어요','틀린 것만 가볍게 볼까요?','저녁 공부, 시작해 볼까요?'],
+  밤:['오늘도 수고했어요','자기 전에 틀린 것만 볼까요?','하나만 더 보고 쉴까요?','마무리하기 좋은 밤이에요','오늘 본 것만 훑어볼까요?','조금만 더 하고 푹 자요','오늘 하루도 잘 해냈어요']};
+let hi=['',''];
+function hello(){
+  const h=new Date(now()+KST).getUTCHours(),k=h<5?'새벽':h<11?'아침':h<17?'낮':h<22?'저녁':'밤';
+  if(hi[0]!==k){const was=store.get('sup-hello',''),l=HELLO[k].filter(x=>x!==was);hi=[k,l[Math.floor(Math.random()*l.length)]];store.set('sup-hello',hi[1]);}
+  return hi[1];
+}
+const TITLE={overview:()=>[dayName(M.t),hello()],subjectDetail:()=>['과목별 진도',subjects().find(s=>s.key===det).name],toc:()=>['문법 한 장씩','한장목차'],wrongs:()=>['틀린 문제와 애매 · 모름 문장','오답노트'],reading:()=>['지문과 문제','독해'],universities:()=>['대학별 기출','대학'],planner:()=>['계획과 실제','시간표']};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1700);}
 
 const RING=2*Math.PI*60;

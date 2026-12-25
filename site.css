@@ -688,8 +688,7 @@ button.priority{width:100%;font:inherit;text-align:left;cursor:pointer;color:inh
 .week-block.free{border-left-color:var(--line-strong);background:transparent;opacity:.72}
 .week-col .none{display:block;margin-top:12px;color:var(--soft);font-size:11.5px}
 .event-type.free{background:var(--surface-2);color:var(--muted)}
-button.priority{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0;padding-right:0}
-button.priority:last-child{border-bottom:0}
+button.priority{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0 0}
 button.priority:hover b{color:var(--blue-2)}
 .today-timeline{max-height:432px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .continue-actions .btn{justify-content:center}
@@ -732,3 +731,4 @@ button.priority:hover b{color:var(--blue-2)}
 @media(min-width:1101px){.unit-main:has(+.unit-links:empty){grid-column:2/5}
 .unit-links:empty{display:none}}
 .view{scroll-margin-top:2000px}
+#topTitle{word-spacing:.14em}
