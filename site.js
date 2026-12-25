@@ -98,34 +98,41 @@ const TITLE={overview:()=>[dayName(M.t),hello()],subjectDetail:()=>['과목별 �
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1700);}
 
 const RING=2*Math.PI*60;
-const ring=p=>{$('masterProgress').style.width=p+'%';$('readinessRing').style.strokeDasharray=RING*p/100+' '+RING;};
+const ring=p=>{$('readinessRing').style.strokeDasharray=RING*p/100+' '+RING;};
 const track=(els,w)=>{for(const e of els)e.style.width='0%';raf2(()=>{for(const e of els)e.style.width=(w?w(e):e.dataset.w)+'%';});};
 const unitRate=(l,k=x=>x.to?.unit||'그 밖')=>{const m=new Map();for(const x of l){const u=k(x),r=m.get(u)||{n:0,ok:0};r.n++;if(x.ok)r.ok++;m.set(u,r);}return m;};
 
 function overview(){
-  const total=D?.g?.total||1000,road=roadOf(total),n=M.g.length,ok=M.g.filter(x=>x.ok).length,st=step(n,road),up=n-before(M.g).length,min=D?.g?.min||10,bad=M.g.filter(x=>!x.ok).length;
-  $('firstCard').hidden=!!D;$('heroIcon').innerHTML=ICON.grammar;$('solvedOf').textContent=`/ ${num(total)}문제`;
-  $('heroLine').innerHTML=n?`맞음 ${pct(ok,n)}% · 최근 7일 <span class="up">+${up}</span>`:'아직 푼 문제가 없어요';$('heroWrong').textContent=`틀린 문제 ${bad}`;
-  $('nextPill').textContent=num(st.b)+'문제';$('nextLeft').textContent=n>=total?'끝까지 풀었어요':`${st.b-n}문제 남음`;$('mileA').textContent=num(st.a);$('mileB').textContent=num(st.b);
-  const rates=[...unitRate(M.g)].filter(([,r])=>r.n>=3&&r.ok<r.n).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
-  $('nextNote').innerHTML=`하루 ${min}문제면 <b>${Math.ceil((st.b-n)/min)}일</b> 뒤 도착${rates?` · 지금 가장 약한 곳은 <b>${esc(rates[0])}</b>`:''}`;
+  const total=D?.g?.total||1000,road=roadOf(total),n=M.g.length,ok=M.g.filter(x=>x.ok).length,st=step(n,road),up=n-before(M.g).length,min=D?.g?.min||10;
+  $('firstCard').hidden=!!D;$('solvedOf').textContent=`/ ${num(total)}문제`;
+  $('nextLeft').innerHTML=n>=total?'끝까지 풀었어요':`${num(st.b)}문제까지 ${st.b-n}문제<small>하루 ${min}문제면 ${Math.ceil((st.b-n)/min)}일</small>`;
+  $('heroLine').innerHTML=`<div>맞음<b>${n?pct(ok,n)+'%':'–'}</b></div><div>최근 7일<b>+${up}</b></div>`;
   $('roadTitle').textContent=`기출 ${num(total)}문제`;$('roadNow').textContent=`${num(n)}문제 · ${pct(n,total)}%`;$('roadEndName').textContent=`하루 ${min}문제로 끝나는 날`;{const e=M.t+Math.ceil((total-n)/min),k=keyOf(e);$('roadEnd').textContent=`${k.slice(0,4)}년 ${Number(k.slice(5,7))}월 ${Number(k.slice(8))}일`;}
   const at=road.findLastIndex(x=>x<=n);$('overallRankRoad').innerHTML=road.map((t,i)=>`<div class="rank-road-step ${i<=at?'done':i===at+1?'current':i===road.length-1?'target':''}"><div class="rank-road-dot"></div><span>${num(t)}</span></div>`).join('');
-  todayLeft(min);
+  guide(min);
   $('subjectGrid').innerHTML=subjects().map(s=>`<article class="card subject-card interactive${s.off?' off':''}" data-key="${s.key}" role="button" tabindex="0" aria-label="${s.name}" style="--accent:${s.color};--soft-accent:${soft(s.color)}"><div class="subject-top"><div class="subject-icon">${ICON[s.key]}</div><div class="trend ${s.n-s.prev>0?'':'flat'}">${s.n-s.prev>0?`+${s.n-s.prev} ↑`:'→'}</div></div><div class="growth-float">+${s.n-s.prev||0}</div><h4>${s.name}</h4><div class="score-line"><div class="score">${s.off?'–':num(s.n)}</div><small>${s.off?'':'/ '+s.all}</small></div><div class="subject-bar"><i data-w="${s.pct||0}"></i></div><div class="subject-meta"><span>${s.off?'자료가 오면 열려요':s.left}</span><span>${s.right||''}</span></div></article>`).join('');
   $('gapList').innerHTML=M.weak.slice(0,5).map(w=>`<a class="gap-row" href="${esc(w.to.href)}"><div class="gap-label"><b>${esc(w.to.line)}</b><span>${esc([w.to.unit,...w.to.path.split(' › ').slice(0,-1)].join(' › '))}</span></div><div class="gap-track"><i data-w="${w.miss/w.n*100}"></i></div><div class="gap-value">${w.n}번 중 ${w.miss}</div></a>`).join('')||'<div class="empty small"><span>막힌 줄이 아직 없어요</span></div>';
   recent();if(M.time)time();
 }
-function todayLeft(min){
-  const g=D?.g||{},syn=[...M.last.values()].filter(x=>!x.ok).length,rows=[],yes=M.g.filter(x=>!x.ok&&x.day===M.t-1&&x.to),old=yes.length?yes:M.g.filter(x=>!x.ok&&x.to&&x.day<=M.t).slice(-10);
+const GI={see:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 11 4.189 C 8.289 2.842 4.793 2.662 1.725 3.539 C 1.296 3.661 1 4.054 1 4.5 V 18.5 C 1 18.814 1.147 19.11 1.398 19.299 C 1.648 19.488 1.973 19.548 2.275 19.462 C 5.549 18.526 9.191 19.033 11.375 20.781 C 11.741 21.073 12.259 21.073 12.625 20.781 C 14.809 19.033 18.451 18.526 21.725 19.462 C 22.027 19.548 22.352 19.488 22.602 19.299 C 22.853 19.11 23 18.814 23 18.5 V 4.5 C 23 4.054 22.704 3.661 22.275 3.539 C 19.207 2.662 15.711 2.842 13 4.189 V 15 C 13 15.552 12.552 16 12 16 C 11.448 16 11 15.552 11 15 L 11 4.189 Z" fill="currentColor"/></g></svg>`,solve:`<svg viewBox="0 0 24 24" fill="none"><g><g><path d="M 14.224 2.974 C 14.91 2.288 16.002 1.953 17.008 2.41 C 18.963 3.3 20.431 4.81 21.439 6.857 C 21.943 7.881 21.642 9.04 20.909 9.774 L 18.735 11.95 L 11.999 5.195 L 14.224 2.974 Z" fill="currentColor"/><path d="M 10.583 6.608 L 2.991 14.188 C 2.485 14.694 2.2 15.38 2.2 16.096 V 20.842 C 2.2 21.337 2.601 21.738 3.096 21.738 H 7.838 C 8.553 21.738 9.239 21.454 9.745 20.948 L 17.322 13.364 L 10.583 6.608 Z" fill="currentColor"/></g></g></svg>`,again:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 12.146 1.55 C 6.309 1.55 1.55 6.208 1.55 12 C 1.55 17.791 6.309 22.45 12.146 22.45 C 17.076 22.45 21.229 19.136 22.411 14.618 C 22.579 13.977 22.195 13.321 21.554 13.154 C 20.913 12.986 20.257 13.37 20.089 14.011 C 19.183 17.475 15.982 20.05 12.146 20.05 C 7.599 20.05 3.95 16.431 3.95 12 C 3.95 7.569 7.599 3.95 12.146 3.95 C 14.942 3.95 17.397 5.316 18.878 7.4 H 16.4 C 15.737 7.4 15.2 7.938 15.2 8.6 C 15.2 9.263 15.737 9.8 16.4 9.8 H 21.4 C 22.063 9.8 22.6 9.263 22.6 8.6 V 3.6 C 22.6 2.938 22.063 2.4 21.4 2.4 C 20.737 2.4 20.2 2.938 20.2 3.6 V 5.204 C 18.255 2.965 15.37 1.55 12.146 1.55 Z" fill="currentColor"/></g></svg>`,go:`<svg viewBox="0 0 24 24" fill="none"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M 8.276 2.761 C 7.895 3.16 7.91 3.793 8.31 4.174 L 16.55 12.022 L 8.31 19.869 C 7.91 20.25 7.895 20.883 8.276 21.283 C 8.657 21.683 9.29 21.698 9.69 21.317 L 18.69 12.746 C 18.888 12.558 19 12.296 19 12.022 C 19 11.749 18.888 11.487 18.69 11.298 L 9.69 2.726 C 9.29 2.345 8.657 2.361 8.276 2.761 Z" fill="currentColor"/></g></svg>`,ok:`<svg viewBox="0 0 24 24" fill="none"><g><path d="M 22.552 3.164 C 21.814 2.583 20.745 2.711 20.164 3.448 L 9.563 16.912 L 3.727 10.823 C 3.078 10.146 2.001 10.123 1.324 10.773 C 0.646 11.422 0.623 12.498 1.273 13.176 L 8.462 20.676 C 8.803 21.032 9.28 21.222 9.772 21.198 C 10.263 21.174 10.72 20.938 11.025 20.552 L 22.836 5.552 C 23.416 4.814 23.289 3.745 22.552 3.164 Z" fill="currentColor"/></g></svg>`};
+/* 길라잡이: 최근 7일에 가장 많이 틀린 단원 → 그 안에서 가장 많이 막힌 줄 → 오늘 몫 → 다시 볼 것 */
+function guide(min){
+  const g=D?.g||{},top=m=>[...m].sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)||a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
   /* 날이 바뀐 뒤 아직 새로 안 받았으면 오늘 몫을 다시 셈 */
-  const same=D&&dayNo(Date.parse(D.at))===M.t,n=same?g.n:0,late=same?g.late:(g.left||0),left=same?g.left:min+(g.left||0);
-  if(left)rows.push(['문법 기출',late?`오늘 ${Math.max(0,left-late)} + 밀림 ${late}`:`오늘 ${Math.min(n||0,min)} / ${min}`,left+'문제','']);
-  if(M.bad.some(x=>x.kind==='grammar'&&!x.fixed))rows.push(['틀린 기출','아직 안 고친 것',M.open.filter(x=>x.kind==='grammar').length+'문제','grammar']);
-  if(syn)rows.push(['구문 예문','애매 · 모름',syn+'문장','syntax']);
-  const m=[...unitRate(old,x=>x.to.unit)].sort((a,b)=>b[1].n-a[1].n)[0],line=m&&[...unitRate(old.filter(x=>x.to.unit===m[0]),x=>x.to.line)].sort((a,b)=>b[1].n-a[1].n)[0]?.[0];
-  $('leftText').innerHTML=!D?'':m?`${yes.length?'어제':'최근에'} <b>${esc(m[0])}</b>에서 ${m[1].n}번 틀렸어요. 「${esc(line)}」 줄을 한 번 보고 풀면 좋아요.`:left?'오늘 몫을 풀면 여기에 약한 곳이 나와요.':'오늘 몫을 다 했어요.';
-  $('leftList').innerHTML=rows.map((r,i)=>`<${r[3]?`button data-bad="${r[3]}"`:'div'} class="priority"><div class="left"><div class="num">${i+1}</div><div><b>${r[0]}</b><span>${r[1]}</span></div></div><span>${r[2]}</span></${r[3]?'button':'div'}>`).join('')||(D?'<div class="priority"><div class="left"><div class="num">✓</div><div><b>남은 것이 없어요</b><span>오늘 몫 끝</span></div></div></div>':'');
+  const same=D&&dayNo(Date.parse(D.at))===M.t,late=same?g.late:(g.left||0),left=same?g.left:min+(g.left||0);
+  const week=M.g.filter(x=>x.to&&x.day>M.t-7),pool=week.some(x=>!x.ok)?week:M.g.filter(x=>x.to).slice(-30),u=top(unitRate(pool,x=>x.to.unit)),miss=u?u[1].n-u[1].ok:0,mine=miss?pool.filter(x=>!x.ok&&x.to.unit===u[0]):[];
+  const line=mine.length&&top(unitRate(mine,x=>x.to.href)),to=line&&mine.find(x=>x.to.href===line[0]).to,stuck=line?line[1].n:0,name=to&&(to.line===to.unit?to.unit:to.line.length>16?to.line.split(' : ')[0]:to.line);
+  const wrong=M.open.filter(x=>x.kind==='grammar').length,syn=[...M.last.values()].filter(x=>!x.ok).length,rows=[];
+  if(to)rows.push(['see',`<a href="${esc(to.href)}"`,name,to.line===to.unit?'한장목차에서 먼저 보기':`${to.unit} 한장목차에서 먼저 보기`,'','a']);
+  rows.push(left?['solve','<div','기출 문법',late?`오늘 ${Math.max(0,left-late)} + 밀림 ${late} · 부스터에서`:'오늘 몫 · 부스터에서',left+'문제','div']:['solve done','<div','기출 문법','오늘 몫을 다 풀었어요','','div']);
+  if(wrong)rows.push(['again','<button data-bad="grammar"','틀린 기출 다시',syn?`구문 예문 ${syn}문장도 있어요`:'아직 안 고친 것',wrong+'문제','button']);
+  else if(syn)rows.push(['again','<button data-bad="syntax"','구문 예문 다시','애매 · 모름',syn+'문장','button']);
+  $('gdTitle').textContent=to?`${to.unit}부터 잡고 가요`:left?'오늘 몫부터 풀어 봐요':'오늘 할 건 다 했어요';
+  $('gdWhy').innerHTML=to?`${pool===week?'최근 7일 동안':'최근에'} <b>${esc(to.unit)} ${u[1].n}문제 중 ${miss}문제</b>를 틀렸어요. ${to.line===to.unit?'한장목차를':`<b>「${esc(name)}」</b> 줄을`} 먼저 보고 풀면 훨씬 쉬워요.`:'푼 기록이 쌓이면 약한 곳부터 골라 드릴게요.';
+  const last=to?M.g.filter(x=>x.to?.unit===to.unit).slice(-7):[];$('gdDots').innerHTML=last.length>1?`<span>${esc(to.unit)} 최근 ${last.length}문제</span><div>${last.map(x=>`<i class="${x.ok?'o':'x'}" title="${ago(x.day)} · ${x.ok?'맞음':'틀림'}">${x.ok?GI.ok:'✕'}</i>`).join('')}</div>`:'';
+  const go=$('gdGo');go.hidden=!to;if(to){go.href=to.href;go.firstElementChild.textContent='지금 보러 가기';}
+  const at=blocks(M.t).find(b=>b.study&&/문법/.test(b.name)&&b.end>Math.floor((now()+KST)%DAY/6e4));$('gdWhen').textContent=at?`문법 시간 ${clock(at.start)}`:'';
+  $('gdSteps').innerHTML=rows.map(([k,tag,b,s,n,end])=>`${tag} class="guide-step ${k}"><i>${k==='solve done'?GI.ok:GI[k]}</i><span><b>${esc(b)}</b><small>${esc(s)}</small></span><em>${n}</em>${end==='div'?'<span></span>':GI.go}</${end}>`).join('');
 }
 function recent(){
   const m=new Map();for(const x of [...M.g,...M.s]){const k=x.day+x.kind,r=m.get(k)||{day:x.day,kind:x.kind,l:[]};r.l.push(x);m.set(k,r);}
@@ -145,8 +152,8 @@ function time(){
   $('weekBars').innerHTML=rows.map(([s,m])=>`<div class="evidence-row"><span>${esc(T.name(s))}</span><div class="mini-track"><i data-w="${m/rows[0][1]*100}" style="background:${esc(T.color(s))}"></i></div><b>${hm(m)}</b></div>`).join('')||'<div class="empty small"><span>이번 주 기록이 아직 없어요</span></div>';
 }
 function fillOverview(){
-  const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);$('solved').textContent=num(M.g.length);track($$('#gapList i,#weekBars i,#subjectGrid .subject-bar i,#dayBar'));$$('#days i').forEach(i=>i.style.height='0');
-  raf2(()=>{ring(p);animateValue($('readinessNumber'),0,p);$$('#days i').forEach(i=>i.style.height=i.dataset.h*1.4+'px');if(M.time){const m=Math.round(timeOf(M.t));animateValue($('tH'),0,Math.floor(m/60));animateValue($('tM'),0,m%60);}});
+  const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);animateValue($('solved'),0,M.g.length);track($$('#gapList i,#weekBars i,#subjectGrid .subject-bar i,#dayBar'));$$('#days i').forEach(i=>i.style.height='0');
+  raf2(()=>{ring(p);$$('#days i').forEach(i=>i.style.height=i.dataset.h*1.4+'px');if(M.time){const m=Math.round(timeOf(M.t));animateValue($('tH'),0,Math.floor(m/60));animateValue($('tM'),0,m%60);}});
 }
 
 /* ---- 과목 자세히 ---- */
