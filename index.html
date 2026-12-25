@@ -3,315 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<title>서포터</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151c">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>서포터 - 한 장 목차</title>
-<meta name="claude:search" content="편입 영어 문법을 단원별 한 장으로 정리한 목차. 단원을 눌러 정리 장을 열고, 복습 회차를 체크한다. 꿀팁 노트, 단어 번호순 구문 예문, 문제 세트, 습득 지도도 함께 묶여 있다. 맨 위 검색창에 문법 이름이나 영어 표현을 치면 모든 장에서 해당 줄을 찾아 바로 이동한다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
-<style>
-:root{
-  --paper:#fbfbf7; --grid:#e6ebf2; --ink:#1f2a3a; --mute:#647083; --line:#9aa7b8; --card:#ffffff; --edge:#d9dfe8;
-  --pen:#c4372b; --ok:#2f7d4a; --slate:#24443a; --chalk:#eef3ea;
-  --f-display:"Gowun Batang","AppleMyungjo",serif;
-  --f-body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  --f-pen:"Nanum Pen Script","Gowun Batang",cursive;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
-  --pen:#ff7c6b; --ok:#6fcf8f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#14171c; --grid:#1d222a; --ink:#e7ebf1; --mute:#9aa4b3; --line:#566173; --card:#1b1f26; --edge:#2b313b;
-  --pen:#ff7c6b; --ok:#6fcf8f; color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
-.wrap{max-width:980px;margin:0 auto;padding:26px 16px 48px;display:grid;gap:18px}
-.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--mute)}
-h1{font-family:var(--f-display);font-size:clamp(28px,5vw,40px);margin:4px 0 0;line-height:1.1}
-.rule{font-family:var(--f-pen);font-size:22px;color:var(--pen);margin:4px 0 0;line-height:1.25}
-.board{background:var(--slate);color:var(--chalk);border:6px solid #6b4f34;border-radius:14px;padding:12px 16px;display:grid;gap:6px}
-.board h2{margin:0;font-family:var(--f-display);font-size:19px;color:#fff}
-.board p{margin:0;font-size:13.5px}
-.board b{color:#ffe08a}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);align-items:center}
-.tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
-.tag.t{color:var(--ok)} .tag.b{color:var(--mute)} .tag.x{color:var(--pen)}
-section.grp{display:grid;gap:8px}
-section.grp h2{margin:0;font-family:var(--f-display);font-size:20px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-section.grp h2 small{font-family:var(--f-body);font-size:12px;color:var(--mute);font-weight:500}
-ol.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.item{background:var(--card);border:1px solid var(--edge);border-left:5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center}
-.item.done{border-left-color:var(--ok)}
-.item.ljh .num{color:#1c7a44}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .item.ljh .num{color:#7fd39b}}
-:root[data-theme="dark"] .item.ljh .num{color:#7fd39b}
-.num{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--pen);text-align:center}
-.main{min-width:0;display:grid;gap:2px}
-.main a{font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
-.main a:hover,.main a:focus-visible{text-decoration:underline;text-underline-offset:3px}
-.main .meta{font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-.main .extra a{font-family:var(--f-body);font-weight:500;font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:2px}
-.rounds{display:flex;gap:4px;align-items:center}
-.treebtn{font-size:11.5px;font-weight:600;color:var(--chalk);background:var(--slate);border-radius:999px;padding:4px 9px;text-decoration:none;margin-right:4px;white-space:nowrap}
-.treebtn.ess{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.treebtn:hover{opacity:.9}
-.rounds label{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--mute);cursor:pointer;gap:1px}
-.rounds input{width:18px;height:18px;margin:0;accent-color:var(--ok);cursor:pointer}
-.sum{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.tool{font:inherit;font-size:12.5px;border:1px solid var(--edge);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 10px;cursor:pointer}
-.find{display:grid;gap:8px}
-.fbar{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:4px 6px 4px 14px}
-.fbar:focus-within{border-color:var(--pen)}
-.fbar input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:500 16px/1.4 var(--f-body);padding:9px 0}
-.fbar input:focus-visible{outline:0}
-.fbar input::-webkit-search-cancel-button{display:none}
-.fbar button{border:0;background:none;color:var(--mute);font:500 13px var(--f-body);padding:10px;cursor:pointer}
-#fmsg{font-size:13px;color:var(--mute);margin:0}
-#fres{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-#fres a{display:grid;gap:2px;background:var(--card);border:1px solid var(--edge);border-left:4px solid var(--ok);border-radius:10px;padding:9px 12px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-#fres a.note{border-left-color:var(--line)}
-#fres a:hover,#fres a:focus-visible{border-color:var(--pen)}
-#fres small{font-size:12px;color:var(--mute)}
-#fres span{font-weight:600}#fres em{font-style:normal;font-size:13px;color:var(--mute)}
-#fres mark{background:#ffe08a;color:#1f2a3a;border-radius:3px;padding:0 1px}
-footer{font-size:12px;color:var(--mute);line-height:1.6}
-@media (max-width:520px){.item{grid-template-columns:1.8em minmax(0,1fr)}.rounds{grid-column:2}}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
-</style>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <div class="eyebrow">편입 선행반 · 튜토리얼2 문법(104p) · 구문(66p)</div>
-    <h1>한 장 목차</h1>
-    <p class="rule">기초 3장 + 교재 순서대로 17장 + 종합 2장 · 한 장씩 "전부 가리기 → 칠판판 백지 재현"</p>
-  </header>
-
-  <section class="find" id="findbox" role="search" aria-label="목차 검색">
-    <div class="fbar"><input id="fq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="검색 · 예: 가목적어, to have p.p., so that" aria-label="문법 · 표현 검색"><button type="button" id="fx" hidden>지우기</button></div>
-    <p id="fmsg" aria-live="polite" hidden></p>
-    <ol id="fres"></ol>
-  </section>
-
-  <section class="board" aria-label="쓰는 법">
-    <h2>✍ 복습 루틴</h2>
-    <p>① 한 장을 열고 <b>전부 가리기</b> → ② 맨 위 <b>칠판판</b>을 백지에 써 보기 → ③ 가린 칸을 눌러 채점 → ④ 맨 아래 <b>백지 체크</b> 표시 → ⑤ 이 목차에서 회차(1·2·3) 체크</p>
-    <p>⚠ 표시 = 교재 오류 · 어색한 예문 / ⭐ = 튜터 추측 · 정리 (강사 기준 아님)</p>
-  </section>
-
-  <div class="legend">
-    <span><span class="tag t">강사 반영</span> 수업 자막·칠판 확인해서 만든 장</span>
-    <span><span class="tag b">교재 기준</span> 교재만 보고 만든 장 (수업 후 고칠 수 있음)</span>
-    <span><span class="tag x">튜터 보강</span> 교재 · 수업 밖 기초를 튜터가 모은 장</span>
-    <span class="sum" id="sum"></span>
-    <button type="button" class="tool" id="clear">회차 체크 지우기</button>
-  </div>
-
-  <section class="grp" aria-label="기초">
-    <h2>0부 · 기초 <small>먼저 보는 장 · <a href="tree.html#k" style="color:inherit">★ 영어의 기본 구조</a> · <a href="tree.html#p" style="color:inherit">가지표로 한눈에 보기</a> · <a href="tree.html#t" style="color:inherit">용어 가지표</a></small></h2>
-    <ol class="list" id="g0"></ol>
-  </section>
-  <section class="grp" aria-label="동사">
-    <h2>1부 · 문장과 동사 <small>문법 4–57 · 구문 Ch01–02</small></h2>
-    <ol class="list" id="g1"></ol>
-  </section>
-  <section class="grp" aria-label="품사">
-    <h2>2부 · 품사 <small>문법 58–85</small></h2>
-    <ol class="list" id="g2"></ol>
-  </section>
-  <section class="grp" aria-label="잇기">
-    <h2>3부 · 잇기와 비교 <small>문법 86–102 · 구문 Ch03–04</small></h2>
-    <ol class="list" id="g3"></ol>
-  </section>
-  <section class="grp" aria-label="문장 전체">
-    <h2>4부 · 문장 전체 <small>종합 · 1–3부를 다 본 뒤</small></h2>
-    <ol class="list" id="g4"></ol>
-  </section>
-
-  <footer>회차 체크는 이 기기 브라우저에만 저장돼요 (다른 기기와 공유 안 됨). 쪽수는 모두 인쇄 쪽 기준.</footer>
-</main>
-<script src="find.js"></script>
-<script>
-(function(){
-const MAP = {"ub": "ub", "ut": "ut", "uj": "uj", "ux": "ux", "us": "us", "up": "up", "uq": "uq", "u00": "u00", "AzzSQpb6AQEMgihPMKvFJy": "u01", "2Bq1zuZiNnswU3EWUnWx48": "u02", "W424D3fLkZPm3SAEvF9WHm": "u03", "6YzupJvDmPekQKqCzG7ktL": "u04", "HhZqBMFsDCFXnT2hrKXfsL": "u05", "XSReU34VW7X9MphPXq9wGn": "u06", "PNhtE7CwPnrdx8gR9Ybtod": "u07", "3sajSZmWtyYg4cUmys5c15": "u07b", "Y25NHRKKYaZD4iiT2cFR1S": "u08", "SiTh8rXq8vCDX6v3BsPnhp": "u09", "36omAEnperurQ9q84uvHhi": "u10", "RdH3JPKDqUkGk2ZUU5AzHy": "u11", "Bq9jD7Ne4cGXmzsnxJHDNx": "u12", "XjY9YZLtvyycrau7FgxQQT": "u13", "GepSo9MUpgnwB4MQ9k1KDq": "u14", "J4untCFruLxXWFXMjA4ykU": "u15", "FPbF8hcbtpfusunfi5o4Qe": "u16", "VjRR8U3ykdXhTSyriLxbac": "u17", "u18": "u18", "u19": "u19"};
-const A = id => id.indexOf('.html')>-1 ? id : MAP[id] ? MAP[id] + '.html' : 'https://claude.ai/artifact/' + id;
-const DATA = [
-  ['g0','영어의 기본 구조','ub','도식 수정본 · 백지 도식화용','t','구와 절 · 품사 · 절 3종 · 동사 · 시제 · 준동사 · 가정법 — 줄 누르면 설명'],
-  ['g0','꿀팁 노트','ut','날짜별 · 대화 중 정리','x','전치사 + that절 ✕ · There be 수 일치 · seem to · 4·5형식 판정 — 줄 누르면 설명'],
-  ['g0','문제 세트','ux','굿노트 랜덤02–03 · 문제별 바로가기','x','구문 6 · 퀴즈 6 — 누르면 그 장의 그 칸으로 이동'],
-  ['g0','구문 예문','uv.html','토익+ 751–900 · 단어 번호순 · 50개씩','x','번호 · 단어 · 문장 → 버튼 누르면 그 장의 그 줄로'],
-  ['g0','습득 지도','um.html','칸별 ⚪ · 🔴 · 🟡 · 🟢 · 근거 있을 때만 표시','x','칸 이름 누르면 그 장의 그 칸으로 · 🔴 · ⚪만 걸러 보기'],
-  ['g0','이진희 필기노트','uj','기초반 11/10–12/10 · 날짜별','t','다음 수업 시작점 · ⭐ 시험 포인트 · 부정사 · 동사 001–030 — 다음 수업 따라가기용'],
-  ['g0','이수민 필기노트','us','선행반 9/7–10/28 · 파트별','t','성분 → 비교 16파트 · ⭐ 출제 포인트 · 교재 정정 · 풀이 원칙'],
-  ['g0','인칭과 동사 변화','up','문법 6 · 11 · PRESTART · 9/7','t','수 일치 · 3단 변화 · 헷갈리는 짝 · 자타 (생기초 실수 0)'],
-  ['g0','품사 · 성분','u00','문법 4–5 · 구문 6–7 · 9/7 · 9/9','t','성분 → 품사 · 전명구 · 명형부 역할 (0번 기초)'],
-  ['g0','의문문 · 문장의 종류','uq','문법 20 · 88 · 10/21–10/26','t','의문사 3종 · 직접 / 간접의문문 · 부가의문문 · 명령 · 감탄 · 부정'],
-  ['g1','문장 형식','AzzSQpb6AQEMgihPMKvFJy','문법 4–11 · 구문 6–16','t','성분 · 1–5형식 · 덩어리 묶기'],
-  ['g1','시제','2Bq1zuZiNnswU3EWUnWx48','문법 12–17 · 구문 20–26','t','12시제 격자 · 완료 4용법'],
-  ['g1','부정사','W424D3fLkZPm3SAEvF9WHm','문법 18–26 · 구문 27–30','t','3용법 · be to · 원형부정사'],
-  ['g1','동명사','6YzupJvDmPekQKqCzG7ktL','문법 28–33 · 구문 31–33','t','Ving 한눈에 · 자리 4 · to V vs Ving · 의미상 주어 · 관용'],
-  ['g1','분사','HhZqBMFsDCFXnT2hrKXfsL','문법 34–40 · 구문 34–36','t','분사 · 분사구문'],
-  ['g1','수동태','XSReU34VW7X9MphPXq9wGn','문법 42–45 · 구문 37–39','t','동사 나무 · 쓰는 이유 3 · 4·5형식 · that절 · 구동사'],
-  ['g1','조동사','PNhtE7CwPnrdx8gR9Ybtod','문법 46–51 · 구문 40–43','t','기능 · 서법 도식', ['연습판(조동사 도식)','3sajSZmWtyYg4cUmys5c15']],
-  ['g1','가정법','Y25NHRKKYaZD4iiT2cFR1S','문법 52–57 · 구문 44–46','t','칠판판 · 미래 3종 · 도치 · without'],
-  ['g2','명사','SiTh8rXq8vCDX6v3BsPnhp','문법 58–61','t','가산 · 불가산 · 보통명사화'],
-  ['g2','관사 · 전치사','36omAEnperurQ9q84uvHhi','문법 61–66','t','관사 도식 · 시간 · 장소 · 방향'],
-  ['g2','대명사','RdH3JPKDqUkGk2ZUU5AzHy','문법 68–71','t','인칭 · it · 지시 · 부정 · 수 일치'],
-  ['g2','형용사','Bq9jD7Ne4cGXmzsnxJHDNx','문법 72–78','t','종류 · 수량 · 위치 · 어순 · It is ~'],
-  ['g2','부사','XjY9YZLtvyycrau7FgxQQT','문법 80–84','t','생김새 · 위치 · 순서 · 헷갈리는 짝'],
-  ['g3','접속사','GepSo9MUpgnwB4MQ9k1KDq','문법 86–91','t','등위 · 상관 · 명사절 · 부사절'],
-  ['g3','관계사','J4untCFruLxXWFXMjA4ykU','문법 92–96','t','빈자리 판정 · that · what · 관계부사'],
-  ['g3','명사절 · 형용사절 · 부사절','FPbF8hcbtpfusunfi5o4Qe','구문 50–58','t','자리로 절 가르기 · 세 얼굴'],
-  ['g3','비교구문','VjRR8U3ykdXhTSyriLxbac','문법 98–102 · 구문 60–64','t','원급 · 비교급 · 최상급 · no more than'],
-  ['g4','특수구문','u18','교재 밖 · 종합','x','도치 · 강조 · 생략 · 삽입 · 동격 · 병렬'],
-  ['g4','일치와 화법','u19','교재 밖 · 종합','x','수 일치 종합 · There 구문 · 시제 일치 · 화법 전환']
-];
-const TREE = {ub:'k', up:'p', u00:'0', uq:'q', AzzSQpb6AQEMgihPMKvFJy:'1', '2Bq1zuZiNnswU3EWUnWx48':'2', W424D3fLkZPm3SAEvF9WHm:'3', '6YzupJvDmPekQKqCzG7ktL':'4', HhZqBMFsDCFXnT2hrKXfsL:'5', XSReU34VW7X9MphPXq9wGn:'6', 'PNhtE7CwPnrdx8gR9Ybtod':'7', 'Y25NHRKKYaZD4iiT2cFR1S':'8', 'SiTh8rXq8vCDX6v3BsPnhp':'9', '36omAEnperurQ9q84uvHhi':'10', 'RdH3JPKDqUkGk2ZUU5AzHy':'11', 'Bq9jD7Ne4cGXmzsnxJHDNx':'12', 'XjY9YZLtvyycrau7FgxQQT':'13', 'GepSo9MUpgnwB4MQ9k1KDq':'14', 'J4untCFruLxXWFXMjA4ykU':'15', 'FPbF8hcbtpfusunfi5o4Qe':'16', 'VjRR8U3ykdXhTSyriLxbac':'17', 'u18':'18', 'u19':'19'};
-const ESS = {'2Bq1zuZiNnswU3EWUnWx48':'2', XSReU34VW7X9MphPXq9wGn:'6', J4untCFruLxXWFXMjA4ykU:'15', u18:'18', u19:'19', '6YzupJvDmPekQKqCzG7ktL':'4', HhZqBMFsDCFXnT2hrKXfsL:'5', Y25NHRKKYaZD4iiT2cFR1S:'8', GepSo9MUpgnwB4MQ9k1KDq:'14', VjRR8U3ykdXhTSyriLxbac:'17', AzzSQpb6AQEMgihPMKvFJy:'1', W424D3fLkZPm3SAEvF9WHm:'3', PNhtE7CwPnrdx8gR9Ybtod:'7', '36omAEnperurQ9q84uvHhi':'10', RdH3JPKDqUkGk2ZUU5AzHy:'11', u00:'0', SiTh8rXq8vCDX6v3BsPnhp:'9', Bq9jD7Ne4cGXmzsnxJHDNx:'12', XjY9YZLtvyycrau7FgxQQT:'13', FPbF8hcbtpfusunfi5o4Qe:'16'};
-const KEY = 'mokcha-rounds';
-let saved = {};
-try{ saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ saved = {}; }
-const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){} };
-let n = -1;
-DATA.forEach(([g,name,id,pages,tag,gist,extra]) => {
-  if (id!=='up' && id!=='uq' && id!=='ub' && id!=='ut' && id!=='uj' && id!=='us' && id!=='ux' && id!=='um.html' && id!=='uv.html') n++;
-  const li = document.createElement('li');
-  li.className = id==='uj' ? 'item ljh' : 'item';
-  const k = id;
-  const lab = id==='ub' ? '★' : id==='ut' ? '✎' : id==='uj' ? '진' : id==='us' ? '수' : id==='ux' ? '▶' : id==='um.html' ? '◐' : id==='uv.html' ? '↗' : id==='up' ? 'V' : id==='uq' ? 'Q' : n;
-  li.innerHTML = `<span class="num">${lab}</span>
-    <div class="main">
-      <a></a>
-      <div class="meta"><span class="tag ${tag}">${tag==='t'?'강사 반영':tag==='x'?'튜터 보강':'교재 기준'}</span><span class="pg"></span><span class="gs"></span></div>
-      ${extra ? '<div class="extra"><a></a></div>' : ''}
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark"><img src="logo.png" alt=""></div><div class="brandcopy"><strong>서포터</strong></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-footer"><div class="eyebrow">기록 받은 때</div><strong id="gotAt">아직 없음</strong><p id="gotHow">부스터의 「서포터」 버튼으로 열면 기록이 와요.</p></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="titleblock"><div class="eyebrow" id="topEye"></div><h1 id="topTitle"></h1></div>
+      <div class="top-actions"><button class="btn" id="displaySettingsBtn">화면 설정</button><button class="btn" id="replayGrowthBtn">↗ 성장 애니메이션</button></div>
     </div>
-    <div class="rounds" aria-label="복습 회차"></div>`;
-  const a = li.querySelector('.main > a'); a.href = A(id); a.textContent = (id==='uj'||id==='us'||id==='ux'||id==='um.html'||id==='uv.html') ? name : name + ' 한 장';
-  li.querySelector('.pg').textContent = pages;
-  li.querySelector('.gs').textContent = '· ' + gist;
-  if (extra){ const e = li.querySelector('.extra a'); e.href = A(extra[1]); e.textContent = '+ ' + extra[0]; }
-  const r = li.querySelector('.rounds');
-  if (TREE[id]) { const tb = document.createElement('a'); tb.className = 'treebtn'; tb.href = 'tree.html#' + TREE[id]; tb.textContent = '가지표'; tb.setAttribute('aria-label', name + ' 가지표'); r.appendChild(tb); }
-  if (ESS[id]) { const eb = document.createElement('a'); eb.className = 'treebtn ess'; eb.href = 'ex.html#' + ESS[id]; eb.textContent = '액기스'; eb.setAttribute('aria-label', name + ' 액기스'); r.appendChild(eb); }
-  [1,2,3].forEach(i => {
-    const lab = document.createElement('label');
-    const cb = document.createElement('input'); cb.type = 'checkbox';
-    cb.setAttribute('aria-label', name + ' ' + i + '회');
-    cb.checked = !!(saved[k] && saved[k][i]);
-    cb.addEventListener('change', () => { saved[k] = saved[k] || {}; saved[k][i] = cb.checked; save(); paint(); });
-    lab.appendChild(cb); lab.appendChild(document.createTextNode(i + '회'));
-    r.appendChild(lab);
-  });
-  li.dataset.key = k;
-  document.getElementById(g).appendChild(li);
-});
-function paint(){
-  let c1 = 0;
-  document.querySelectorAll('.item').forEach(li => {
-    const s = saved[li.dataset.key] || {};
-    li.classList.toggle('done', !!s[1]);
-    if (s[1]) c1++;
-  });
-  document.getElementById('sum').textContent = `1회 완료 ${c1} / ${DATA.length}`;
-}
-document.getElementById('clear').addEventListener('click', () => {
-  saved = {}; save();
-  document.querySelectorAll('.rounds input').forEach(c => c.checked = false); paint();
-});
-paint();
 
-/* ── 검색: 처음 칠 때 각 장 파일을 읽어 줄 단위로 모음(그래서 장을 고치면 검색도 저절로 최신). 줄 번호 = find.js의 units() 순서 ── */
-const NOTE = ['ut','uj','us'], SKIP = ['ux','um.html','uv.html'];
-const $ = i => document.getElementById(i), fq = $('fq'), fx = $('fx'), fmsg = $('fmsg'), fres = $('fres');
-const clean = s => s.replace(/\s+/g,' ').trim();
-const text = (e, drop) => { const c = e.cloneNode(true); c.querySelectorAll(drop).forEach(n => n.remove()); c.querySelectorAll('.name,small,td,span.ex,span.note,p,summary,br').forEach(n => n.after(' ')); return clean(c.textContent); };
-function rows(doc, file, name, num, note, ord){
-  const out = []; let h = '';
-  FIND.units(doc).forEach((e, i) => {
-    let where = [], t, all, kind = 0;
-    const sec = e.closest('.frame');
-    if (e.tagName === 'DETAILS' || e.tagName === 'ARTICLE'){
-      const top = e.querySelector('.t,h3'); t = clean(top ? top.textContent : ''); all = text(e, 'button'); kind = 1;
-    } else {
-      if (e.tagName === 'TR' && !e.querySelector('td')) return;
-      if (e.classList.contains('fh')) h = '';
-      if (sec && e.tagName === 'H3') h = text(e, 'small,button');
-      t = text(e, 'li,tr,.ex,.note,button,.tg'); all = text(e, 'li,tr,button,.tg');
-      e.querySelectorAll('[data-ex]').forEach(n => { if (n.closest('li,tr') === e || e.contains(n) && !['LI','TR'].includes(e.tagName)) all += ' ' + n.dataset.ex.replace(/\|/g,' ').replace(/&#x27;|&#39;/g,"'"); });
-      if (sec){ const nm = sec.querySelector('.name'); if (nm && !e.classList.contains('fh')) where.push(clean(nm.textContent)); if (h && e.tagName !== 'H3') where.push(h); }
-      else where.push(e.closest('.signals') ? '시험 신호' : e.closest('.board') ? '칠판판' : '핵심 규칙');
-      if (e.tagName === 'H3' || e.classList.contains('fh')) kind = 2;
-      if (e.tagName === 'P') { all = t || all; }
-    }
-    if (all) out.push({url: file + '#s-' + i, num, name, where, t: t || all, all, kind, note, low: !sec && !note, ord: ord * 1e4 + i});
-  });
-  return out;
-}
-let idx = null;
-function load(){
-  if (idx) return idx;
-  const list = DATA.filter(d => !SKIP.includes(d[2])).map((d, i) => ({file: A(d[2]), name: d[1], num: (document.querySelector('.item[data-key="' + d[2] + '"] .num') || {}).textContent || '', note: NOTE.includes(d[2]), ord: i}));
-  let bad = 0;
-  idx = Promise.all(list.map(p => fetch(p.file).then(r => { if (!r.ok) throw 0; return r.text(); })
-    .then(h => rows(new DOMParser().parseFromString(h, 'text/html'), p.file, p.name, p.num, p.note, p.ord)).catch(() => { bad++; return []; })))
-    .then(a => { const r = a.flat(); r.bad = bad; if (!r.length) idx = null; return r; });
-  return idx;
-}
-/* 글자 사이의 점 · 물결 · 괄호 · 띄어쓰기는 무시: pp = p.p. / 가목적어 = 가 목적어 */
-const esc = c => c.replace(/[\\^$.*+?()[\]{}|\/-]/g, '\\$&');
-function rx(w){
-  const c = [...w.replace(/[\s.~()·…+,/<>[\]"'’]/g, '')]; if (!c.length) return null;
-  const lat = /[a-z]/i.test(c[0]);
-  return new RegExp((lat ? '(^|[^a-z])' : '()') + '(' + c.map(esc).join("[\\s.~()·…+,/<>\\[\\]\"'’]*") + ')' + (lat && c.length < 4 ? '(?![a-z])' : ''), 'gi');
-}
-const hit = (r, s) => { r.lastIndex = 0; return r.test(s); };
-const html = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function paintHit(s, rs){
-  const on = new Array(s.length).fill(0);
-  rs.forEach(r => { r.lastIndex = 0; let m; while ((m = r.exec(s))){ const a = m.index + m[1].length; for (let i = a; i < a + m[2].length; i++) on[i] = 1; if (r.lastIndex === m.index) r.lastIndex++; } });
-  let o = '', k = 0; for (let i = 0; i < s.length; i++){ if (on[i] !== k){ o += k ? '</mark>' : '<mark>'; k = on[i]; } o += html(s[i]); }
-  return o + (k ? '</mark>' : '');
-}
-function cut(s, rs, n){
-  let p = -1; rs.forEach(r => { r.lastIndex = 0; const m = r.exec(s); if (m && (p < 0 || m.index < p)) p = m.index; });
-  const a = Math.max(0, p - 30); return (a ? '…' : '') + s.slice(a, a + n) + (s.length > a + n ? '…' : '');
-}
-let more = 25, tick = 0;
-async function run(){
-  const q = fq.value.trim(), me = ++tick; fx.hidden = !q;
-  try{ q ? sessionStorage.setItem('mokcha-q', q) : sessionStorage.removeItem('mokcha-q'); }catch(e){}
-  const ws = q.split(/[\s/+,·~]+/).map(rx).filter(Boolean), ph = rx(q);
-  if (!ws.length){ fmsg.hidden = true; fres.innerHTML = ''; return; }
-  fmsg.hidden = false; if (!fres.children.length) fmsg.textContent = '찾는 중…';
-  const all = await load(); if (me !== tick) return;
-  if (!all.length){ fmsg.textContent = '장을 불러오지 못했어요. 새로고침한 뒤 다시 쳐 보세요.'; return; }
-  let L = [];
-  all.forEach(e => {
-    const path = e.name + ' ' + e.where.join(' '), T = path + ' ' + e.t, F = T + ' ' + e.all;
-    if (!ws.every(r => hit(r, F))) return;
-    if (!ws.some(r => hit(r, e.all + ' ' + e.t))) return;
-    const s = (hit(ph, e.t) ? 100 : ws.every(r => hit(r, e.t)) ? 70 : hit(ph, e.all) ? 55 : ws.every(r => hit(r, T)) ? 45 : 20) + (e.kind === 2 ? 12 : 0) - (e.low ? 15 : 0) - (e.note ? 25 : 0);
-    L.push([s, e]);
-  });
-  L.sort((a, b) => b[0] - a[0] || a[1].ord - b[1].ord);
-  const seen = new Set(); L = L.filter(([, e]) => { const k = e.name + '|' + e.where.join() + '|' + e.t; return seen.has(k) ? false : seen.add(k); });
-  fmsg.textContent = (L.length ? L.length + '줄 찾음 · 누르면 그 줄로 가요' : '목차에 없어요. 짧게 줄이거나 다른 말로 쳐 보세요.') + (all.bad ? ' (못 읽은 장 ' + all.bad + '개)' : '');
-  fres.innerHTML = L.slice(0, more).map(([, e]) => {
-    const inT = ws.every(r => hit(r, e.t)), sn = inT || !ws.some(r => hit(r, e.all)) ? '' : cut(e.all.startsWith(e.t) ? e.all.slice(e.t.length).trim() : e.all, ws, 130);
-    return '<li><a href="' + e.url + '"' + (e.note ? ' class="note"' : '') + '><small>' + html([e.num + ' ' + e.name].concat(e.where).join(' › ')) + '</small><span>' + paintHit(cut(e.t, ws, 150), ws) + '</span>' + (sn ? '<em>' + paintHit(sn, ws) + '</em>' : '') + '</a></li>';
-  }).join('') + (L.length > more ? '<li><button type="button" class="tool" id="fmore">' + (L.length - more) + '줄 더 보기</button></li>' : '');
-  const b = $('fmore'); if (b) b.onclick = () => { more += 50; run(); };
-}
-let wait; fq.addEventListener('input', () => { more = 25; clearTimeout(wait); wait = setTimeout(run, 120); });
-fq.addEventListener('focus', load, {once: true});
-fq.addEventListener('keydown', e => { if (e.isComposing) return; if (e.key === 'Enter'){ const a = fres.querySelector('a'); if (a) a.focus(); } else if (e.key === 'Escape') fx.click(); });
-fx.addEventListener('click', () => { fq.value = ''; run(); fq.focus(); });
-addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); fq.focus(); } });
-try{ const q = sessionStorage.getItem('mokcha-q'); if (q){ fq.value = q; run(); } }catch(e){}
-})();
-</script>
+    <section class="view" id="overview">
+      <article class="card page-card first" id="firstCard" hidden><div class="empty"><b>아직 받은 기록이 없어요</b><span>부스터에서 「서포터」를 누르면 진도와 오답이 이 브라우저로만 건너와요. 한장목차는 지금도 볼 수 있어요.</span><button class="btn primary" data-go="toc">한장목차 열기</button></div></article>
+      <div class="hero-grid" data-need="data">
+        <article class="card profile-card interactive">
+          <div class="profile-top">
+            <div class="identity">
+              <div class="subject-profile-icon hero-icon" id="heroIcon"></div>
+              <div class="identity-copy"><div class="small">문법 기출 진도</div><h2><span id="solved">0</span> <span class="of" id="solvedOf"></span></h2><p id="heroLine"></p><button class="confidence" data-go="wrongs"><i></i><span id="heroWrong"></span></button></div>
+            </div>
+            <div class="profile-actions"><button class="btn" data-go="wrongs">오답노트</button></div>
+          </div>
+          <div class="readiness-wrap">
+            <div>
+              <div class="target-line"><div class="next-rank-label"><span>다음 단계</span><span class="rank-pill" id="nextPill"></span></div><strong id="nextLeft"></strong></div>
+              <div class="progress-track"><div class="progress-fill" id="masterProgress"></div></div>
+              <div class="milestones"><span id="mileA">0</span><span></span><span></span><span></span><b id="mileB"></b></div>
+              <div class="target-note"><div class="arrow">↗</div><div id="nextNote"></div></div>
+              <button class="target-toggle" id="overallTargetToggle"><span>전체 단계 보기</span> <span class="chev">⌄</span></button>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 160 160"><defs><linearGradient id="rg"><stop offset="0%" stop-color="#5b7cfa"/><stop offset="100%" stop-color="#8a63ed"/></linearGradient></defs><circle class="ring-bg" cx="80" cy="80" r="60"/><circle class="ring-value" id="readinessRing" cx="80" cy="80" r="60"/></svg>
+              <div class="ring-center"><strong><span id="readinessNumber">0</span>%</strong><span>다음 단계까지</span></div>
+            </div>
+          </div>
+          <div class="long-target-shell" id="overallTargetShell"><div class="long-target-inner"><div class="long-target-panel">
+            <div class="long-target-head"><div class="copy"><span>전체 진도</span><b id="roadTitle"></b></div></div>
+            <div class="rank-road" id="overallRankRoad"></div>
+            <div class="target-gap-grid"><div class="target-gap-box"><span>지금</span><b id="roadNow"></b></div><div class="target-gap-box"><span id="roadEndName"></span><b class="accent" id="roadEnd"></b></div></div>
+          </div></div></div>
+        </article>
+
+        <article class="card coach-card interactive">
+          <div class="coach-head"><div class="coach-title"><div class="coach-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><div><strong>오늘 남은 것</strong><span>부스터 기록 기준</span></div></div><div class="pulse"></div></div>
+          <div class="coach-message" id="leftText"></div>
+          <div class="coach-priority" id="leftList"></div>
+        </article>
+      </div>
+
+      <div class="today-live-grid" data-need="time">
+        <article class="card today-card" data-feature="planner">
+          <div class="today-head"><div><span class="today-kicker" id="todayKicker"></span><h3>오늘 시간표</h3></div><div class="today-head-actions"><button class="btn" data-go="planner">전체 시간표</button></div></div>
+          <div class="today-summary-row"><div><span>계획</span><b id="tdPlan"></b></div><div><span>실제</span><b id="tdDone"></b></div><div><span>다음</span><b id="tdNext"></b></div></div>
+          <div class="today-timeline" id="todayTimeline"></div>
+        </article>
+        <article class="card live-timer-card" data-feature="studyTime">
+          <div class="live-timer-head"><div><span class="live-dot"></span><b>오늘 공부 시간</b></div><span>폰 타이머 기록</span></div>
+          <div class="live-subject" id="stDay"></div><div class="live-time"><span id="tH">0</span><small>시간</small><span id="tM">0</span><small>분</small></div>
+          <div class="live-session-meta"><span id="stPct"></span><span id="stPlan"></span></div><div class="live-mini-bar"><i id="dayBar"></i></div>
+          <div class="timer-today-breakdown" id="stBy"></div>
+          <div class="days" id="days"></div>
+        </article>
+      </div>
+
+      <section class="section"><div class="section-title"><h3>과목별 진도</h3><span>누르면 자세히</span></div><div class="subject-grid" id="subjectGrid"></div></section>
+
+      <div class="bottom-grid">
+        <article class="card gap-card" data-need="data"><div class="section-title"><h3>약한 목차 줄</h3><span>누르면 한장목차의 그 줄로</span></div><div class="gap-list" id="gapList"></div></article>
+        <article class="card benchmark-card" data-feature="studyTime" data-need="time"><div class="section-title"><h3>이번 주 공부</h3><button data-go="planner">시간표 →</button></div>
+          <div class="benchmark-summary"><div class="bench"><div class="name">이번 주</div><strong id="wkSum"></strong><span id="wkVs"></span></div><div class="bench"><div class="name">하루 평균</div><strong id="wkAvg"></strong><span id="wkDays"></span></div></div>
+          <div class="evidence" id="weekBars"></div></article>
+      </div>
+      <div class="goal-strip" id="recentStrip" data-need="data"></div>
+    </section>
+
+    <section class="view" id="subjectDetail"><div class="subject-detail-wrap">
+      <div class="subject-backline"><button class="back-btn" data-go="overview">← 홈</button></div>
+      <div class="subject-hero-grid">
+        <article class="card subject-score-card" id="subjectScoreCard">
+          <div class="subject-profile-head"><div class="subject-profile-id"><div class="subject-profile-icon" id="dIcon"></div><div class="subject-profile-copy"><small id="dEn"></small><h2 id="dName"></h2><span id="dSub"></span></div></div><div class="subject-rank-main"><strong id="dMain"></strong><span class="skill-score" id="dOf"></span></div></div>
+          <div class="subject-master-row"><div class="subject-next-copy"><span>다음 단계</span><b id="dNext"></b></div><div class="subject-master-track"><i id="dBar"></i></div><div class="subject-mini-stats" id="dStats"></div></div>
+        </article>
+        <article class="card subject-coach-card"><div class="subject-coach-header"><div class="subject-coach-title"><div class="subject-coach-bubble">✓</div><div><b>자주 막힌 줄</b><span>누르면 한장목차로</span></div></div></div><div class="subject-coach-text" id="dText"></div><div class="prompt-row" id="dPrompt"></div></article>
+      </div>
+      <div class="subject-middle-grid">
+        <article class="card detail-panel metric-panel" id="metricPanel"><div class="detail-panel-head"><div><h3 id="dMetricTitle"></h3><span>▼ 지금 · 끝까지 차면 다음 단계</span></div><button class="btn metric-target-btn" id="metricTargetBtn">지난주와 비교</button></div>
+          <div class="metric-list" id="detailMetricList"></div><div class="rank-up-banner" id="rankUpBanner"><span>한 단계 위로</span><b id="rankUpText"></b></div></article>
+        <article class="card detail-panel"><div class="detail-panel-head"><h3>최근 기록</h3><span>날짜마다 모은 것</span></div><div class="recent-list" id="dRecent"></div></article>
+      </div>
+      <div class="subject-middle-grid">
+        <article class="card detail-panel"><div class="detail-panel-head"><h3>최근 틀린 것</h3><button class="btn" data-go="wrongs">오답노트 →</button></div><div class="academy-block" id="dWrong"></div></article>
+        <article class="card continue-card"><div class="detail-panel-head"><h3>이어 보기</h3><span>마지막에 본 자리</span></div><div class="continue-position"><span>한장목차</span><strong id="dLast"></strong><small id="dLastSub"></small></div><div class="continue-actions"><a class="btn primary" id="dLastGo">열기</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="view" id="toc">
+      <div class="findbox" id="findbox" role="search" aria-label="목차 검색">
+        <label class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="fq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="검색 · 예: 가목적어, to have p.p., so that" aria-label="문법 · 표현 검색"><button type="button" id="fx" hidden>지우기</button></label>
+        <p id="fmsg" aria-live="polite" hidden></p>
+        <ol id="fres"></ol>
+      </div>
+      <div id="tocGroups"></div>
+      <div class="card toc-note"><b>복습 순서</b><p>한 장을 열고 전부 가리기 → 맨 위 칠판판을 백지에 써 보기 → 가린 칸을 눌러 채점 → 여기서 1 · 2 · 3회 누르기</p><p><i class="tg t"></i>강사 반영 = 수업 자막과 칠판을 확인한 장 <i class="tg x"></i>튜터 보강 = 교재와 수업 밖 기초 · 쪽수는 모두 인쇄 쪽 기준 · 회차는 이 브라우저에만 저장돼요</p></div>
+    </section>
+
+    <section class="view" id="wrongs"><div class="univ-filter-row" id="wrongFilter"></div><div id="wrongList"></div></section>
+
+    <section class="view" id="reading">
+      <article class="card flow-card"><div class="exam-flow">
+        <div class="exam-flow-step active"><span>1</span><div><b>지문 주기</b><small>스캐너 방에 사진이나 파일로</small></div></div><div class="exam-flow-line"></div>
+        <div class="exam-flow-step"><span>2</span><div><b>여기서 보기</b><small>지문 옆에 문제 · 해설 · 구문</small></div></div><div class="exam-flow-line"></div>
+        <div class="exam-flow-step"><span>3</span><div><b>오답노트로</b><small>틀린 문제가 저절로 모임</small></div></div></div></article>
+      <article class="card page-card" style="margin-top:15px"><div class="empty"><div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5.500A3.500 3.500 0 0 1 6.500 2H11v17H6.500A3.500 3.500 0 0 0 3 22V5.500Z"/><path d="M21 5.500A3.500 3.500 0 0 0 17.500 2H13v17h4.500A3.500 3.500 0 0 1 21 22V5.500Z"/></svg></div><b>아직 지문이 없어요</b><span>첫 지문을 넣으면 날짜 · 출처 · 맞은 수가 여기에 쌓여요.</span></div></article>
+    </section>
+
+    <section class="view" id="universities"><div class="univ-shell">
+      <div class="univ-list-pane"><div class="univ-filter-row" id="univFilterRow"></div><div class="univ-list" id="univList"></div></div>
+      <div class="univ-detail-pane">
+        <article class="card univ-hero-card" id="univHeroCard">
+          <div class="univ-hero-top"><div class="univ-identity"><div id="univMark"></div><div><div class="subject-kicker" id="univGroupLabel"></div><h2 id="univName"></h2><p id="univHeroMeta"></p></div></div></div>
+          <div class="univ-compare-hero"><div class="univ-tier-block"><span>내가 푼 문제</span><strong id="univDone"></strong><small id="univRight"></small></div><div class="univ-compare-arrow">→</div><div class="univ-tier-block target"><span>가진 문법 기출</span><strong id="univAll"></strong><small id="univYears"></small></div></div>
+          <div class="univ-progress-wrap"><div class="univ-progress-labels"><span>푼 만큼</span><span id="univPct"></span></div><div class="univ-progress-track"><i id="univProgressFill"></i><span class="univ-current-pin">▼</span><span class="univ-target-pin"></span></div></div>
+        </article>
+        <div class="univ-detail-grid">
+          <article class="card univ-profile-card"><div class="detail-panel-head"><div><h3>문법에서 나온 단원</h3><span>가진 기출에서 센 수</span></div></div><div class="univ-subject-list" id="univSubjectList"></div></article>
+          <article class="card univ-style-card"><div class="detail-panel-head"><div><h3>출제 비율</h3><span>시험지를 통째로 넣으면</span></div></div><div class="univ-style-bars" id="univStyleBars"></div><div class="univ-why-box">지금 가진 건 책이 골라 담은 문법 문제라 진짜 비율은 아직 못 세요. 시험지 한 회를 넣으면 그 해부터 채워져요.</div></article>
+        </div>
+        <article class="card paper-card"><div class="detail-panel-head"><div><h3>문제지</h3><span>안 푼 문제는 여기서 안 보여요</span></div></div>
+          <div class="univ-study-paths"><button class="study-path-card quick" data-paper="all"><span class="study-path-icon">⚡</span><span class="study-path-copy"><b>푼 문법 기출</b><small id="pathAll"></small></span><span class="study-path-arrow">→</span></button>
+          <button class="study-path-card deep" data-paper="bad"><span class="study-path-icon">✦</span><span class="study-path-copy"><b>이 대학 오답</b><small id="pathBad"></small></span><span class="study-path-arrow">→</span></button>
+          <button class="study-path-card exam" data-toast="시험지를 넣으면 열려요"><span class="study-path-icon">◎</span><span class="study-path-copy"><b>시험지 전체</b><small>아직 없어요</small></span><span class="study-path-arrow">→</span></button></div>
+          <div id="paperList"></div></article>
+      </div></div>
+      <article class="card page-card" id="univEmpty" hidden><div class="empty"><b>기록을 받으면 대학이 나와요</b><span>부스터에서 「서포터」를 눌러 주세요.</span></div></article></section>
+
+    <section class="view" id="planner"><div class="planner-page" data-need="time">
+      <div class="planner-toolbar card"><div class="planner-month-nav"><button class="icon-btn" data-week="-1" aria-label="지난주">‹</button><b id="weekName"></b><button class="icon-btn" data-week="1" aria-label="다음 주">›</button></div><div class="planner-legend" id="legend"></div><span class="demo-badge">막대 = 그 시간에 실제로 한 만큼</span></div>
+      <div class="planner-layout"><article class="card weekly-schedule-card"><div class="detail-panel-head"><div><h3 id="weekTitle"></h3><span>폰에서 짠 시간표 그대로 · 여기서는 보기만</span></div></div><div class="week-grid" id="weekGrid"></div></article>
+      <aside class="planner-side"><article class="card monthly-academy-card" id="classCard"><div class="detail-panel-head"><div><h3>수업</h3><span>이 주 시간표에서</span></div></div><div class="academy-repeat-list" id="classList"></div></article>
+      <article class="card planned-vs-actual-card"><div class="detail-panel-head"><div><h3>계획과 실제</h3><span>요일마다</span></div></div><div class="pva-list" id="pva"></div></article></aside></div>
+    </div>
+    <article class="card page-card" id="planEmpty" hidden><div class="empty"><b>시간표를 아직 못 받았어요</b><span>부스터가 로그인돼 있을 때 「서포터」를 누르면 폰 시간표와 공부 시간이 같이 와요.</span></div></article></section>
+  </main>
+</div>
+<div class="mobile-nav" id="mnav"></div>
+<div class="modal-backdrop" id="displaySettingsModal"><div class="modal"><div class="modal-head"><div><h3>화면 설정</h3><p>끈 칸은 숨기기만 하고 기록은 그대로예요.</p></div><button class="xbtn" data-close aria-label="닫기">×</button></div>
+  <div class="feature-toggle-list"><label class="feature-switch"><span><b>어두운 화면</b><small>한장목차 장은 늘 어두워요</small></span><input type="checkbox" id="darkToggle"><i></i></label><label class="feature-switch"><span><b>오늘 시간표</b><small>홈의 시간표 카드</small></span><input type="checkbox" data-feature-toggle="planner"><i></i></label><label class="feature-switch"><span><b>공부 시간</b><small>오늘 · 이번 주 시간</small></span><input type="checkbox" data-feature-toggle="studyTime"><i></i></label><label class="feature-switch"><span><b>움직임</b><small>막대 · 숫자 · 단계 오르기</small></span><input type="checkbox" id="motionEnabledToggle"><i></i></label></div>
+  <div class="field full motion-level-field"><label for="motionIntensitySelect">움직임 세기</label><select id="motionIntensitySelect"><option value="minimal">최소</option><option value="default">기본</option><option value="rich">풍부</option></select></div>
+  <div class="modal-actions"><button class="btn primary" id="saveDisplaySettings">적용</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="toc-list.js"></script>
+<script src="site.js"></script>
+<script src="find.js"></script>
+<script src="toc-search.js"></script>
 </body>
 </html>
-
-</body></html>

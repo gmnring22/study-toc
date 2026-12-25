@@ -63,6 +63,20 @@
       return s.st.length>1;
     }catch(e){ return history.length>1; }
   })();
+  /* 부스터에서 연 탭이면 공부 기록을 받아 둠(이 브라우저의 localStorage 'sup-data' 한 벌 · 저장소나 서버에는 안 감). 연 창이 보낸 것, 그것도 부스터가 있는 자리(내 컴퓨터의 파일)일 때만 받음. */
+  (function(){
+    var up=window.opener; if(!up) return;
+    var ask=function(){ if(!document.hidden) try{ up.postMessage({sup:'hello'},'*'); }catch(e){} };
+    addEventListener('message',function(e){
+      if(e.source!==up||!/^(null|file:\/\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(e.origin)) return;
+      var d=e.data; if(!d||d.sup!=='data'||!d.data||d.data.v!==1) return;
+      try{ localStorage.setItem('sup-data',JSON.stringify(d.data)); }catch(x){ return; }
+      dispatchEvent(new Event('sup-data'));
+    });
+    document.addEventListener('visibilitychange',ask); addEventListener('focus',ask); ask();
+  })();
+  /* 마지막에 본 자리(첫 쪽의 「이어 보기」) */
+  try{ if(/\/u\w+\.html$/.test(location.pathname)) localStorage.setItem('sup-last',JSON.stringify({href:location.pathname.split('/').pop()+(/^#q=/.test(location.hash)?location.hash:''),at:Date.now()})); }catch(e){}
   /* 화면 아래에 떠 있는 뒤로 버튼: 앞에 본 쪽이 있으면 방금 보던 곳으로, 처음 연 쪽이면 목차로. (목차 자신에는 없음) */
   function backBtn(){
     if(document.getElementById('findbox')||document.getElementById('fbk')) return;
