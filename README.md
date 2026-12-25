@@ -8,7 +8,7 @@
 - 고치기 전에 main 새로 받기 → 고친 파일만 main에 올리기. force push X.
 - `uXX.html`의 칸 · 소제목 · 줄 이름은 바꾸지 않음. 바로가기가 이 이름으로 줄을 찾음. 꼭 바꿔야 하면 `uv-data.js` · `syntax.json`의 `toc`도 같이.
 - 공개 저장소라 책 글을 그대로 옮기거나 개인 기록 · 개인정보를 넣지 않음.
-- 모든 쪽 = `<html lang="ko" data-theme="dark">`(늘 어두운 모드).
+- 모든 쪽 = `<html lang="ko" data-theme="dark">`(늘 어두운 모드) + 탭 아이콘 `icon.svg`. 새 쪽을 만들 때도 머리 줄을 그대로 옮김.
 
 ## 구문 예문
 - `uv-data.js` 문장과 바로가기 · `uv-why.js` 설명 · `syntax.json` 부스터가 받는 것(위 둘을 합친 것).
