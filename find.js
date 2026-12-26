@@ -83,7 +83,7 @@
   })();
   /* 마지막에 본 자리(첫 쪽의 「이어 보기」) */
   try{ if(/\/u\w+\.html$/.test(location.pathname)) localStorage.setItem('sup-last',JSON.stringify({href:location.pathname.split('/').pop()+(/^#q=/.test(location.hash)?location.hash:''),at:Date.now()})); }catch(e){}
-  /* 화면 아래에 떠 있는 뒤로 버튼: 앞에 본 쪽이 있으면 방금 보던 곳으로, 처음 연 쪽이면 목차로. (목차 자신에는 없음) */
+  /* 화면 아래에 떠 있는 뒤로 버튼(+ 맨 위 홈 버튼): 앞에 본 쪽이 있으면 방금 보던 곳으로, 처음 연 쪽이면 목차로. (목차 자신에는 없음) */
   function backBtn(){
     if(document.getElementById('findbox')||document.getElementById('fbk')) return;
     var same=seen;
@@ -92,7 +92,13 @@
     a.style.cssText='position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;font:600 13px/1 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--mute,#8a94a5);background:var(--card,var(--paper,transparent));border:1px solid var(--edge,transparent);border-radius:999px;padding:9px 13px;text-decoration:none';
     if(same) a.addEventListener('click',function(e){e.preventDefault();history.back();});
     document.body.appendChild(a);
-    var st=document.createElement('style'); st.textContent='#fbk{opacity:.6;transition:opacity .15s}#fbk:hover,#fbk:focus-visible{opacity:1}@media print{#fbk{display:none}}'; document.head.appendChild(st);
+    /* 맨 위 왼쪽의 홈 버튼: 서포터 첫 화면으로. 옆에 빈자리가 있는 넓은 화면에서는 떠서 따라오고, 좁으면 쪽 맨 위 한 줄 */
+    var h=document.createElement('a'); h.id='fhm'; h.href='index.html#overview'; h.setAttribute('aria-label','서포터 홈으로 가기');
+    h.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.500 7"/><path d="M6 9.500V20h12V9.500"/></svg>홈';
+    document.body.insertBefore(h,document.body.firstChild);
+    var st=document.createElement('style'); st.textContent='#fbk{opacity:.6;transition:opacity .15s}#fbk:hover,#fbk:focus-visible{opacity:1}'+
+      '#fhm{display:flex;width:max-content;align-items:center;gap:5px;margin:14px 0 -8px max(14px,env(safe-area-inset-left));font:600 13px/1 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--mute,#8a94a5);background:var(--card,var(--paper,transparent));border:1px solid var(--edge,transparent);border-radius:999px;padding:8px 13px 8px 10px;text-decoration:none;opacity:.8;transition:opacity .15s}#fhm:hover,#fhm:focus-visible{opacity:1}'+
+      '@media (min-width:1400px){#fhm{position:fixed;left:14px;top:14px;margin:0;z-index:60}}@media print{#fbk,#fhm{display:none}}'; document.head.appendChild(st);
   }
   if(document.body) backBtn(); else addEventListener('DOMContentLoaded',backBtn);
   if(document.getElementById('findbox')) return;
