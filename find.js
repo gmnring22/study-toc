@@ -30,12 +30,16 @@
       [T(e),own(e),V(e,'.h,.tg,.fold,small'),V(e,'.h,.tg,.fold,small,li,tr,ul,ol,table,.ex,.note')].forEach(function(o){
         var x=0; if(o===L) x=100; else if(o.indexOf(L)===0) x=80; else if(L.length>=4&&o.indexOf(L)>=0) x=55; else if(o.length>=6&&L.indexOf(o)===0) x=40;
         if(x>s) s=x; });
+      if(s<60&&e.tagName==='TR'&&[].some.call(e.children,function(c){return T(c)===L;})) s=60;   // 표의 한 칸이 딱 그 글자(「to V」처럼 짧아도)
       if(!s) return;
       if(mids.length){ var m=mids[mids.length-1]; if(sec[i]&&(sec[i]===m||sec[i].indexOf(m)===0||m.indexOf(sec[i])===0)) s+=15; else if(e.tagName==='H3'&&(o===m)) s+=5; }
       if(e.tagName==='LI'||e.tagName==='TR') s+=3;
       if(s>bs){bs=s;best=e;}
     });
     if(best) return {el:best,how:bs>=95?'줄':bs>=75?'줄(앞부분)':'줄(일부)',score:bs};
+    // 뒤에 단 보기만 바뀐 줄(「비교급 강조 : much · …」): 「 : 」 앞 이름으로 한 번 더
+    var cut=path[path.length-1].split(' : ');
+    if(cut.length>1&&N(cut[0]).length>=4){ var again=locate(doc,units,path.slice(0,-1).concat(cut[0])); if(again&&again.score) return again; }
     if(mids.length){ var h=null; pool.forEach(function(e){ if(!h&&e.tagName==='H3'&&(own(e)===mids[mids.length-1]||own(e).indexOf(mids[mids.length-1])===0)) h=e; }); if(h) return {el:h,how:'소제목'}; }
     return fr?{el:fr.querySelector('.fh')||fr,how:'칸'}:null;
   }
