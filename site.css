@@ -814,11 +814,32 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .road-side .road-stats{margin-top:0}
 .road-side .road-more{margin:8px 0 0}
 @media(max-width:1180px){.road-wide{column-gap:18px}.road-wide .ring-wrap,.road-wide .ring-wrap svg{width:128px;height:128px}.road-side .road-stats{grid-template-columns:1fr}}
-/* 길라잡이: 다가오는 마감 · 어제 막힌 것 */
-.guide-due{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.guide-due:empty{display:none}
-.guide-due span{display:inline-flex;gap:6px;border-radius:999px;padding:5px 11px;background:var(--gdDot);color:var(--gdTx);font-size:13px;line-height:18px;font-weight:500;white-space:nowrap}
-.guide-due b{font-weight:700}
-.guide-due .near{background:var(--gdX);color:var(--gdXt)}
+/* 길라잡이: 어제 막힌 것 */
 .guide-step.stuck>i{background:var(--c3);color:var(--c3t)}
 .guide-step .cap{margin:0 0 1px;font-size:12.5px;line-height:17px;font-weight:700;color:var(--c3t)}
+/* 오른쪽 위: 이번 주 공부 + 다가오는 일정(일정이 있을 때만 공부 칸을 줄임) */
+.hero-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hero-side .week-card{flex:1}
+@media(min-width:1081px),(max-width:860px){
+.has-due .week-card{padding:20px 22px 16px}
+.has-due .week-mid{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:center;margin:auto 0;padding:12px 0}
+.has-due .week-ring{width:116px;height:116px;margin:0}
+.has-due .week-ring circle{stroke-width:15}
+.has-due .week-ring span{font-size:11.5px;line-height:15px}
+.has-due .week-ring strong{font-size:16px;line-height:21px}
+.has-due .week-subs{padding:0;gap:8px}
+.has-due .week-subs>div:not(.empty){gap:7px;font-size:14px;white-space:nowrap}
+.has-due .week-subs i{flex:none}
+.has-due .week-subs span{overflow:hidden;text-overflow:ellipsis}
+.has-due .week-foot{margin:0;gap:2px;padding-top:10px;font-size:13.5px}
+}
+.due-card{padding:18px 22px 14px}
+.due-card .road-head svg{color:var(--c3t)}
+#dueRows{margin-top:9px}
+.due-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;padding:7px 0;font-size:15px;line-height:22px}
+.due-row b{min-width:50px;box-sizing:border-box;padding:0 8px;border-radius:8px;background:var(--c1);color:var(--c1t);font-size:13px;line-height:24px;font-weight:700;text-align:center;white-space:nowrap}
+.due-row.next b{background:var(--c3);color:var(--c3t)}
+.due-row.near b{background:var(--gdX);color:var(--gdXt)}
+.due-row span{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.due-row em{font-style:normal;font-size:13.5px;color:var(--soft);white-space:nowrap}
+.hero-side:not(:has(>:not([hidden]))){display:none}

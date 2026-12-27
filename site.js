@@ -117,7 +117,7 @@ function overview(){
   $('heroLine').innerHTML=`<div>맞음<b>${n?pct(ok,n)+'%':'–'}</b></div><div>최근 7일<b>+${up}</b></div>`;
   $('roadTitle').textContent=`기출 ${num(total)}문제`;$('roadNow').textContent=`${num(n)}문제 · ${pct(n,total)}%`;$('roadEndName').textContent=`하루 ${min}문제로 끝나는 날`;{const e=M.t+Math.ceil((total-n)/min),k=keyOf(e);$('roadEnd').textContent=`${k.slice(0,4)}년 ${Number(k.slice(5,7))}월 ${Number(k.slice(8))}일`;}
   const at=road.findLastIndex(x=>x<=n);$('overallRankRoad').innerHTML=road.map((t,i)=>`<div class="rank-road-step ${i<=at?'done':i===at+1?'current':i===road.length-1?'target':''}"><div class="rank-road-dot"></div><span>${num(t)}</span></div>`).join('');
-  guide(min);
+  guide(min);drawDue();
   $('subjectGrid').innerHTML=subjects().map(s=>`<article class="card subject-card interactive${s.off?' off':''}" data-key="${s.key}" role="button" tabindex="0" aria-label="${s.name}" style="--accent:${s.color};--soft-accent:${soft(s.color)}"><div class="subject-top"><div class="subject-icon">${ICON[s.key]}</div><div class="trend ${s.n-s.prev>0?'':'flat'}">${s.n-s.prev>0?`+${s.n-s.prev} ↑`:'→'}</div></div><div class="growth-float">+${s.n-s.prev||0}</div><h4>${s.name}</h4><div class="score-line"><div class="score">${s.off?'–':num(s.n)}</div><small>${s.off?'':'/ '+s.all}</small></div><div class="subject-bar"><i data-w="${s.pct||0}"></i></div><div class="subject-meta"><span>${s.off?'자료가 오면 열려요':s.left}</span><span>${s.right||''}</span></div></article>`).join('');
   $('gapList').innerHTML=M.weak.slice(0,5).map(w=>`<a class="gap-row" href="${esc(w.to.href)}"><div class="gap-label"><b>${esc(w.to.line)}</b><span>${esc([w.to.unit,...w.to.path.split(' › ').slice(0,-1)].join(' › '))}</span></div><div class="gap-track"><i data-w="${w.miss/w.n*100}"></i></div><div class="gap-value">${w.n}번 중 ${w.miss}</div></a>`).join('')||'<div class="empty small"><span>막힌 줄이 아직 없어요</span></div>';
   recent();if(M.time)time();
@@ -136,11 +136,10 @@ function aiGuide(left,wrong,syn){
     if(k==='wrong')return wrong?['again','<button data-bad="grammar"',x.text,s||'오답노트에서',wrong+'문제','button']:['again done','<div',x.text,'다 고쳤어요','','div'];
     if(k==='syntax')return syn?['again','<button data-bad="syntax"',x.text,s||'애매 · 모름',syn+'문장','button']:['again done','<div',x.text,'다 고쳤어요','','div'];
     return [k==='word'?'solve word':'solve etc','<div',x.text,s||(k==='word'?'부스터에서':''),'','div'];});
-  /* 어제 막힌 것 하나 = 오늘 순서 맨 위 · 다가오는 마감 = 까닭 아래(지난 것은 뺌). 둘 다 없으면 안 보임 */
+  /* 어제 막힌 것 하나 = 오늘 순서 맨 위. 없으면 안 보임 */
   const q=a.stuck;if(q&&typeof q.text==='string'&&typeof q.rule==='string'){const to=placeOf(q.toc);first||=to;rows.unshift(['stuck',to?`<a href="${esc(to.href)}"`:'<div',q.text,q.rule,'',to?'a':'div']);}
-  const due=(Array.isArray(a.due)?a.due:[]).filter(x=>x&&typeof x.text==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({text:x.text,n:noOf(x.date)-M.t,date:x.date})).filter(x=>x.n>=0).sort((x,y)=>x.n-y.n).slice(0,3);
   const k=new Date(Date.parse(a.at)+KST).toISOString();
-  return {title:a.title,why:esc(a.why),to:first,rows,due,by:`${a.by==='chatgpt'?'지피티':'클로드'} · ${old?'어제 ':''}${k.slice(11,16)}`};
+  return {title:a.title,why:esc(a.why),to:first,rows,by:`${a.by==='chatgpt'?'지피티':'클로드'} · ${old?'어제 ':''}${k.slice(11,16)}`};
 }
 /* 길라잡이: 최근 7일에 가장 많이 틀린 단원 → 그 안에서 가장 많이 막힌 줄 → 오늘 몫 → 다시 볼 것 */
 function guide(min){
@@ -158,9 +157,15 @@ function guide(min){
   drawGuide({to,rows,title:to?`${to.unit}부터 잡고 가요`:left?'오늘 몫부터 풀어 봐요':'오늘 할 건 다 했어요',
     why:to?`${pool===week?'최근 7일 동안':'최근에'} <b>${esc(to.unit)} ${u[1].n}문제 중 ${miss}문제</b>를 틀렸어요. ${to.line===to.unit?'한장목차를':`<b>「${esc(name)}」</b> 줄을`} 먼저 보고 풀면 훨씬 쉬워요.`:'푼 기록이 쌓이면 약한 곳부터 골라 드릴게요.'});
 }
-function drawGuide({title,why,to,rows,due=[]}){
+/* 다가오는 일정: 길라잡이 글에 같이 온 날짜(글이 어제 것이어도 날짜는 그대로 씀) · 지난 것은 빼고 가까운 셋 · 없으면 칸을 숨기고 이번 주 공부를 크게 */
+function drawDue(){
+  const L=(Array.isArray(D?.a?.due)?D.a.due:[]).filter(x=>x&&typeof x.text==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({text:x.text,n:noOf(x.date)-M.t,k:x.date})).filter(x=>x.n>=0).sort((x,y)=>x.n-y.n).slice(0,3);
+  $('dueRows').innerHTML=L.map((x,i)=>`<div class="due-row${x.n<3?' near':i?'':' next'}"><b>${x.n?'D-'+x.n:'오늘'}</b><span title="${esc(x.text)}">${esc(x.text)}</span><em>${Number(x.k.slice(5,7))}월 ${Number(x.k.slice(8))}일</em></div>`).join('');
+  $('dueCard').hidden=!L.length;$('dueCard').parentNode.classList.toggle('has-due',!!L.length);heroFit();
+}
+function heroFit(){document.querySelector('.hero-grid').style.gridTemplateColumns=M.time&&ui.studyTime||!$('dueCard').hidden?'':'1fr';}
+function drawGuide({title,why,to,rows}){
   $('gdTitle').textContent=title;$('gdWhy').innerHTML=why;
-  $('gdDue').innerHTML=due.map(x=>`<span class="${x.n<3?'near':''}" title="${md(noOf(x.date))}까지">${esc(x.text)}<b>${x.n?'D-'+x.n:'오늘까지'}</b></span>`).join('');
   const last=to?M.g.filter(x=>x.to?.unit===to.unit).slice(-7):[];$('gdDots').innerHTML=last.length>1?`<span>${esc(to.unit)} 최근 ${last.length}문제</span><div>${last.map(x=>`<i class="${x.ok?'o':'x'}" title="${ago(x.day)} · ${x.ok?'맞음':'틀림'}">${x.ok?GI.ok:'✕'}</i>`).join('')}</div>`:'';
   const go=$('gdGo');go.hidden=!to;if(to){go.href=to.href;go.firstElementChild.textContent='지금 보러 가기';}
   const at=blocks(M.t).find(b=>b.study&&/문법/.test(b.name)&&b.end>Math.floor((now()+KST)%DAY/6e4));$('gdWhen').textContent=at?`문법 시간 ${clock(at.start)}`:'';
@@ -313,7 +318,7 @@ function nav(){const n=M.open.length;$('nav').innerHTML=NAV.map(x=>`<button data
 function applyUi(){
   LOOK(ui,cur==='toc');document.body.classList.toggle('motion-off',!ui.motion);document.body.dataset.motion=ui.level;
   $$('[data-need],[data-feature]').forEach(e=>e.hidden=e.dataset.need==='data'&&!D||e.dataset.need==='time'&&!M.time||!!e.dataset.feature&&!ui[e.dataset.feature]);
-  document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';document.querySelector('.hero-grid').style.gridTemplateColumns=M.time&&ui.studyTime?'':'1fr';$('weekBar').hidden=cur!=='overview'||!M.time||!ui.studyTime;
+  document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';heroFit();$('weekBar').hidden=cur!=='overview'||!M.time||!ui.studyTime;
 }
 function got(){if(!D)return;const t=Date.parse(D.at),k=new Date(t+KST).toISOString();$('gotAt').textContent='저장됨 '+(dayNo(t)===today()?'':md(dayNo(t))+' ')+k.slice(11,16);}
 function refresh(top){read();nav();got();applyUi();route(top);}
