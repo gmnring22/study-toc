@@ -462,7 +462,7 @@ main{padding:18px 13px 84px}
 .subject-grid .subject-card:last-child{grid-column:1/-1}
 .bottom-grid,.goal-strip{grid-template-columns:1fr}
 .gap-row{grid-template-columns:80px 1fr 42px}
-.mobile-nav{display:grid;position:fixed;left:10px;right:10px;bottom:9px;z-index:50;grid-template-columns:repeat(6,1fr);background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 12px 35px rgba(31,43,64,.15);backdrop-filter:blur(14px)}
+.mobile-nav{display:grid;position:fixed;left:10px;right:10px;bottom:9px;z-index:50;grid-template-columns:repeat(7,auto);background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 12px 35px rgba(31,43,64,.15);backdrop-filter:blur(14px)}
 .mobile-nav button{border:0;background:transparent;color:var(--t8a94a6);border-radius:12px;padding:9px 3px;font-size:11.4px;font-weight:850}
 .mobile-nav button.active{background:var(--bedf1ff);color:var(--t536edc)}}
 @media(max-width:420px){.subject-grid{grid-template-columns:1fr}
@@ -562,7 +562,7 @@ main{padding-bottom:92px}
 .univ-shell .univ-list{max-height:320px}
 .planner-legend{justify-content:flex-start}
 .univ-detail-grid{grid-template-columns:minmax(0,1fr)}
-.mobile-nav button{font-size:11px;white-space:nowrap;padding:9px 0}}
+.mobile-nav button{font-size:10.5px;letter-spacing:-.04em;white-space:nowrap;padding:9px 0}}
 .ring-center strong span{display:inline;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
 .ring-center>span{font-size:11.5px}
 .metric-progress-fill{overflow:hidden}
@@ -863,3 +863,13 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .gd-to svg{width:12px;height:12px}
 @media(max-width:700px){.gd-more>div{padding:0 10px 0 59px}}
 @media(prefers-reduced-motion:reduce){.gd-more,.guide-step .dn{transition:none}}
+
+/* 수업노트 */
+.ls-top{grid-template-columns:minmax(0,1fr) auto}
+.ls-top,.ls-row{padding:16px 20px 16px 24px}
+.ls-row{grid-template-columns:76px minmax(0,1fr) auto}
+.ls-row h4,.ls-top h4{line-height:24px;word-break:keep-all;font-weight:800}
+.ls-day b{display:block;font-size:18px;line-height:24px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.ls-day span{font-size:12.5px;color:var(--muted)}
+.ls-n{display:flex;gap:12px;font-size:13px;color:var(--muted);white-space:nowrap}.ls-n b{font-weight:700;color:var(--text)}
+@media(max-width:700px){.ls-row{grid-template-columns:58px minmax(0,1fr);padding:14px 16px 14px 18px}.ls-row h4{font-size:15px;line-height:22px}.ls-n{grid-column:2;grid-row:auto}.ls-day b{font-size:16px}}

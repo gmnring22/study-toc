@@ -27,6 +27,7 @@ const slow=ms=>moving()?ms*({minimal:.65,rich:1.18}[ui.level]||1):0;
 /* ---- 목차 목록에서 ---- */
 const PLAIN={ub:'★',ut:'✎',uj:'진',us:'수',ux:'▶','um.html':'◐','uv.html':'↗',up:'V',uq:'Q'},GN={g0:'0부 · 기초',g1:'1부 · 문장과 동사',g2:'2부 · 품사',g3:'3부 · 잇기와 비교',g4:'4부 · 문장 전체'},GC={g0:'#7b8fb2',g1:'#5b7cfa',g2:'#20c576',g3:'#8a63ed',g4:'#f3ab3d'};
 const UNITS=[];{let n=0;for(const [g,name,id,pages,tag,gist,extra] of DATA)UNITS.push({g,name,id,pages,tag,gist,extra,file:A(id),no:PLAIN[id]||String(n++)});}
+const TOC=UNITS.filter(u=>GN[u.g]);
 const unitOf=file=>UNITS.find(u=>u.file===file),numOf=id=>UNITS.find(u=>u.id===id)?.no||'';
 /* 한 줄의 자리: "u15.html#q=칸%20›%20줄" → {file, unit, line, path, href} */
 const place=href=>{const [file,q='']=String(href||'').split('#q=');if(!/^u\w+\.html$/.test(file))return null;let path=q;try{path=decodeURIComponent(q);}catch{}const u=unitOf(file),steps=path.split(' › ');return {file,unit:u?.name||'',line:steps.at(-1).split(' — ')[0]||u?.name||'',path,href:file+(q?'#q='+encodeURIComponent(path):'')};};
@@ -70,18 +71,18 @@ const planOf=n=>blocks(n).filter(b=>b.study).reduce((m,b)=>m+b.end-b.start,0),ti
 const ROAD=[0,100,200,400,600,800,1000],step=(n,road)=>{const b=road.find(x=>x>n)||road.at(-1),a=road.filter(x=>x<=n&&x<b).pop()||0;return {a,b,p:Math.min(100,Math.round((n-a)/(b-a)*100))};};
 const before=(l,n=7)=>l.filter(x=>x.day<=M.t-n);
 function subjects(){
-  const g=M.g.length,s=M.last.size,r=rounds(),done=UNITS.filter(u=>r[u.id]?.[1]),week=now()-7*DAY,total=D?.g?.total||1000,road=roadOf(total);
+  const g=M.g.length,s=M.last.size,r=rounds(),done=TOC.filter(u=>r[u.id]?.[1]),week=now()-7*DAY,total=D?.g?.total||1000,road=roadOf(total);
   const okS=[...M.last.values()].filter(x=>!x.ok).length,sAll=D?.s?.total||178,was=new Set(before(M.s).map(x=>x.id)).size,wasT=done.filter(u=>!(Date.parse(r[u.id].d1)>week)).length;
   return [
     {key:'grammar',name:'문법 기출',en:'문법',color:'#5b7cfa',n:g,prev:before(M.g).length,all:num(total)+'문제',pct:step(g,road).p,pre:step(before(M.g).length,road),left:`다음 <b>${step(g,road).b}문제</b>`,right:g>=total?'끝':'-'+(step(g,road).b-g)},
     {key:'syntax',name:'구문 예문',en:'구문',color:'#8a63ed',n:s,prev:was,all:num(sAll)+'문장',pct:pct(s,sAll),left:okS?`애매 · 모름 <b>${okS}</b>`:'본 문장',right:pct(s,sAll)+'%'},
-    {key:'toc',name:'한장목차',en:'목차',color:'#20c576',n:done.length,prev:wasT,all:UNITS.length+'장',pct:pct(done.length,UNITS.length),left:'한 번 끝낸 장',right:pct(done.length,UNITS.length)+'%'},
+    {key:'toc',name:'한장목차',en:'목차',color:'#20c576',n:done.length,prev:wasT,all:TOC.length+'장',pct:pct(done.length,TOC.length),left:'한 번 끝낸 장',right:pct(done.length,TOC.length)+'%'},
     {key:'reading',name:'독해',color:'#f0646d',off:true},{key:'logic',name:'논리',color:'#f3ab3d',off:true}];
 }
 const roadOf=total=>[...ROAD.filter(x=>x<total),total];
 
 /* ---- 화면 ---- */
-const NAV=[['overview','홈','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['toc','한장목차','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3" stroke-linecap="round"/>'],['wrongs','오답노트','<path d="M6 3h9l4 4v14H6z"/><path d="m10 11 5 5M15 11l-5 5"/>'],['reading','독해','<path d="M3 5.500A3.500 3.500 0 0 1 6.500 2H11v17H6.500A3.500 3.500 0 0 0 3 22V5.500Z"/><path d="M21 5.500A3.500 3.500 0 0 0 17.500 2H13v17h4.500A3.500 3.500 0 0 1 21 22V5.500Z"/>'],['universities','대학','<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M6 12.500V17l6 3 6-3v-4.500"/><path d="M21 10v6"/>'],['planner','시간표','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17h3"/>']];
+const NAV=[['overview','홈','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['toc','한장목차','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3" stroke-linecap="round"/>'],['lessons','수업노트','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8.500h6M7 11.500h4"/><path d="m9 20 3-4 3 4"/>'],['wrongs','오답노트','<path d="M6 3h9l4 4v14H6z"/><path d="m10 11 5 5M15 11l-5 5"/>'],['reading','독해','<path d="M3 5.500A3.500 3.500 0 0 1 6.500 2H11v17H6.500A3.500 3.500 0 0 0 3 22V5.500Z"/><path d="M21 5.500A3.500 3.500 0 0 0 17.500 2H13v17h4.500A3.500 3.500 0 0 1 21 22V5.500Z"/>'],['universities','대학','<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M6 12.500V17l6 3 6-3v-4.500"/><path d="M21 10v6"/>'],['planner','시간표','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17h3"/>']];
 const dayName=n=>{const k=keyOf(n);return `${Number(k.slice(5,7))}월 ${Number(k.slice(8))}일 ${W[wday(n)]}요일`;};
 /* 홈 인사: 처음 열 때(새로고침도) 그 시간대에서 하나, 바로 앞에 나온 것은 빼고. 다른 화면에 갔다 오면 기본 인사. 홈에 있는 채로 시간대가 바뀌면 새로.
    말투 = 친근하게. 쉬어도 된다 · 내일 해도 된다 · 수고했다 같은 말은 안 씀 */
@@ -102,7 +103,7 @@ function hello(){
   else if(hi[0]!==k){const was=store.get('sup-hello',''),l=HELLO[k].filter(x=>x!==was);hi=[k,l[Math.floor(Math.random()*l.length)]];store.set('sup-hello',hi[1]);}
   return hi[1];
 }
-const TITLE={overview:()=>[dayName(M.t),hello()],subjectDetail:()=>['과목별 진도',subjects().find(s=>s.key===det).name],toc:()=>['문법 한 장씩','한장목차'],wrongs:()=>['틀린 문제와 애매 · 모름 문장','오답노트'],reading:()=>['지문과 문제','독해'],universities:()=>['대학별 기출','대학'],planner:()=>['계획과 실제','시간표']};
+const TITLE={overview:()=>[dayName(M.t),hello()],subjectDetail:()=>['과목별 진도',subjects().find(s=>s.key===det).name],toc:()=>['문법 한 장씩','한장목차'],lessons:()=>['강사별로 수업마다 정리한 것','수업노트'],wrongs:()=>['틀린 문제와 애매 · 모름 문장','오답노트'],reading:()=>['지문과 문제','독해'],universities:()=>['대학별 기출','대학'],planner:()=>['계획과 실제','시간표']};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1700);}
 
 const RING=2*Math.PI*60;
@@ -216,7 +217,7 @@ function detail(){
   const l=subjects(),s=l.find(x=>x.key===det),g=det==='grammar',log=g?M.g:det==='syntax'?M.s:[],r=rounds(),e1=$('subjectScoreCard');
   for(const e of [e1,$('subjectDetail')]){e.style.setProperty('--subject-accent',s.color);e.style.setProperty('--subject-soft',soft(s.color));}
   $('dIcon').innerHTML=ICON[det];$('dEn').textContent=s.en;$('dName').textContent=s.name;$('dSub').textContent={grammar:'부스터에서 푼 기출',syntax:'부스터 구문 예문',toc:'1회를 누른 장'}[det];$('dMain').textContent=num(s.n);$('dOf').textContent='/ '+s.all;
-  const bad=det==='toc'?M.weak.length:g?M.g.filter(x=>!x.ok).length:[...M.last.values()].filter(x=>!x.ok).length,up=s.n-s.prev,right=g?pct(log.filter(x=>x.ok).length,log.length):pct([...M.last.values()].filter(x=>x.ok).length,M.last.size),part=UNITS.filter(u=>r[u.id]?.[2]).length;
+  const bad=det==='toc'?M.weak.length:g?M.g.filter(x=>!x.ok).length:[...M.last.values()].filter(x=>!x.ok).length,up=s.n-s.prev,right=g?pct(log.filter(x=>x.ok).length,log.length):pct([...M.last.values()].filter(x=>x.ok).length,M.last.size),part=TOC.filter(u=>r[u.id]?.[2]).length;
   if(g){const st=step(s.n,roadOf(D?.g?.total||1000));$('dNext').textContent=`${num(st.b)}문제 · ${st.b-s.n}문제 남음`;}else $('dNext').textContent=`${s.all} · ${parseInt(s.all)-s.n} 남음`;
   $('dStats').innerHTML=[['최근 7일',up>0?`+${up} ↑`:'그대로',up>0?'up':''],det==='toc'?['두 번 끝낸 장',part,'']:[g?'맞음':'쉬움 · 앎',right+'%',''],[g?'틀린 문제':det==='toc'?'약한 줄':'애매 · 모름',bad,'warn']].map(x=>`<div class="mini-stat"><span>${x[0]}</span><b class="${x[2]}">${x[1]}</b></div>`).join('');
   const weak=M.weak.filter(w=>det==='toc'||w.kinds.has(det)).slice(0,4);
@@ -242,6 +243,16 @@ function compare(){
 
 /* ---- 한장목차 ---- */
 const GROUP_NOTE={g0:'<a href="tree.html#k">★ 영어의 기본 구조</a> · <a href="tree.html#p">가지표로 한눈에 보기</a> · <a href="tree.html#t">용어 가지표</a>',g1:'문법 4–57 · 구문 Ch01–02',g2:'문법 58–85',g3:'문법 86–102 · 구문 Ch03–04',g4:'종합 · 1–3부를 다 본 뒤'};
+/* 수업노트: 줄 목록은 강사 노트 쪽(uj · us)의 section.day에서 읽어 옴 → 노트에 수업을 더하면 여기도 저절로 늘어남 */
+const WHO=[['uj','이진희','기초반','#8a63ed'],['us','이수민','선행반','#18a6a1']],LS=new Map();let who=WHO.find(w=>w[0]===store.get('sup-who',''))?.[0]||'uj';
+const lsOf=f=>LS.get(f)||LS.set(f,fetch(f).then(r=>r.ok?r.text():Promise.reject()).then(t=>[...new DOMParser().parseFromString(t,'text/html').querySelectorAll('section.day[id]')].map(s=>{const h=s.querySelector('h2'),m=h.querySelector('small')?.textContent.trim()||'';h.querySelectorAll('small,a').forEach(x=>x.remove());return {id:s.id,name:h.textContent.trim(),sub:m,n:s.querySelectorAll('details').length,star:[...s.querySelectorAll('.t')].filter(x=>x.textContent.includes('⭐')).length};}))).get(f);
+async function lessons(){
+  const [id,,,c]=WHO.find(w=>w[0]===who),u=UNITS.find(x=>x.id===id),k=rounds()[id]||{};
+  $('lsWho').innerHTML=WHO.map(w=>`<button class="univ-filter ${w[0]===who?'active':''}" data-who="${w[0]}">${w[1]} · ${w[2]}</button>`).join('');
+  let l;try{l=await lsOf(u.file);}catch{LS.delete(u.file);l=[];}if(who!==id)return;const days=/^\d+\/\d+$/.test(l[0]?.name),r=days?[...l].reverse():l;
+  $('lsBody').innerHTML=`<div class="unit-list" style="--accent:${c};--soft-accent:${soft(c)}"><article class="card unit-row ls-top" data-unit="${id}"><a class="cover" href="${u.file}" aria-label="${esc(u.name)}"></a><div class="unit-main"><h4>${days?'다음 시간 시작점':'노트 전체 보기'}</h4><p>${esc(days?'미리 볼 것 · 숙제 · 강사가 여러 번 강조한 말':u.gist)}</p></div><span class="rnd" role="group" aria-label="복습 회차">${[1,2,3].map(i=>`<button type="button" data-round="${i}" aria-pressed="${!!k[i]}" title="${i}회">${i}</button>`).join('')}</span></article>
+  ${r.map((x,i)=>{const p=x.sub.split(' · '),a=days&&p[0].length===1?p.shift():'';return `<article class="card unit-row ls-row"><a class="cover" href="${u.file}#${x.id}" aria-label="${esc(x.name)}"></a><div class="ls-day${days?'':' no'}"><b>${days?esc(x.name):i+1}</b>${a?`<span>${esc(a)}요일</span>`:''}</div><div class="unit-main"><h4>${esc(days?p.join(' · '):x.name)}</h4>${days?'':`<p>${esc(p.join(' · '))}</p>`}</div><div class="ls-n">${x.star?`<b>⭐ ${x.star}</b>`:''}<span>${x.n}줄</span></div></article>`;}).join('')}</div>`;
+}
 function toc(){
   const r=rounds(),weak=new Map(),all=new Map(),did=new Map();for(const w of M.weak)weak.set(w.to.file,(weak.get(w.to.file)||0)+w.miss);
   for(const x of M.meta)if(x[2])all.set(x[2],(all.get(x[2])||0)+1);for(const x of M.g)if(x.to)did.set(x.to.file,(did.get(x.to.file)||0)+1);
@@ -315,11 +326,11 @@ function planner(){
 }
 
 /* ---- 오가기: 주소의 #이름이 화면. 뒤로 가기가 그대로 먹음 ---- */
-const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,wrongs:()=>wrongs(),reading(){},universities:univs,planner};
+const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,lessons,wrongs:()=>wrongs(),reading(){},universities:univs,planner};
 const hashOf=()=>cur==='overview'?'':cur==='subjectDetail'?'#'+(det==='toc'?'toc-progress':det):'#'+cur;
 function show(id,top=true){
   cur=id;if(id!=='overview')away=true;$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));const n=id==='subjectDetail'?'overview':id;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
-  const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'SUPPORTER':'서포터 - '+title;LOOK(ui,id==='toc');$('weekBar').hidden=id!=='overview'||!M.time||!ui.studyTime;
+  const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'SUPPORTER':'서포터 - '+title;LOOK(ui,id==='toc'||id==='lessons');$('weekBar').hidden=id!=='overview'||!M.time||!ui.studyTime;
   VIEWS[id]();if(top)scrollTo({top:0,behavior:'instant'});
 }
 /* 막대가 차는 움직임 = 메뉴를 눌렀을 때와 새로고침(새로 엶)에만. 다른 탭에 갔다 와서 기록이 새로 오거나 뒤로 왔을 때는 바로 그 값으로(still) */
@@ -329,7 +340,7 @@ function go(id){play();const was=hashOf();if(id==='planner'&&cur!=='planner')wee
 function route(top){const h=location.hash.slice(1);if(['grammar','syntax','toc-progress'].includes(h)){det=h==='toc-progress'?'toc':h;return show('subjectDetail',top);}show(VIEWS[h]&&h!=='subjectDetail'?h:'overview',top);}
 function nav(){const n=M.open.length;$('nav').innerHTML=NAV.map(x=>`<button data-view="${x[0]}" class="${x[0]===(cur==='subjectDetail'?'overview':cur)?'active':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${x[2]}</svg><span>${x[1]}</span>${x[0]==='wrongs'&&n?`<i>${n}</i>`:''}</button>`).join('');}
 function applyUi(){
-  LOOK(ui,cur==='toc');document.body.classList.toggle('motion-off',!ui.motion);document.body.dataset.motion=ui.level;
+  LOOK(ui,cur==='toc'||cur==='lessons');document.body.classList.toggle('motion-off',!ui.motion);document.body.dataset.motion=ui.level;
   $$('[data-need],[data-feature]').forEach(e=>e.hidden=e.dataset.need==='data'&&!D||e.dataset.need==='time'&&!M.time||!!e.dataset.feature&&!ui[e.dataset.feature]);
   document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';heroFit();$('weekBar').hidden=cur!=='overview'||!M.time||!ui.studyTime;
 }
@@ -344,7 +355,7 @@ document.addEventListener('click',e=>{
     if(e.target.id==='displaySettingsModal')e.target.classList.remove('show');return;}
   const w=b.parentElement;
   if(w.matches('.wrong')){const o=!w.classList.contains('open');w.parentElement.querySelectorAll('.wrong.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false');});w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);}
-  else if(d.view)go(d.view);else if(d.go)go(d.go);else if(d.bad){wf=d.bad;more=40;go('wrongs');if(d.id)wrongs(d.id);}else if(d.wf){wf=d.wf;more=40;wrongs();}else if('more' in d){more+=60;wrongs();}
+  else if(d.view)go(d.view);else if(d.who){who=d.who;store.set('sup-who',who);lessons();}else if(d.go)go(d.go);else if(d.bad){wf=d.bad;more=40;go('wrongs');if(d.id)wrongs(d.id);}else if(d.wf){wf=d.wf;more=40;wrongs();}else if('more' in d){more+=60;wrongs();}
   else if(d.ug){ug=d.ug;univList();}else if(d.school){school=ui.school=d.school;store.set('sup-ui',ui);paper='';const y=$('univList').scrollTop;univList();$('univList').scrollTop=y;univDetail(true);}else if(d.paper){paper=paper===d.paper?'':d.paper;papers();}
   else if(d.week){weekAt+=+d.week;planner();}else if(d.toast)toast(d.toast);else if('close' in d)$('displaySettingsModal').classList.remove('show');
 });
@@ -360,7 +371,7 @@ addEventListener('popstate',()=>still(()=>route(false)));
 addEventListener('sup-data',()=>{clearTimeout(later);const wait=D?playing-performance.now():0;if(wait>0)later=setTimeout(redraw,wait);else redraw();});}
 {let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();read();nav();got();applyUi();still(()=>route(false));}});}
 /* 장에서 「← 목차」로 돌아오면 홈이 아니라 한장목차 */
-if(!location.hash){let from='';try{const u=new URL(document.referrer);if(u.origin===location.origin)from=u.pathname.split('/').pop();}catch{}if(/^(?:u\w+|tree|ex)\.html$/.test(from))history.replaceState(null,'','#toc');}
+if(!location.hash){let from='';try{const u=new URL(document.referrer);if(u.origin===location.origin)from=u.pathname.split('/').pop();}catch{}if(/^(?:u\w+|tree|ex)\.html$/.test(from))history.replaceState(null,'',/^u[js]\./.test(from)?'#lessons':'#toc');}
 if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){read();nav();got();applyUi();still(()=>route(false));}else{play();refresh(false);}
 return {go,num:numOf};
 })();

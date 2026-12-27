@@ -92,8 +92,8 @@
     a.style.cssText='position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;font:600 13px/1 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--mute,#8a94a5);background:var(--card,var(--paper,transparent));border:1px solid var(--edge,transparent);border-radius:999px;padding:9px 13px;text-decoration:none';
     if(same) a.addEventListener('click',function(e){e.preventDefault();history.back();});
     document.body.appendChild(a);
-    /* 맨 위 왼쪽의 홈 버튼: 한장목차 목록으로. 옆에 빈자리가 있는 넓은 화면에서는 떠서 따라오고, 좁으면 쪽 맨 위 한 줄 */
-    var h=document.createElement('a'); h.id='fhm'; h.href='index.html#toc'; h.setAttribute('aria-label','한장목차 목록으로 가기');
+    /* 맨 위 왼쪽의 홈 버튼: 한장목차 목록으로(강사 필기노트 uj · us는 수업노트로). 옆에 빈자리가 있는 넓은 화면에서는 떠서 따라오고, 좁으면 쪽 맨 위 한 줄 */
+    var h=document.createElement('a'); h.id='fhm'; var ls=/\/u[js]\.html$/.test(location.pathname); h.href='index.html#'+(ls?'lessons':'toc'); h.setAttribute('aria-label',(ls?'수업노트':'한장목차')+' 목록으로 가기');
     h.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.500 7"/><path d="M6 9.500V20h12V9.500"/></svg>홈';
     document.body.insertBefore(h,document.body.firstChild);
     var st=document.createElement('style'); st.textContent='#fbk{opacity:.6;transition:opacity .15s}#fbk:hover,#fbk:focus-visible{opacity:1}'+

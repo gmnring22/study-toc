@@ -8,7 +8,7 @@ function LOOK(ui,toc){
   function set(){
     var ui={}, page=location.pathname.split('/').pop();
     try{ ui=JSON.parse(localStorage.getItem('sup-ui'))||{}; }catch(e){}
-    LOOK(ui, page&&page!=='index.html'||location.hash==='#toc');
+    LOOK(ui, page&&page!=='index.html'||location.hash==='#toc'||location.hash==='#lessons');
   }
   set(); addEventListener('pageshow',function(e){ if(e.persisted) set(); });
 })();

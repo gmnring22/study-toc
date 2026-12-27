@@ -1,5 +1,5 @@
 /* 한장목차 목록. 장을 더하거나 이름 · 쪽수를 고칠 때는 이 파일만 고침.
-   DATA 한 줄 = [부, 이름, id, 쪽수, 표시(t 강사 반영 · b 교재 기준 · x 튜터 보강), 한 줄 설명, [덧붙는 쪽 이름, id]] · MAP = id → 파일 이름 ·
+   부 = g0~g4 한장목차 · cl 수업노트(강사 필기노트) · DATA 한 줄 = [부, 이름, id, 쪽수, 표시(t 강사 반영 · b 교재 기준 · x 튜터 보강), 한 줄 설명, [덧붙는 쪽 이름, id]] · MAP = id → 파일 이름 ·
    TREE = 가지표(tree.html#…) · ESS = 액기스(ex.html#…) */
 const MAP = {"ub": "ub", "ut": "ut", "uj": "uj", "ux": "ux", "us": "us", "up": "up", "uq": "uq", "u00": "u00", "AzzSQpb6AQEMgihPMKvFJy": "u01", "2Bq1zuZiNnswU3EWUnWx48": "u02", "W424D3fLkZPm3SAEvF9WHm": "u03", "6YzupJvDmPekQKqCzG7ktL": "u04", "HhZqBMFsDCFXnT2hrKXfsL": "u05", "XSReU34VW7X9MphPXq9wGn": "u06", "PNhtE7CwPnrdx8gR9Ybtod": "u07", "3sajSZmWtyYg4cUmys5c15": "u07b", "Y25NHRKKYaZD4iiT2cFR1S": "u08", "SiTh8rXq8vCDX6v3BsPnhp": "u09", "36omAEnperurQ9q84uvHhi": "u10", "RdH3JPKDqUkGk2ZUU5AzHy": "u11", "Bq9jD7Ne4cGXmzsnxJHDNx": "u12", "XjY9YZLtvyycrau7FgxQQT": "u13", "GepSo9MUpgnwB4MQ9k1KDq": "u14", "J4untCFruLxXWFXMjA4ykU": "u15", "FPbF8hcbtpfusunfi5o4Qe": "u16", "VjRR8U3ykdXhTSyriLxbac": "u17", "u18": "u18", "u19": "u19"};
 const A = id => id.indexOf('.html')>-1 ? id : MAP[id] ? MAP[id] + '.html' : 'https://claude.ai/artifact/' + id;
@@ -9,8 +9,8 @@ const DATA = [
   ['g0','문제 세트','ux','굿노트 랜덤02–03 · 문제별 바로가기','x','구문 6 · 퀴즈 6 — 누르면 그 장의 그 칸으로 이동'],
   ['g0','구문 예문','uv.html','토익+ 751–900 · 단어 번호순 · 50개씩','x','번호 · 단어 · 문장 → 버튼 누르면 그 장의 그 줄로'],
   ['g0','습득 지도','um.html','칸별 ⚪ · 🔴 · 🟡 · 🟢 · 근거 있을 때만 표시','x','칸 이름 누르면 그 장의 그 칸으로 · 🔴 · ⚪만 걸러 보기'],
-  ['g0','이진희 필기노트','uj','기초반 11/10–12/10 · 날짜별','t','다음 수업 시작점 · ⭐ 시험 포인트 · 부정사 · 동사 001–030 — 다음 수업 따라가기용'],
-  ['g0','이수민 필기노트','us','선행반 9/7–10/28 · 파트별','t','성분 → 비교 16파트 · ⭐ 출제 포인트 · 교재 정정 · 풀이 원칙'],
+  ['cl','이진희 필기노트','uj','기초반 11/10–12/10 · 날짜별','t','다음 수업 시작점 · ⭐ 시험 포인트 · 부정사 · 동사 001–030 — 다음 수업 따라가기용'],
+  ['cl','이수민 필기노트','us','선행반 9/7–10/28 · 파트별','t','성분 → 비교 16파트 · ⭐ 출제 포인트 · 교재 정정 · 풀이 원칙'],
   ['g0','인칭과 동사 변화','up','문법 6 · 11 · PRESTART · 9/7','t','수 일치 · 3단 변화 · 헷갈리는 짝 · 자타 (생기초 실수 0)'],
   ['g0','품사 · 성분','u00','문법 4–5 · 구문 6–7 · 9/7 · 9/9','t','성분 → 품사 · 전명구 · 명형부 역할 (0번 기초)'],
   ['g0','의문문 · 문장의 종류','uq','문법 20 · 88 · 10/21–10/26','t','의문사 3종 · 직접 / 간접의문문 · 부가의문문 · 명령 · 감탄 · 부정'],

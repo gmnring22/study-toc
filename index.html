@@ -6,12 +6,12 @@
 <title>SUPPORTER</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11151c">
-<script src="look.js?v=21c06300"></script>
+<script src="look.js?v=752d967a"></script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="font/pretendard.css?v=bb69c4c4">
-<link rel="stylesheet" href="site.css?v=77ec71d0">
+<link rel="stylesheet" href="site.css?v=fcbf4dc7">
 </head>
 <body>
 <div class="app">
@@ -113,6 +113,8 @@
       <div class="card toc-note"><b>복습 순서</b><p>한 장을 열고 전부 가리기 → 맨 위 칠판판을 백지에 써 보기 → 가린 칸을 눌러 채점 → 여기서 1 · 2 · 3회 누르기</p><p><i class="tg t"></i>강사 반영 = 수업 자막과 칠판을 확인한 장 <i class="tg x"></i>튜터 보강 = 교재와 수업 밖 기초 · 쪽수는 모두 인쇄 쪽 기준 · 회차는 이 브라우저에만 저장돼요</p></div>
     </section>
 
+    <section class="view" id="lessons"><div class="univ-filter-row" id="lsWho"></div><div id="lsBody"></div></section>
+
     <section class="view" id="wrongs"><div class="univ-filter-row" id="wrongFilter"></div><div id="wrongList"></div></section>
 
     <section class="view" id="reading">
@@ -154,13 +156,13 @@
 </div>
 <div class="mobile-nav" id="mnav"></div>
 <div class="modal-backdrop" id="displaySettingsModal"><div class="modal"><div class="modal-head"><div><h3>화면 설정</h3><p>끈 칸은 숨기기만 하고 기록은 그대로예요.</p></div><button class="xbtn" data-close aria-label="닫기">×</button></div>
-  <div class="feature-toggle-list"><label class="feature-switch"><span><b>한장목차 어둡게</b><small>목차 · 장 · 가지표 · 액기스</small></span><input type="checkbox" id="tocDarkToggle"><i></i></label><label class="feature-switch"><span><b>다른 화면 어둡게</b><small>홈 · 오답노트 · 독해 · 대학 · 시간표</small></span><input type="checkbox" id="restDarkToggle"><i></i></label><label class="feature-switch"><span><b>오늘 시간표</b><small>홈의 시간표 카드</small></span><input type="checkbox" data-feature-toggle="planner"><i></i></label><label class="feature-switch"><span><b>공부 시간</b><small>오늘 · 이번 주 시간</small></span><input type="checkbox" data-feature-toggle="studyTime"><i></i></label><label class="feature-switch"><span><b>움직임</b><small>막대 · 숫자 · 단계 오르기</small></span><input type="checkbox" id="motionEnabledToggle"><i></i></label></div>
+  <div class="feature-toggle-list"><label class="feature-switch"><span><b>한장목차 어둡게</b><small>목차 · 장 · 가지표 · 액기스 · 수업노트</small></span><input type="checkbox" id="tocDarkToggle"><i></i></label><label class="feature-switch"><span><b>다른 화면 어둡게</b><small>홈 · 오답노트 · 독해 · 대학 · 시간표</small></span><input type="checkbox" id="restDarkToggle"><i></i></label><label class="feature-switch"><span><b>오늘 시간표</b><small>홈의 시간표 카드</small></span><input type="checkbox" data-feature-toggle="planner"><i></i></label><label class="feature-switch"><span><b>공부 시간</b><small>오늘 · 이번 주 시간</small></span><input type="checkbox" data-feature-toggle="studyTime"><i></i></label><label class="feature-switch"><span><b>움직임</b><small>막대 · 숫자 · 단계 오르기</small></span><input type="checkbox" id="motionEnabledToggle"><i></i></label></div>
   <div class="field full motion-level-field"><label for="motionIntensitySelect">움직임 세기</label><select id="motionIntensitySelect"><option value="minimal">최소</option><option value="default">기본</option><option value="rich">풍부</option></select></div>
   <div class="modal-actions"><button class="btn primary" id="saveDisplaySettings">적용</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="toc-list.js?v=aacb1ba0"></script>
-<script src="site.js?v=53375c06"></script>
-<script src="find.js?v=98e889c7"></script>
+<script src="toc-list.js?v=46dc4120"></script>
+<script src="site.js?v=8afba097"></script>
+<script src="find.js?v=18e87fa2"></script>
 <script src="toc-search.js?v=18874993"></script>
 </body>
 </html>
