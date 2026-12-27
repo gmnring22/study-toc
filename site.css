@@ -717,9 +717,9 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .road-head{display:flex;justify-content:space-between;align-items:center;font-size:16px;line-height:22px;font-weight:700}
 .road-head>span{display:inline-flex;align-items:center;gap:7px}
 .road-head>span svg{width:20px;height:20px;color:#6a74f7}
-.road-head button,.road-more{border:0;background:none;color:var(--soft);font-size:14px;font-weight:500;padding:4px 0;display:inline-flex;align-items:center;gap:4px}
-.road-head button:hover,.road-more:hover{color:var(--text)}
-.road-head button svg{width:11px;height:11px}
+.road-head button,.road-head>em,.road-more{border:0;font-style:normal;background:none;color:var(--soft);font-size:14px;font-weight:500;padding:4px 0;display:inline-flex;align-items:center;gap:4px}
+.road-head button:hover,.due-card:hover .road-head>em,.road-more:hover{color:var(--text)}
+.road-head button svg,.road-head>em svg{width:11px;height:11px}
 .road-card .ring-wrap{width:164px;height:164px;margin:16px auto 12px}
 .road-card .ring-wrap svg{width:164px;height:164px}
 .road-card .ring-bg,.road-card .ring-value{stroke-width:13}
@@ -834,7 +834,8 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .has-due .week-foot{margin:0;gap:2px;padding-top:10px;font-size:13.5px}
 }
 .due-card{padding:18px 22px 14px}
-.due-card .road-head svg{color:var(--c3t)}
+.due-card:not([hidden]){display:block}
+.due-card .road-head>span svg{color:var(--c3t)}
 #dueRows{margin-top:9px}
 .due-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;padding:7px 0;font-size:15px;line-height:22px}
 .due-row b{min-width:50px;box-sizing:border-box;padding:0 8px;border-radius:8px;background:var(--c1);color:var(--c1t);font-size:13px;line-height:24px;font-weight:700;text-align:center;white-space:nowrap}
