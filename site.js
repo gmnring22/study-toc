@@ -182,13 +182,16 @@ function time(){
   const sum=w.reduce((a,b)=>a+b,0),upto=wday(t)+1,was=Array.from({length:7},(_,i)=>timeOf(mon-7+i)).slice(0,upto).reduce((a,b)=>a+b,0),days=w.filter(m=>m>0).length,gap=Math.round(sum-was);
   $('wkSum').textContent=hm(sum);$('wkVs').textContent=was?`${gap<0?'-':'+'}${hm(Math.abs(gap))}`:'–';$('wkAvg').textContent=hm(days?sum/days:0);
   /* 맨 위 막대: 끝 = 기본 60시간 · 세로줄 = 하한 56시간 */
-  {const m=Math.round(sum),[lo,hi]=WEEK_GOAL,to=m<lo*60?lo:m<hi*60?hi:0;$('wbSum').textContent='이번 주 '+hm(sum);$('wbLeft').textContent=to?`${to}까지 ${hm(to*60-m)}`:`${hi} 넘음`;$('wbFill').dataset.w=Math.min(100,m/hi/.6);}
+  {const m=Math.round(sum),[lo,hi]=WEEK_GOAL,to=m<lo*60?lo:m<hi*60?hi:0;$('wbSum').textContent=hm(sum);$('wbLeft').textContent=to?`${to}까지 ${hm(to*60-m)}`:`${hi} 넘음`;const all=Math.max(m,hi*60);$('wbDays').style.setProperty('--lo',lo*6000/all+'%');$('wbDays').innerHTML=w.map((x,i)=>x>=1?`<span class="${mon+i===t?'t':''}" data-w="${x/all*100}" title="${W[i]} ${hm(x)}"><i></i>${x/all>.02?W[i]:''}</span>`:'').join('');}
   const by=new Map();for(let i=0;i<7;i++)for(const [s,m] of T.by.get(mon+i)?.sub||[])by.set(s,(by.get(s)||0)+m);const rows=[...by].sort((a,b)=>b[1]-a[1]).slice(0,5);
-  $('weekBars').innerHTML=rows.map(([s,m])=>`<div><span>${esc(T.name(s))}</span><b>${hm(m)}</b><div class="mini-track"><i data-w="${m/rows[0][1]*100}" style="background:${esc(T.color(s))}"></i></div></div>`).join('')||'<div class="empty small"><span>이번 주 기록이 아직 없어요</span></div>';
+  /* 과목마다 색 칸 하나. 아주 작은 과목은 원에서는 빼고 아래 줄에만 */
+  {const L=2*Math.PI*66,all=rows.reduce((n,x)=>n+x[1],0)||1,gap=rows.filter(x=>x[1]/all>.01).length>1?3:0;let p=0;$('wkRing').innerHTML=rows.map(([s,m])=>{const l=m/all*L,at=p;p+=l;return m/all>.01?`<circle cx="80" cy="80" r="66" stroke="${esc(T.color(s))}" stroke-dashoffset="${-at-gap/2}" data-l="${Math.max(2,l-gap)}"/>`:'';}).join('');}
+  $('weekBars').innerHTML=rows.map(([s,m])=>`<div><i style="background:${esc(T.color(s))}"></i><span>${esc(T.name(s))}</span><b>${hm(m)}</b></div>`).join('')||'<div class="empty small"><span>이번 주 기록이 아직 없어요</span></div>';
 }
 function fillOverview(){
-  const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);animateValue($('solved'),0,M.g.length);track($$('#gapList i,#weekBars i,#subjectGrid .subject-bar i,#dayBar,#wbFill'));$$('#days i').forEach(i=>i.style.height='0');
-  raf2(()=>{ring(p);$$('#days i').forEach(i=>i.style.height=i.dataset.h*1.4+'px');if(M.time){const m=Math.round(timeOf(M.t));animateValue($('tH'),0,Math.floor(m/60));animateValue($('tM'),0,m%60);}});
+  const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);animateValue($('solved'),0,M.g.length);track($$('#gapList i,#subjectGrid .subject-bar i,#dayBar,#wbDays span'));$$('#days i').forEach(i=>i.style.height='0');
+  const arc=l=>l+' '+2*Math.PI*66;$$('#wkRing circle').forEach(c=>c.style.strokeDasharray=arc(0));
+  raf2(()=>{$$('#wkRing circle').forEach(c=>c.style.strokeDasharray=arc(c.dataset.l));ring(p);$$('#days i').forEach(i=>i.style.height=i.dataset.h*1.4+'px');if(M.time){const m=Math.round(timeOf(M.t));animateValue($('tH'),0,Math.floor(m/60));animateValue($('tM'),0,m%60);}});
 }
 
 /* ---- 과목 자세히 ---- */

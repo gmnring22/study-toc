@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="font/pretendard.css?v=bb69c4c4">
-<link rel="stylesheet" href="site.css?v=2398f6d4">
+<link rel="stylesheet" href="site.css?v=7a46ae11">
 </head>
 <body>
 <div class="app">
@@ -23,7 +23,7 @@
   <main>
     <div class="topbar">
       <div class="titleblock"><div class="eyebrow" id="topEye"></div><h1 id="topTitle"></h1></div>
-      <div class="week-bar" id="weekBar" hidden><p><b id="wbSum"></b><span id="wbLeft"></span></p><i><u id="wbFill"></u></i></div>
+      <div class="week-bar" id="weekBar" hidden><p><span>이번 주</span><b id="wbSum"></b><em id="wbLeft"></em></p><div class="week-seg" id="wbDays"></div></div>
       <div class="top-actions"><button class="btn" id="displaySettingsBtn">화면 설정</button></div>
     </div>
 
@@ -36,7 +36,7 @@
         </article>
         <article class="card week-card" data-feature="studyTime" data-need="time">
           <div class="road-head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8V12l3.4 2"/></svg>이번 주 공부</span><button data-go="planner">시간표 <svg viewBox="0 0 24 24" fill="none"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M 8.276 2.761 C 7.895 3.16 7.91 3.793 8.31 4.174 L 16.55 12.022 L 8.31 19.869 C 7.91 20.25 7.895 20.883 8.276 21.283 C 8.657 21.683 9.29 21.698 9.69 21.317 L 18.69 12.746 C 18.888 12.558 19 12.296 19 12.022 C 19 11.749 18.888 11.487 18.69 11.298 L 9.69 2.726 C 9.29 2.345 8.657 2.361 8.276 2.761 Z" fill="currentColor"/></g></svg></button></div>
-          <div class="week-avg"><span>하루 평균</span><strong id="wkAvg"></strong></div>
+          <div class="week-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bg" cx="80" cy="80" r="66"/><g id="wkRing"></g></svg><div><span>하루 평균</span><strong id="wkAvg"></strong></div></div>
           <div class="week-subs" id="weekBars"></div>
           <div class="week-foot"><div>이번 주<b id="wkSum"></b></div><div>지난주 이맘때보다<b id="wkVs"></b></div></div>
         </article>
@@ -153,7 +153,7 @@
   <div class="modal-actions"><button class="btn primary" id="saveDisplaySettings">적용</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="toc-list.js?v=aacb1ba0"></script>
-<script src="site.js?v=f941e0b0"></script>
+<script src="site.js?v=cff811a0"></script>
 <script src="find.js?v=98e889c7"></script>
 <script src="toc-search.js?v=18874993"></script>
 </body>
