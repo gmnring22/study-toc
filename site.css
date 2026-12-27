@@ -844,3 +844,21 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .due-row span{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .due-row em{font-style:normal;font-size:13.5px;color:var(--soft);white-space:nowrap}
 .hero-side:not(:has(>:not([hidden]))){display:none}
+
+/* 오늘 순서: 누르면 그 자리에서 펼침. 다른 줄이 조금씩 좁아져 칸은 거의 그대로 */
+.guide-item{flex:1 1 20px;display:flex;flex-direction:column;border-radius:14px;transition:background .2s}
+.guide-item .guide-step{width:100%;font:inherit;cursor:pointer}
+.guide-item.open{background:var(--gdGray)}
+.guide-item .guide-step:hover{background:var(--gdGray)}
+.guide-step .dn{transition:transform .25s cubic-bezier(.35,0,.35,1)}
+.guide-item.open .dn{transform:rotate(180deg)}
+.gd-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s cubic-bezier(.35,0,.35,1),opacity .2s}
+.guide-item.open .gd-more{grid-template-rows:1fr;opacity:1}
+.gd-more>div{overflow:hidden;min-height:0;padding:0 14px 0 70px}
+.gd-more p{margin:0 0 8px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:14px;line-height:21px;color:var(--text);word-break:keep-all}
+.gd-more p:last-child{margin-bottom:14px}
+.gd-more small{font-size:12.5px;line-height:21px;font-weight:700;color:var(--gdFg)}
+.gd-to{display:inline-flex;align-items:center;gap:5px;margin:0 0 14px 48px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--gdFg);text-decoration:none;cursor:pointer}
+.gd-to svg{width:12px;height:12px}
+@media(max-width:700px){.gd-more>div{padding:0 10px 0 59px}}
+@media(prefers-reduced-motion:reduce){.gd-more,.guide-step .dn{transition:none}}
