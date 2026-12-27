@@ -800,3 +800,11 @@ a.guide-step:hover,button.guide-step:hover{background:var(--gdGray)}
 .road-side .road-more{margin:8px 0 0}
 @media(max-width:1180px){.road-wide{column-gap:18px}.road-wide .ring-wrap,.road-wide .ring-wrap svg{width:128px;height:128px}.road-side .road-stats{grid-template-columns:1fr}}
 @media(max-width:980px){.topbar{flex-wrap:wrap}.week-bar{order:3;flex:0 0 100%;margin:0}}
+/* 길라잡이: 다가오는 마감 · 어제 막힌 것 */
+.guide-due{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.guide-due:empty{display:none}
+.guide-due span{display:inline-flex;gap:6px;border-radius:999px;padding:5px 11px;background:var(--gdDot);color:var(--gdTx);font-size:13px;line-height:18px;font-weight:500;white-space:nowrap}
+.guide-due b{font-weight:700}
+.guide-due .near{background:var(--gdX);color:var(--gdXt)}
+.guide-step.stuck>i{background:var(--c3);color:var(--c3t)}
+.guide-step .cap{margin:0 0 1px;font-size:12.5px;line-height:17px;font-weight:700;color:var(--c3t)}
