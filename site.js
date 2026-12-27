@@ -329,7 +329,7 @@ function planner(){
 /* ---- 복습노트: 어제 만난 것을 문제로 먼저 떠올리고, 다 풀면 필기노트로 바뀜. 글 = 아침에 AI가 씀(D.n).
    고른 답은 이 브라우저(sup-note)에 두고, 부스터가 서버에 적었다고 할 때까지 sup-marks에 모아 둠(부스터가 닫혀 있어도 안 잃음) ---- */
 const NOTE='sup-note',MARKS='sup-marks',FROM={miss:['틀렸던 것','--nMiss'],ask:['물어본 것','--c3t'],lec:['수업에서 짚은 것','--nLec'],add:['내가 추가한 것','--c2t'],again:['며칠 전 틀린 것','--gdFg']};
-let from='',resume=false,run=null,open=new Set(),noteTimer=0;   // run = 지금 푸는 한 바퀴 {ids, at, pick:{칸:답}, some 틀린 것만} · 없으면 필기노트
+let from='',resume=false,run=null,open=new Set(),noteTimer=0;   // run = 지금 푸는 한 바퀴 {ids, at, pick:{칸:답}, some 틀린 것만, first 첫 바퀴} · 없으면 필기노트
 function readNote(){
   const n=D?.n,s=v=>typeof v==='string'&&v.trim();M.note=null;if(!n||!(n.id>0)||!Array.isArray(n.items)||!/^\d{4}-\d\d-\d\d$/.test(n.day))return;
   const items=n.items.map((x,i)=>x&&s(x.h)&&s(x.k)?{...x,i,q:s(x.q)&&Array.isArray(x.o)&&x.o.length>1&&x.o[x.a]!==undefined?x.q:''}:null).filter(Boolean);if(!items.length)return;
@@ -360,7 +360,7 @@ const noteRun=(l,some)=>{open.clear();run={id:M.note.id,ids:l.map(x=>x.i),at:0,p
 function noteEnter(){
   const n=M.note,left=leftQ();clearTimeout(noteTimer);
   if(!left.length||n.st.seen&&!resume)noteOpen();
-  else{noteRun(n.qs);for(const x of n.qs)if(pickOf(x.i)!==undefined)run.pick[x.i]=pickOf(x.i);run.at=run.ids.indexOf(left[0].i);}
+  else{noteRun(n.qs);run.first=true;for(const x of n.qs)if(pickOf(x.i)!==undefined)run.pick[x.i]=pickOf(x.i);run.at=run.ids.indexOf(left[0].i);}
   resume=false;
 }
 const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -383,7 +383,7 @@ function noteBook(){
 }
 function notes(){
   if(!M.note){run=null;notes.h='';$('notes').innerHTML=`<div class="empty"><b>아직 노트가 없어요</b><span>${D?'물어본 것이나 틀린 것이 있으면 다음 날 아침 여기에 나와요':'부스터에서 서포터를 열면 받아 와요'}</span></div>`;return;}
-  if(from!=='notes'||run&&run.id!==M.note.id||notes.id!==M.note.id)noteEnter();notes.id=M.note.id;
+  if(from!=='notes'||run&&run.id!==M.note.id||notes.id!==M.note.id||run?.first&&run.ids.some(i=>run.pick[i]===undefined&&pickOf(i)!==undefined))noteEnter();notes.id=M.note.id;
   const h=run?noteQuiz():noteBook();if(h!==notes.h)$('notes').innerHTML=notes.h=h;   // 같은 화면이면 그대로(누르던 자리가 안 풀리게)
 }
 const noteDraw=()=>{if(cur!=='notes')return;from='notes';notes();$('notes').querySelector('h2')?.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});};
