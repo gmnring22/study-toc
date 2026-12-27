@@ -3,6 +3,7 @@
    받는 것 = {v:1, at,
      g:{min, start, n 오늘 푼 수, left, late, total, log:[[시각, 문제 id, 고른 보기(0부터 · 모르면 -1), 맞음 1/0], …], p:{id:{t,s,c,a,w,f,k,u,toc,src}} 푼 문제만, meta:[[대학, 연도, 장 파일], …]},
      s:{total, log:[[시각, 문장 id, easy·know·unsure·unknown·look], …], p:{id:{en,ko,why,toc,file}}},
+     n:{id, day 되돌아보는 날, at, by, items:[{from:ask·miss·lec·add·again, h 제목, k 기준, e 예문, toc, q 문제, ask, o:[보기], a 정답 자리}, …], marks:[[칸, 고른 보기, 시각], …]} 복습노트 또는 없음,
      t:{at, segs:[[날짜, 과목 id, 시작 ms, 끝 ms, 공부 아님 1/0], …], subs:{id:[이름, 색]}, week:폰 week.plan.v1} 또는 없음} */
 window.SITE=(()=>{
 const $=id=>document.getElementById(id),$$=q=>[...document.querySelectorAll(q)];
@@ -55,7 +56,7 @@ function read(){
   /* 공부 시간 · 시간표 */
   if(d.t){const T=d.t,by=new Map(),segs=(T.segs||[]).filter(x=>!x[4]);for(const [day,sub,a,b] of segs){const n=noOf(day),x=by.get(n)||{sum:0,sub:new Map()};const m=(b-a)/6e4;x.sum+=m;x.sub.set(sub,(x.sub.get(sub)||0)+m);by.set(n,x);}
     M.time={by,segs,subs:T.subs||{},week:T.week&&typeof T.week==='object'?T.week:null,name:id=>T.subs?.[id]?.[0]||'기타',color:id=>T.subs?.[id]?.[1]||'#7b8fb2'};}
-  M.t=t;
+  M.t=t;readNote();
 }
 /* 폰의 시간표(WeekSchedule.swift와 같은 셈): 그날 고침이 있으면 그것, 없으면 그 주(없으면 가장 가까운 앞 주)의 틀 */
 const HEX={blue:'#4f80f0',amber:'#e0a43a',green:'#3fae6a',purple:'#8b6cf0',pink:'#e86a9a',teal:'#2fb3b3',slate:'#7d8aa6',brown:'#b07d4f'};
@@ -82,7 +83,7 @@ function subjects(){
 const roadOf=total=>[...ROAD.filter(x=>x<total),total];
 
 /* ---- 화면 ---- */
-const NAV=[['overview','홈','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['toc','한장목차','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3" stroke-linecap="round"/>'],['lessons','수업노트','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8.500h6M7 11.500h4"/><path d="m9 20 3-4 3 4"/>'],['wrongs','오답노트','<path d="M6 3h9l4 4v14H6z"/><path d="m10 11 5 5M15 11l-5 5"/>'],['reading','독해','<path d="M3 5.500A3.500 3.500 0 0 1 6.500 2H11v17H6.500A3.500 3.500 0 0 0 3 22V5.500Z"/><path d="M21 5.500A3.500 3.500 0 0 0 17.500 2H13v17h4.500A3.500 3.500 0 0 1 21 22V5.500Z"/>'],['universities','대학','<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M6 12.500V17l6 3 6-3v-4.500"/><path d="M21 10v6"/>'],['planner','시간표','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17h3"/>']];
+const NAV=[['overview','홈','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['toc','한장목차','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3" stroke-linecap="round"/>'],['notes','복습노트','<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Z"/><path d="M5 18a3 3 0 0 1 3-3h11"/><path d="M9.500 8h5"/>'],['lessons','수업노트','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8.500h6M7 11.500h4"/><path d="m9 20 3-4 3 4"/>'],['wrongs','오답노트','<path d="M6 3h9l4 4v14H6z"/><path d="m10 11 5 5M15 11l-5 5"/>'],['reading','독해','<path d="M3 5.500A3.500 3.500 0 0 1 6.500 2H11v17H6.500A3.500 3.500 0 0 0 3 22V5.500Z"/><path d="M21 5.500A3.500 3.500 0 0 0 17.500 2H13v17h4.500A3.500 3.500 0 0 1 21 22V5.500Z"/>'],['universities','대학','<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M6 12.500V17l6 3 6-3v-4.500"/><path d="M21 10v6"/>'],['planner','시간표','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17h3"/>']];
 const dayName=n=>{const k=keyOf(n);return `${Number(k.slice(5,7))}월 ${Number(k.slice(8))}일 ${W[wday(n)]}요일`;};
 /* 홈 인사: 처음 열 때(새로고침도) 그 시간대에서 하나, 바로 앞에 나온 것은 빼고. 다른 화면에 갔다 오면 기본 인사. 홈에 있는 채로 시간대가 바뀌면 새로.
    말투 = 친근하게. 쉬어도 된다 · 내일 해도 된다 · 수고했다 같은 말은 안 씀 */
@@ -103,7 +104,7 @@ function hello(){
   else if(hi[0]!==k){const was=store.get('sup-hello',''),l=HELLO[k].filter(x=>x!==was);hi=[k,l[Math.floor(Math.random()*l.length)]];store.set('sup-hello',hi[1]);}
   return hi[1];
 }
-const TITLE={overview:()=>[dayName(M.t),hello()],subjectDetail:()=>['과목별 진도',subjects().find(s=>s.key===det).name],toc:()=>['문법 한 장씩','한장목차'],lessons:()=>['강사별로 수업마다 정리한 것','수업노트'],wrongs:()=>['틀린 문제와 애매 · 모름 문장','오답노트'],reading:()=>['지문과 문제','독해'],universities:()=>['대학별 기출','대학'],planner:()=>['계획과 실제','시간표']};
+const TITLE={overview:()=>[dayName(M.t),hello()],subjectDetail:()=>['과목별 진도',subjects().find(s=>s.key===det).name],toc:()=>['문법 한 장씩','한장목차'],notes:()=>[M.note?`${[0,1].includes(M.t-M.note.day)?ago(M.note.day)+' · ':''}${md(M.note.day)} ${W[wday(M.note.day)]}요일에 만난 것`:'어제 공부 다시 떠올리기','복습노트'],lessons:()=>['강사별로 수업마다 정리한 것','수업노트'],wrongs:()=>['틀린 문제와 애매 · 모름 문장','오답노트'],reading:()=>['지문과 문제','독해'],universities:()=>['대학별 기출','대학'],planner:()=>['계획과 실제','시간표']};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1700);}
 
 const RING=2*Math.PI*60;
@@ -168,7 +169,7 @@ function drawDue(){
 }
 function heroFit(){document.querySelector('.hero-grid').style.gridTemplateColumns=M.time&&ui.studyTime||!$('dueCard').hidden?'':'1fr';}
 function drawGuide({title,why,to,rows}){
-  $('gdTitle').textContent=title;$('gdWhy').innerHTML=why;
+  noteHome(rows);$('gdTitle').textContent=title;$('gdWhy').innerHTML=why;
   const last=to?M.g.filter(x=>x.to?.unit===to.unit).slice(-7):[];$('gdDots').innerHTML=last.length>1?`<span>${esc(to.unit)} 최근 ${last.length}문제</span><div>${last.map(x=>`<i class="${x.ok?'o':'x'}" title="${ago(x.day)} · ${x.ok?'맞음':'틀림'}">${x.ok?GI.ok:'✕'}</i>`).join('')}</div>`:'';
   const go=$('gdGo');go.hidden=!to;if(to){go.href=to.href;go.firstElementChild.textContent='지금 보러 가기';}
   const at=blocks(M.t).find(b=>b.study&&/문법/.test(b.name)&&b.end>Math.floor((now()+KST)%DAY/6e4));$('gdWhen').textContent=at?`문법 시간 ${clock(at.start)}`:'';
@@ -176,7 +177,7 @@ function drawGuide({title,why,to,rows}){
   $('gdSteps').innerHTML=rows.map(([k,tag,b,s,n,end,more],i)=>{
     /* 자세한 글이 있는 칸 = 누르면 그 자리에서 펼침(하나씩). 원래 어디로 가던 칸이면 그 길은 펼친 글 밑에 */
     const go=more&&end!=='div'?`${tag} class="gd-to">${end==='a'?'한장목차 보기':'오답노트 열기'}${GI.go}</${end}>`:'';if(more){tag=`<button type="button" aria-expanded="false" aria-controls="gdMore${i}"`;end='button';}
-    const row=`${tag} class="guide-step ${k}"><i>${/done/.test(k)?GI.ok:/word|stuck/.test(k)?GI.see:/etc/.test(k)?GI.go:GI[k]}</i><span>${k==='stuck'?'<small class="cap">어제 막힌 것</small>':''}<b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</span><em>${n}</em>${more?GI.down:end==='div'?'<span></span>':GI.go}</${end}>`;
+    const row=`${tag} class="guide-step ${k}"><i>${/done/.test(k)?GI.ok:/word|stuck/.test(k)?GI.see:/etc/.test(k)?GI.go:GI[k]}</i><span>${/stuck/.test(k)?`<small class="cap">${/note/.test(k)?ago(M.note.day)+' 복습노트':'어제 막힌 것'}</small>`:''}<b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</span><em>${n}</em>${more?GI.down:end==='div'?'<span></span>':GI.go}</${end}>`;
     return more?`<div class="guide-item">${row}<div class="gd-more" id="gdMore${i}" inert><div>${more.map((x,j)=>x?`<p><small>${j?'이렇게':'근거'}</small>${esc(x)}</p>`:'').join('')}${go}</div></div></div>`:row;}).join('');
   if(was)for(const x of $('gdSteps').querySelectorAll('.guide-item'))if(x.querySelector('b').textContent===was)openStep(x.firstElementChild,true);
 }
@@ -325,11 +326,88 @@ function planner(){
   $('pva').innerHTML=days.map((n,i)=>{const p=planOf(n),d=timeOf(n);return `<div><span>${W[i]}</span><b>${p?hm(p):'계획 없음'} → ${n>M.t?'–':hm(d)}</b><i style="--p:${Math.min(100,p?pct(d,p):d?100:0)}%"></i></div>`;}).join('');
 }
 
+/* ---- 복습노트: 어제 만난 것을 문제로 먼저 떠올리고, 다 풀면 필기노트로 바뀜. 글 = 아침에 AI가 씀(D.n).
+   고른 답은 이 브라우저(sup-note)에 두고, 부스터가 서버에 적었다고 할 때까지 sup-marks에 모아 둠(부스터가 닫혀 있어도 안 잃음) ---- */
+const NOTE='sup-note',MARKS='sup-marks',FROM={miss:['틀렸던 것','--nMiss'],ask:['물어본 것','--c3t'],lec:['수업에서 짚은 것','--nLec'],add:['내가 추가한 것','--c2t'],again:['며칠 전 틀린 것','--gdFg']};
+let from='',resume=false,run=null,open=new Set(),noteTimer=0;   // run = 지금 푸는 한 바퀴 {ids, at, pick:{칸:답}, some 틀린 것만} · 없으면 필기노트
+function readNote(){
+  const n=D?.n,s=v=>typeof v==='string'&&v.trim();M.note=null;if(!n||!(n.id>0)||!Array.isArray(n.items)||!/^\d{4}-\d\d-\d\d$/.test(n.day))return;
+  const items=n.items.map((x,i)=>x&&s(x.h)&&s(x.k)?{...x,i,q:s(x.q)&&Array.isArray(x.o)&&x.o.length>1&&x.o[x.a]!==undefined?x.q:''}:null).filter(Boolean);if(!items.length)return;
+  let st=store.get(NOTE,null);if(st?.id!==n.id)st={id:n.id,seen:false,m:[]};
+  const all=new Map();for(const [i,p,at] of [...(Array.isArray(n.marks)?n.marks:[]),...st.m])all.set(i+' '+Date.parse(at),[i,p,at]);
+  st.m=[...all.values()].sort((a,b)=>Date.parse(a[2])-Date.parse(b[2]));
+  const old=M.t-dayNo(Date.parse(n.at));   // 길라잡이 글과 같음: 오늘 쓴 것, 아침 7시 전까지는 어제 쓴 것도
+  M.note={id:n.id,day:noOf(n.day),items,qs:items.filter(x=>x.q),st,now:old===0||old===1&&(now()+KST)%DAY<7*36e5};
+}
+const itemOf=i=>M.note.items.find(x=>x.i===i),pickOf=i=>M.note.st.m.findLast(x=>x[0]===i)?.[1],leftQ=()=>M.note.qs.filter(x=>pickOf(x.i)===undefined),badQ=()=>M.note.qs.filter(x=>pickOf(x.i)!==undefined&&pickOf(x.i)!==x.a);
+const keepNote=()=>store.set(NOTE,M.note.st);
+/* 홈: 오늘 순서에는 단어 다음 · 문법 앞에 한 줄, 「지금 보러 가기」 옆 버튼은 문제를 다 풀 때까지(문제가 없는 노트는 열어 볼 때까지) */
+function noteHome(rows){
+  const n=M.note,b=$('gdNote'),left=n?leftQ().length:0,todo=!!n?.now&&(n.qs.length?left>0:!n.st.seen);b.hidden=!todo;
+  if(todo)b.firstElementChild.textContent=`${ago(n.day)} 복습노트${left&&left<n.qs.length?` · ${left}문제 남음`:''}`;
+  if(!n?.now)return;const s=rows.findIndex(r=>r[0]==='stuck');if(s>=0)rows.splice(s,1);
+  const w=rows.findIndex(r=>!/word/.test(r[0])),x=n.qs[0]||n.items[0];
+  rows.splice(w<0?rows.length:w,0,['stuck note'+(todo?'':' done'),'<button type="button" data-go="notes" data-rest',x.h,todo?'문법 시작 전에 어제 것부터':n.qs.length?'다 풀었어요':'다 봤어요',todo&&left?left+'문제':'','button']);
+}
+function sendMarks(){const q=store.get(MARKS,[]);if(q.length&&window.opener)try{window.opener.postMessage({sup:'marks',marks:q.slice(0,200)},'*');}catch{}}
+addEventListener('sup-data',sendMarks);
+addEventListener('message',e=>{
+  if(!window.opener||e.source!==window.opener||!/^(null|file:\/\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(e.origin)||e.data?.sup!=='marked'||!Array.isArray(e.data.marks))return;
+  const ok=new Set(e.data.marks.map(x=>x.join(' ')));store.set(MARKS,store.get(MARKS,[]).filter(x=>!ok.has(x.join(' '))));
+});
+const noteOpen=()=>{run=null;open=new Set(badQ().map(x=>x.i));if(!M.note.st.seen){M.note.st.seen=true;keepNote();}};
+const noteRun=(l,some)=>{open.clear();run={id:M.note.id,ids:l.map(x=>x.i),at:0,pick:{},some};};
+function noteEnter(){
+  const n=M.note,left=leftQ();clearTimeout(noteTimer);
+  if(!left.length||n.st.seen&&!resume)noteOpen();
+  else{noteRun(n.qs);for(const x of n.qs)if(pickOf(x.i)!==undefined)run.pick[x.i]=pickOf(x.i);run.at=run.ids.indexOf(left[0].i);}
+  resume=false;
+}
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function noteQuiz(){
+  const x=itemOf(run.ids[run.at]),g=run.pick[x.i],d=g!==undefined,no=d&&g!==x.a,last=run.ids.every(i=>run.pick[i]!==undefined);
+  return `<section class="rn-quiz"><div class="rn-top"><b>${run.some?'틀린 것만 다시 ':''}${run.at+1} / ${run.ids.length}</b><div class="rn-segs">${run.ids.map((i,k)=>`<i class="${run.pick[i]!==undefined?run.pick[i]===itemOf(i).a?'ok':'no':k===run.at?'now':''}"></i>`).join('')}</div></div>
+  <div class="rn-one"><div><h2 class="rn-q" tabindex="-1" lang="en">${esc(x.q).replace(/_{2,}(?:\s*([.,!?;:]))?/g,(m,c='')=>`<span class="gap"><u></u>${c}</span>`)}</h2>${x.ask?`<p class="rn-ask">${esc(x.ask)}</p>`:''}</div>
+  <div class="rn-ops">${x.o.map((o,j)=>`<button type="button" class="rn-op ${d?j===x.a?'ok':j===g?'no':'':''}" data-rn="pick" data-j="${j}" ${d?'disabled':''}><kbd>${j+1}</kbd><span>${esc(o)}</span>${d&&j===x.a?'<em>정답</em>':d&&j===g?'<em>내 답</em>':''}</button>`).join('')}</div></div>
+  <div class="rn-foot"><p role="status">${no?esc(x.k):''}</p>${d?`<button type="button" class="rn-btn main" data-rn="next">${last?'필기노트 보기':'다음 문제'}</button>`:'<button type="button" class="rn-btn quiet" data-rn="early">여기까지 풀고 노트 보기</button>'}</div></section>`;
+}
+function noteRow(x){
+  const g=pickOf(x.i),d=x.q&&g!==undefined,no=d&&g!==x.a,to=placeOf(x.toc),o=open.has(x.i);
+  return `<div class="rn-row${o?' open':''}"><button type="button" data-rn="row" data-i="${x.i}" aria-expanded="${o}"><span>${esc(x.h)}</span>${!x.q?'':!d?'<em>안 풂</em>':no?'<em class="no">틀림</em>':'<em class="ok">맞음</em>'}${chev}</button><div class="rn-fold"><div>${no?`<p class="mine">내가 고른 답 ${esc(x.o[g]??'')} → ${esc(x.o[x.a])}</p>`:''}<p>${esc(x.k)}</p>${x.e?`<p class="en" lang="en">${esc(x.e)}</p>`:''}${to?`<p><a class="to" href="${esc(to.href)}">${esc(to.line===to.unit?to.unit:to.unit+' › '+to.line)} 보기</a></p>`:''}</div></div></div>`;
+}
+function noteBook(){
+  const n=M.note,left=leftQ().length,bad=badQ(),did=n.qs.length-left,b=(k,t,c='')=>`<button type="button" class="rn-btn ${c}" data-rn="${k}">${t}</button>`;
+  const sec=(name,c,l,w)=>l.length?`<section class="rn-sec${w?' wide':''}" style="--c:var(${c})"><h3>${name} <span>${l.length}</span></h3>${l.map(noteRow).join('')}</section>`:'';
+  return `<header class="rn-head"><div><h2 tabindex="-1">필기노트</h2><p>${!n.qs.length?`${n.items.length}개 정리했어요`:did?`${n.qs.length}문제 중 ${did}개 풀고 ${did-bad.length}개 맞음`:'문제는 아직 안 풀었어요'}${bad.length?' · 틀린 것은 열어 뒀어요':''}</p></div><div class="rn-bar">${left?b('rest',did?`남은 ${left}문제 풀기`:`${left}문제 풀기`,'main'):''}${b('all',open.size===n.items.length?'다 닫기':'다 열기')}${did?b('again','다시 풀기'):''}${bad.length?b('wrong','틀린 것만 다시 '+bad.length,'red'):''}</div></header>
+  <div class="rn-secs">${sec('다시 볼 것','--gdXt',bad,1)}${Object.entries(FROM).map(([k,[name,c]])=>sec(name,c,n.items.filter(x=>x.from===k&&!bad.includes(x)))).join('')}</div>`;
+}
+function notes(){
+  if(!M.note){run=null;notes.h='';$('notes').innerHTML=`<div class="empty"><b>아직 노트가 없어요</b><span>${D?'물어본 것이나 틀린 것이 있으면 다음 날 아침 여기에 나와요':'부스터에서 서포터를 열면 받아 와요'}</span></div>`;return;}
+  if(from!=='notes'||run&&run.id!==M.note.id||notes.id!==M.note.id)noteEnter();notes.id=M.note.id;
+  const h=run?noteQuiz():noteBook();if(h!==notes.h)$('notes').innerHTML=notes.h=h;   // 같은 화면이면 그대로(누르던 자리가 안 풀리게)
+}
+const noteDraw=()=>{if(cur!=='notes')return;from='notes';notes();$('notes').querySelector('h2')?.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});};
+function noteNext(){clearTimeout(noteTimer);if(!run)return;const i=run.ids.findIndex((x,k)=>k>run.at&&run.pick[x]===undefined),j=i<0?run.ids.findIndex(x=>run.pick[x]===undefined):i;if(j<0)noteOpen();else run.at=j;noteDraw();}
+function notePick(j){
+  const x=run&&itemOf(run.ids[run.at]);if(!x||run.pick[x.i]!==undefined||x.o[j]===undefined)return;
+  const at=new Date(now()).toISOString();run.pick[x.i]=j;M.note.st.m.push([x.i,j,at]);keepNote();store.set(MARKS,[...store.get(MARKS,[]),[M.note.id,x.i,j,at]].slice(-500));sendMarks();
+  from='notes';notes();$('notes').querySelector('[data-rn=next]').focus({preventScroll:true});if(j===x.a)noteTimer=setTimeout(noteNext,900);
+}
+function noteClick(b){
+  const k=b.dataset.rn,n=M.note;if(!n)return;
+  if(k==='pick')notePick(+b.dataset.j);else if(k==='next')noteNext();else if(k==='early'){clearTimeout(noteTimer);noteOpen();noteDraw();}
+  else if(k==='rest'){resume=true;noteEnter();noteDraw();}else if(k==='again'){noteRun(n.qs);noteDraw();}else if(k==='wrong'){noteRun(badQ(),true);noteDraw();}
+  else{const all=k==='all',o=all?open.size!==n.items.length:!open.has(+b.dataset.i);
+    for(const x of all?$$('#notes .rn-row>button'):[b]){const i=+x.dataset.i;o?open.add(i):open.delete(i);x.parentElement.classList.toggle('open',o);x.setAttribute('aria-expanded',o);}
+    $('notes').querySelector('[data-rn=all]').textContent=open.size===n.items.length?'다 닫기':'다 열기';}
+}
+document.addEventListener('keydown',e=>{if(cur==='notes'&&run&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[1-4]$/.test(e.key)&&!e.target.closest?.('input,textarea,select')&&!$('displaySettingsModal').classList.contains('show')){e.preventDefault();notePick(+e.key-1);}});
+
 /* ---- 오가기: 주소의 #이름이 화면. 뒤로 가기가 그대로 먹음 ---- */
-const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,lessons,wrongs:()=>wrongs(),reading(){},universities:univs,planner};
+const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,notes,lessons,wrongs:()=>wrongs(),reading(){},universities:univs,planner};
 const hashOf=()=>cur==='overview'?'':cur==='subjectDetail'?'#'+(det==='toc'?'toc-progress':det):'#'+cur;
 function show(id,top=true){
-  cur=id;if(id!=='overview')away=true;$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));const n=id==='subjectDetail'?'overview':id;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
+  from=cur;cur=id;if(id!=='overview')away=true;$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));const n=id==='subjectDetail'?'overview':id;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
   const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'SUPPORTER':'서포터 - '+title;LOOK(ui,id==='toc'||id==='lessons');$('weekBar').hidden=id!=='overview'||!M.time||!ui.studyTime;
   VIEWS[id]();if(top)scrollTo({top:0,behavior:'instant'});
 }
@@ -355,7 +433,7 @@ document.addEventListener('click',e=>{
     if(e.target.id==='displaySettingsModal')e.target.classList.remove('show');return;}
   const w=b.parentElement;
   if(w.matches('.wrong')){const o=!w.classList.contains('open');w.parentElement.querySelectorAll('.wrong.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false');});w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);}
-  else if(d.view)go(d.view);else if(d.who){who=d.who;store.set('sup-who',who);lessons();}else if(d.go)go(d.go);else if(d.bad){wf=d.bad;more=40;go('wrongs');if(d.id)wrongs(d.id);}else if(d.wf){wf=d.wf;more=40;wrongs();}else if('more' in d){more+=60;wrongs();}
+  else if(d.view)go(d.view);else if(d.who){who=d.who;store.set('sup-who',who);lessons();}else if(d.go){resume='rest' in d;go(d.go);}else if(d.rn)noteClick(b);else if(d.bad){wf=d.bad;more=40;go('wrongs');if(d.id)wrongs(d.id);}else if(d.wf){wf=d.wf;more=40;wrongs();}else if('more' in d){more+=60;wrongs();}
   else if(d.ug){ug=d.ug;univList();}else if(d.school){school=ui.school=d.school;store.set('sup-ui',ui);paper='';const y=$('univList').scrollTop;univList();$('univList').scrollTop=y;univDetail(true);}else if(d.paper){paper=paper===d.paper?'':d.paper;papers();}
   else if(d.week){weekAt+=+d.week;planner();}else if(d.toast)toast(d.toast);else if('close' in d)$('displaySettingsModal').classList.remove('show');
 });
