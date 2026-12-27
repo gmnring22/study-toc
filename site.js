@@ -166,6 +166,7 @@ function recent(){
   const m=new Map();for(const x of [...M.g,...M.s]){const k=x.day+x.kind,r=m.get(k)||{day:x.day,kind:x.kind,l:[]};r.l.push(x);m.set(k,r);}
   $('recentStrip').innerHTML=[...m.values()].sort((a,b)=>b.day-a.day||(a.kind<b.kind?-1:1)).slice(0,3).map(r=>{const bad=r.l.filter(x=>!x.ok);return `<article class="card goal-card ${r.kind==='grammar'?'course':'vocab'}"><div class="goal-dot">${r.l.length}</div><div class="goal-copy"><span>${ago(r.day)}</span><b>${r.kind==='grammar'?`기출 문법 ${r.l.length}문제`:`구문 예문 ${r.l.length}문장`}</b><small>${r.kind==='grammar'?`맞음 ${r.l.length-bad.length} · 틀림 ${bad.length}`:`애매 ${bad.filter(x=>x.grade==='unsure').length} · 모름 ${bad.filter(x=>x.grade==='unknown').length}`}</small></div></article>`;}).join('');
 }
+const WEEK_GOAL=[56,60];
 function time(){
   const t=M.t,T=M.time,l=blocks(t),done=timeOf(t),plan=planOf(t),min=Math.floor((now()+KST)%DAY/6e4),next=l.find(b=>b.study&&b.start>min);
   $('todayKicker').textContent='TODAY · '+md(t);$('tdPlan').textContent=plan?hm(plan):'없음';$('tdDone').textContent=hm(done);$('tdNext').textContent=next?`${next.name} · ${clock(next.start)}`:'없음';
@@ -175,12 +176,14 @@ function time(){
   $('stBy').innerHTML=[...(T.by.get(t)?.sub||[])].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([s,m])=>`<div><span>${esc(T.name(s))}</span><b>${hm(m)}</b></div>`).join('')||'<div><span>오늘</span><b>아직 없음</b></div>';
   const mon=t-wday(t),w=Array.from({length:7},(_,i)=>timeOf(mon+i)),top=Math.max(...w,1);$('days').innerHTML=w.map((m,i)=>`<div class="${mon+i===t?'t':''}" title="${hm(m)}"><i data-h="${m/top*100}"></i>${W[i]}</div>`).join('');
   const sum=w.reduce((a,b)=>a+b,0),upto=wday(t)+1,was=Array.from({length:7},(_,i)=>timeOf(mon-7+i)).slice(0,upto).reduce((a,b)=>a+b,0),days=w.filter(m=>m>0).length,gap=Math.round(sum-was);
-  $('wkSum').textContent=hm(sum);$('wkVs').textContent=was?`지난주 이맘때보다 ${gap<0?'-':'+'}${hm(Math.abs(gap))}`:'';$('wkAvg').textContent=hm(days?sum/days:0);$('wkDays').textContent=days+'일 공부';
-  const by=new Map();for(let i=0;i<7;i++)for(const [s,m] of T.by.get(mon+i)?.sub||[])by.set(s,(by.get(s)||0)+m);const rows=[...by].sort((a,b)=>b[1]-a[1]).slice(0,6);
-  $('weekBars').innerHTML=rows.map(([s,m])=>`<div class="evidence-row"><span>${esc(T.name(s))}</span><div class="mini-track"><i data-w="${m/rows[0][1]*100}" style="background:${esc(T.color(s))}"></i></div><b>${hm(m)}</b></div>`).join('')||'<div class="empty small"><span>이번 주 기록이 아직 없어요</span></div>';
+  $('wkSum').textContent=hm(sum);$('wkVs').textContent=was?`${gap<0?'-':'+'}${hm(Math.abs(gap))}`:'–';$('wkAvg').textContent=hm(days?sum/days:0);
+  /* 맨 위 막대: 끝 = 기본 60시간 · 세로줄 = 하한 56시간 */
+  {const m=Math.round(sum),[lo,hi]=WEEK_GOAL,to=m<lo*60?lo:m<hi*60?hi:0;$('wbSum').textContent='이번 주 '+hm(sum);$('wbLeft').textContent=to?`${to}까지 ${hm(to*60-m)}`:`${hi} 넘음`;$('wbFill').dataset.w=Math.min(100,m/hi/.6);}
+  const by=new Map();for(let i=0;i<7;i++)for(const [s,m] of T.by.get(mon+i)?.sub||[])by.set(s,(by.get(s)||0)+m);const rows=[...by].sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('weekBars').innerHTML=rows.map(([s,m])=>`<div><span>${esc(T.name(s))}</span><b>${hm(m)}</b><div class="mini-track"><i data-w="${m/rows[0][1]*100}" style="background:${esc(T.color(s))}"></i></div></div>`).join('')||'<div class="empty small"><span>이번 주 기록이 아직 없어요</span></div>';
 }
 function fillOverview(){
-  const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);animateValue($('solved'),0,M.g.length);track($$('#gapList i,#weekBars i,#subjectGrid .subject-bar i,#dayBar'));$$('#days i').forEach(i=>i.style.height='0');
+  const p=step(M.g.length,roadOf(D?.g?.total||1000)).p;ring(0);animateValue($('solved'),0,M.g.length);track($$('#gapList i,#weekBars i,#subjectGrid .subject-bar i,#dayBar,#wbFill'));$$('#days i').forEach(i=>i.style.height='0');
   raf2(()=>{ring(p);$$('#days i').forEach(i=>i.style.height=i.dataset.h*1.4+'px');if(M.time){const m=Math.round(timeOf(M.t));animateValue($('tH'),0,Math.floor(m/60));animateValue($('tM'),0,m%60);}});
 }
 
@@ -294,7 +297,7 @@ const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,wro
 const hashOf=()=>cur==='overview'?'':cur==='subjectDetail'?'#'+(det==='toc'?'toc-progress':det):'#'+cur;
 function show(id,top=true){
   cur=id;if(id!=='overview')away=true;$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));const n=id==='subjectDetail'?'overview':id;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
-  const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'SUPPORTER':'서포터 - '+title;LOOK(ui,id==='toc');
+  const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'SUPPORTER':'서포터 - '+title;LOOK(ui,id==='toc');$('weekBar').hidden=id!=='overview'||!M.time||!ui.studyTime;
   VIEWS[id]();if(top)scrollTo({top:0,behavior:'instant'});
 }
 function go(id){const was=hashOf();if(id==='planner'&&cur!=='planner')weekAt=0;show(id);if(hashOf()!==was)history.pushState(null,'',hashOf()||location.pathname+location.search);}
@@ -303,7 +306,7 @@ function nav(){const n=M.open.length;$('nav').innerHTML=NAV.map(x=>`<button data
 function applyUi(){
   LOOK(ui,cur==='toc');document.body.classList.toggle('motion-off',!ui.motion);document.body.dataset.motion=ui.level;
   $$('[data-need],[data-feature]').forEach(e=>e.hidden=e.dataset.need==='data'&&!D||e.dataset.need==='time'&&!M.time||!!e.dataset.feature&&!ui[e.dataset.feature]);
-  document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';document.querySelector('.bottom-grid').style.gridTemplateColumns=M.time&&ui.studyTime&&D?'':'1fr';
+  document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';document.querySelector('.hero-grid').style.gridTemplateColumns=M.time&&ui.studyTime?'':'1fr';$('weekBar').hidden=cur!=='overview'||!M.time||!ui.studyTime;
 }
 function got(){if(!D)return;const t=Date.parse(D.at),k=new Date(t+KST).toISOString();$('gotAt').textContent='저장됨 '+(dayNo(t)===today()?'':md(dayNo(t))+' ')+k.slice(11,16);}
 function refresh(top){read();nav();got();applyUi();route(top);}
