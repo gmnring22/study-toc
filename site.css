@@ -92,6 +92,7 @@ main{min-width:0;padding:28px 32px 70px}
 .goal-card.course .goal-dot{background:var(--beef2ff);color:var(--t5c77ec)}
 :root{--ease-out:cubic-bezier(.18,.82,.22,1); --ease-spring:cubic-bezier(.18,1.15,.28,1); --motion-fast:240ms; --motion-mid:520ms; --motion-slow:880ms;}
 body.motion-off *,body.motion-off *:before,body.motion-off *:after{animation-duration:.001ms!important;animation-iteration-count:1!important; transition-duration:.001ms!important;scroll-behavior:auto!important}
+body.still *,body.still *:before,body.still *:after{transition:none!important}
 body[data-motion="minimal"]{--motion-fast:140ms;--motion-mid:300ms;--motion-slow:520ms}
 body[data-motion="rich"]{--motion-fast:280ms;--motion-mid:620ms;--motion-slow:1050ms}
 .metric-panel{position:relative;overflow:hidden}

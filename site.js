@@ -11,7 +11,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch{r
 const DAY=864e5,KST=324e5,dayNo=ms=>Math.floor((ms+KST)/DAY),keyOf=n=>new Date(n*DAY).toISOString().slice(0,10),noOf=k=>Math.round(Date.parse(k+'T00:00:00Z')/DAY),wday=n=>(n+3)%7,W='월화수목금토일';
 const now=()=>Date.now(),today=()=>dayNo(now()),md=n=>{const k=keyOf(n);return Number(k.slice(5,7))+'/'+Number(k.slice(8));},ago=n=>{const d=today()-n;return d===0?'오늘':d===1?'어제':md(n);};
 const pct=(a,b)=>b?Math.round(a/b*100):0,num=n=>n.toLocaleString('ko-KR'),hm=m=>{m=Math.round(m);return [m>=60?Math.floor(m/60)+'시간':'',m%60?m%60+'분':''].filter(Boolean).join(' ')||'0분';},clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const soft=c=>`color-mix(in srgb,${c} 15%,var(--surface))`,raf2=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+const soft=c=>`color-mix(in srgb,${c} 15%,var(--surface))`,raf2=f=>moving()?requestAnimationFrame(()=>requestAnimationFrame(f)):f();
 
 /* ---- 9월 원본에서 온 아이콘 · 숫자 움직임 ---- */
 const svg=p=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">${p}</svg>`;
@@ -322,7 +322,10 @@ function show(id,top=true){
   const [eye,title]=TITLE[id]();$('topEye').textContent=eye;$('topTitle').textContent=title;document.title=id==='overview'?'SUPPORTER':'서포터 - '+title;LOOK(ui,id==='toc');$('weekBar').hidden=id!=='overview'||!M.time||!ui.studyTime;
   VIEWS[id]();if(top)scrollTo({top:0,behavior:'instant'});
 }
-function go(id){const was=hashOf();if(id==='planner'&&cur!=='planner')weekAt=0;show(id);if(hashOf()!==was)history.pushState(null,'',hashOf()||location.pathname+location.search);}
+/* 막대가 차는 움직임 = 메뉴를 눌렀을 때와 새로고침(새로 엶)에만. 다른 탭에 갔다 와서 기록이 새로 오거나 뒤로 왔을 때는 바로 그 값으로(still) */
+let playing=0;const play=()=>{playing=performance.now()+1500;};
+function still(f){const m=ui.motion,b=document.body;ui.motion=false;b.classList.add('still');try{f();}finally{ui.motion=m;void b.offsetWidth;b.classList.remove('still');}}
+function go(id){play();const was=hashOf();if(id==='planner'&&cur!=='planner')weekAt=0;show(id);if(hashOf()!==was)history.pushState(null,'',hashOf()||location.pathname+location.search);}
 function route(top){const h=location.hash.slice(1);if(['grammar','syntax','toc-progress'].includes(h)){det=h==='toc-progress'?'toc':h;return show('subjectDetail',top);}show(VIEWS[h]&&h!=='subjectDetail'?h:'overview',top);}
 function nav(){const n=M.open.length;$('nav').innerHTML=NAV.map(x=>`<button data-view="${x[0]}" class="${x[0]===(cur==='subjectDetail'?'overview':cur)?'active':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${x[2]}</svg><span>${x[1]}</span>${x[0]==='wrongs'&&n?`<i>${n}</i>`:''}</button>`).join('');}
 function applyUi(){
@@ -351,12 +354,13 @@ $('overallTargetToggle').onclick=()=>{const b=$('overallTargetToggle'),o=$('over
 $('displaySettingsBtn').onclick=()=>{$('tocDarkToggle').checked=ui.tocDark;$('restDarkToggle').checked=ui.restDark;$('motionEnabledToggle').checked=ui.motion;$('motionIntensitySelect').value=ui.level;$$('[data-feature-toggle]').forEach(x=>x.checked=ui[x.dataset.featureToggle]);$('displaySettingsModal').classList.add('show');};
 $('saveDisplaySettings').onclick=()=>{ui.tocDark=$('tocDarkToggle').checked;ui.restDark=$('restDarkToggle').checked;$$('[data-feature-toggle]').forEach(x=>ui[x.dataset.featureToggle]=x.checked);ui.motion=$('motionEnabledToggle').checked;ui.level=$('motionIntensitySelect').value;store.set('sup-ui',ui);applyUi();$('displaySettingsModal').classList.remove('show');toast('화면 설정을 바꿨어요');};
 $('mnav').innerHTML=NAV.map(n=>`<button data-view="${n[0]}">${n[1]}</button>`).join('');
-addEventListener('popstate',()=>route(false));
+addEventListener('popstate',()=>still(()=>route(false)));
 /* 기록이 새로 왔을 때(find.js가 알림): 보던 자리에서 숫자만 새로 */
-addEventListener('sup-data',()=>{const y=scrollY,open=document.querySelector('#'+cur+' .wrong.open')?.dataset.item;read();nav();got();applyUi();const m=ui.motion;ui.motion=m&&cur==='overview'&&y<200;show(cur,false);ui.motion=m;if(cur==='wrongs'&&open)wrongs(open);scrollTo({top:y,behavior:'instant'});});
-{let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();refresh(false);}});}
+{let later=0;const redraw=()=>{const y=scrollY,open=document.querySelector('#'+cur+' .wrong.open')?.dataset.item,first=!D;read();nav();got();applyUi();if(first){play();show(cur,false);}else still(()=>show(cur,false));if(cur==='wrongs'&&open)wrongs(open);scrollTo({top:y,behavior:'instant'});};
+addEventListener('sup-data',()=>{clearTimeout(later);const wait=D?playing-performance.now():0;if(wait>0)later=setTimeout(redraw,wait);else redraw();});}
+{let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();read();nav();got();applyUi();still(()=>route(false));}});}
 /* 장에서 「← 목차」로 돌아오면 홈이 아니라 한장목차 */
 if(!location.hash){let from='';try{const u=new URL(document.referrer);if(u.origin===location.origin)from=u.pathname.split('/').pop();}catch{}if(/^(?:u\w+|tree|ex)\.html$/.test(from))history.replaceState(null,'','#toc');}
-refresh(false);
+if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){read();nav();got();applyUi();still(()=>route(false));}else{play();refresh(false);}
 return {go,num:numOf};
 })();
