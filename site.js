@@ -449,7 +449,7 @@ addEventListener('popstate',()=>still(()=>route(false)));
 addEventListener('sup-data',()=>{clearTimeout(later);const wait=D?playing-performance.now():0;if(wait>0)later=setTimeout(redraw,wait);else redraw();});}
 {let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();read();nav();got();applyUi();still(()=>route(false));}});}
 /* 장에서 「← 목차」로 돌아오면 홈이 아니라 한장목차 */
-if(!location.hash){let from='';try{const u=new URL(document.referrer);if(u.origin===location.origin)from=u.pathname.split('/').pop();}catch{}if(/^(?:u\w+|tree|ex)\.html$/.test(from))history.replaceState(null,'',/^u[js]\./.test(from)?'#lessons':'#toc');}
+if(!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){let from='';try{const u=new URL(document.referrer);if(u.origin===location.origin)from=u.pathname.split('/').pop();}catch{}if(/^(?:u\w+|tree|ex)\.html$/.test(from))history.replaceState(null,'',/^u[js]\./.test(from)?'#lessons':'#toc');}
 if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){read();nav();got();applyUi();still(()=>route(false));}else{play();refresh(false);}
 return {go,num:numOf};
 })();

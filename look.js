@@ -10,5 +10,11 @@ function LOOK(ui,toc){
     try{ ui=JSON.parse(localStorage.getItem('sup-ui'))||{}; }catch(e){}
     LOOK(ui, page&&page!=='index.html'||location.hash==='#toc'||location.hash==='#lessons');
   }
+  /* 첫 쪽은 새로고침하면 늘 홈. 북마크나 다른 데서 #toc로 바로 열어도 홈(장에서 「홈」 · 「← 목차」로 오면 그대로 한장목차) */
+  var first=/\/(?:index\.html)?$/.test(location.pathname), how=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type;
+  if(first&&location.hash&&(how==='reload'||how==='navigate'&&location.hash==='#toc'&&document.referrer.indexOf(location.origin+'/')!==0)){
+    history.scrollRestoration='manual'; addEventListener('load',function(){ setTimeout(function(){ history.scrollRestoration='auto'; },0); });
+    history.replaceState(null,'',location.pathname+location.search);
+  }
   set(); addEventListener('pageshow',function(e){ if(e.persisted) set(); });
 })();
