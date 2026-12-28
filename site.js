@@ -402,7 +402,14 @@ function noteClick(b){
     for(const x of all?$$('#notes .rn-row>button'):[b]){const i=+x.dataset.i;o?open.add(i):open.delete(i);x.parentElement.classList.toggle('open',o);x.setAttribute('aria-expanded',o);}
     $('notes').querySelector('[data-rn=all]').textContent=open.size===n.items.length?'다 닫기':'다 열기';}
 }
-document.addEventListener('keydown',e=>{if(cur==='notes'&&run&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[1-4]$/.test(e.key)&&!e.target.closest?.('input,textarea,select')&&!$('displaySettingsModal').classList.contains('show')){e.preventDefault();notePick(+e.key-1);}});
+/* 키: 1~4 = 답 · 스페이스(엔터) = 다음 · esc = 여기까지 풀고 노트 */
+document.addEventListener('keydown',e=>{
+  if(cur!=='notes'||!run||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target.closest?.('input,textarea,select')||document.querySelector('#displaySettingsModal.show,#loginModal.show'))return;
+  const x=itemOf(run.ids[run.at]),done=x&&run.pick[x.i]!==undefined,btn=e.target.closest?.('button,a');
+  if(/^[1-4]$/.test(e.key)){e.preventDefault();notePick(+e.key-1);}
+  else if(e.key==='Escape'){e.preventDefault();noteOpen();noteDraw();}
+  else if(e.key===' '&&(done||!btn)||e.key==='Enter'&&done&&(!btn||btn.dataset.rn==='next')){e.preventDefault();if(done&&!e.repeat)noteNext();}
+});
 
 /* ---- 오가기: 주소의 #이름이 화면. 뒤로 가기가 그대로 먹음 ---- */
 const VIEWS={overview(){overview();fillOverview();},subjectDetail:detail,toc,notes,lessons,wrongs:()=>wrongs(),reading(){},universities:univs,planner};
