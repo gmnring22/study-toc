@@ -11,12 +11,12 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="font/pretendard.css?v=bb69c4c4">
-<link rel="stylesheet" href="site.css?v=efd0c575">
+<link rel="stylesheet" href="site.css?v=719a221f">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar">
-    <p class="saved" id="gotAt" title="부스터에서 기록을 받은 때"></p>
+    <div class="saved"><button id="loginBtn" type="button">로그인</button><p id="gotAt" title="기록을 받은 때"></p></div>
     <div class="brand"><div class="brandmark"><img src="logo.png" alt=""></div><div class="brandcopy"><strong>SUPPORTER</strong></div></div>
     <nav class="nav" id="nav"></nav>
   </aside>
@@ -156,14 +156,20 @@
   </main>
 </div>
 <div class="mobile-nav" id="mnav"></div>
+<div class="modal-backdrop" id="loginModal"><form class="modal login" id="loginForm"><div class="modal-head"><div><h3>로그인</h3><p>한 번만 하면 돼요. 비밀번호는 저장하지 않아요.</p></div><button class="xbtn" type="button" data-close aria-label="닫기">×</button></div>
+  <div class="field"><label for="loginMail">이메일</label><input id="loginMail" type="email" autocomplete="username" required></div>
+  <div class="field"><label for="loginPass">비밀번호</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
+  <p class="login-say" id="loginSay" role="status"></p>
+  <button class="btn primary" id="loginGo">로그인</button></form></div>
 <div class="modal-backdrop" id="displaySettingsModal"><div class="modal"><div class="modal-head"><div><h3>화면 설정</h3><p>끈 칸은 숨기기만 하고 기록은 그대로예요.</p></div><button class="xbtn" data-close aria-label="닫기">×</button></div>
   <div class="feature-toggle-list"><label class="feature-switch"><span><b>한장목차 어둡게</b><small>목차 · 장 · 가지표 · 액기스 · 수업노트</small></span><input type="checkbox" id="tocDarkToggle"><i></i></label><label class="feature-switch"><span><b>다른 화면 어둡게</b><small>홈 · 오답노트 · 독해 · 대학 · 시간표</small></span><input type="checkbox" id="restDarkToggle"><i></i></label><label class="feature-switch"><span><b>오늘 시간표</b><small>홈의 시간표 카드</small></span><input type="checkbox" data-feature-toggle="planner"><i></i></label><label class="feature-switch"><span><b>공부 시간</b><small>오늘 · 이번 주 시간</small></span><input type="checkbox" data-feature-toggle="studyTime"><i></i></label><label class="feature-switch"><span><b>움직임</b><small>막대 · 숫자 · 단계 오르기</small></span><input type="checkbox" id="motionEnabledToggle"><i></i></label></div>
   <div class="field full motion-level-field"><label for="motionIntensitySelect">움직임 세기</label><select id="motionIntensitySelect"><option value="minimal">최소</option><option value="default">기본</option><option value="rich">풍부</option></select></div>
-  <div class="modal-actions"><button class="btn primary" id="saveDisplaySettings">적용</button></div></div></div>
+  <div class="modal-actions"><button class="login-out" id="logoutBtn" type="button" hidden>로그아웃</button><button class="btn primary" id="saveDisplaySettings">적용</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="toc-list.js?v=46dc4120"></script>
-<script src="site.js?v=4b166c50"></script>
-<script src="find.js?v=5de1820a"></script>
+<script src="site.js?v=0aec4da8"></script>
+<script src="find.js?v=621ef45d"></script>
+<script src="live.js?v=2c6cf585"></script>
 <script src="toc-search.js?v=18874993"></script>
 </body>
 </html>

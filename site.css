@@ -667,7 +667,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[role=button]:focus-vis
 .unit-row .rnd{grid-column:3;grid-row:1}}
 @media(max-width:520px){.unit-row{padding:12px 13px 12px 16px;gap:6px 11px}
 .unit-row .rnd{grid-column:2;grid-row:auto}}
-.saved{position:absolute;bottom:12px;left:18px;margin:0;font-size:11px;line-height:1.3;color:var(--soft);white-space:nowrap}
+.saved{position:absolute;bottom:12px;left:18px;right:18px;font-size:11px;line-height:1.3;color:var(--soft);white-space:nowrap}.saved p{margin:0}.saved button{display:block;width:100%;height:40px;margin:0 0 10px;border:0;border-radius:10px;background:var(--gdGray);color:var(--text);font-size:13.5px;font-weight:700}.saved button:hover{background:var(--line-strong)}.saved button[hidden]{display:none}
 @media(min-width:1101px){.unit-main:has(+.unit-links){grid-column:2/4}}
 .unit-row p{word-break:keep-all}
 @media(min-width:1101px){.unit-main:has(+.unit-links:empty){grid-column:2/5}
@@ -935,3 +935,9 @@ body.still .rn-fold,body.motion-off .rn-fold,body.still .rn-row svg,body.motion-
 @media(max-width:900px){.rn-one{grid-template-columns:minmax(0,1fr);min-height:0;gap:18px}.rn-secs{columns:1}}
 @media(max-width:600px){.rn-quiz,.rn-head{padding:18px 16px 14px;border-radius:20px}.rn-q{font-size:22px;line-height:33px}.rn-op{min-height:58px;font-size:17px}.rn-op kbd{display:none}.rn-foot{flex-wrap:wrap}.rn-foot .rn-btn.main{width:100%}.rn-bar .rn-btn{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){.rn-fold,.rn-row svg{transition:none}}
+
+/* 로그인 */
+.modal.login{width:min(380px,100%);padding:24px}.login h3{font-size:19px;font-weight:700}.login .modal-head p{font-size:13.5px;margin-top:5px}
+.login .field{margin-top:14px}.login .field label{font-size:12.5px;font-weight:600;color:var(--muted)}.login .field input{height:46px;padding:0 13px;font-size:15px;border-radius:10px;background:var(--surface)}.login .field input:focus{outline:2px solid #217cf9;outline-offset:-1px}
+.login-say{min-height:18px;margin:10px 0 8px!important;font-size:13px!important;color:var(--gdXt)!important}.login .btn.primary{width:100%;height:46px;font-size:15px}
+.login-out{margin-right:auto;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.login-out[hidden]{display:none}

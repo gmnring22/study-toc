@@ -1,5 +1,5 @@
 /* 서포터 첫 쪽: 홈 · 한장목차 · 오답노트 · 독해 · 대학 · 시간표.
-   기록은 이 저장소에 없음. 부스터가 이 탭을 열 때 브라우저 안에서만 건네고(받는 곳 = find.js), localStorage 'sup-data'에 한 벌만 남음. 여기서는 읽기만 함.
+   기록은 이 저장소에 없음. 부스터가 이 탭을 열 때 브라우저 안에서만 건네고(받는 곳 = find.js), 로그인해 두면 서버에서 바로 읽어(live.js) localStorage 'sup-data'에 한 벌만 남음. 여기서는 읽기만 함.
    받는 것 = {v:1, at,
      g:{min, start, n 오늘 푼 수, left, late, total, log:[[시각, 문제 id, 고른 보기(0부터 · 모르면 -1), 맞음 1/0], …], p:{id:{t,s,c,a,w,f,k,u,toc,src}} 푼 문제만, meta:[[대학, 연도, 장 파일], …]},
      s:{total, log:[[시각, 문장 id, easy·know·unsure·unknown·look], …], p:{id:{en,ko,why,toc,file}}},
@@ -349,7 +349,7 @@ function noteHome(rows){
   const w=rows.findIndex(r=>!/word/.test(r[0])),x=n.qs[0]||n.items[0];
   rows.splice(w<0?rows.length:w,0,['stuck note'+(todo?'':' done'),'<button type="button" data-go="notes" data-rest',x.h,todo?'문법 시작 전에 어제 것부터':n.qs.length?'다 풀었어요':'다 봤어요',todo&&left?left+'문제':'','button']);
 }
-function sendMarks(){const q=store.get(MARKS,[]);if(q.length&&window.opener)try{window.opener.postMessage({sup:'marks',marks:q.slice(0,200)},'*');}catch{}}
+function sendMarks(){const q=store.get(MARKS,[]);if(q.length&&window.LIVE?.on()){window.LIVE.marks();return;}if(q.length&&window.opener)try{window.opener.postMessage({sup:'marks',marks:q.slice(0,200)},'*');}catch{}}
 addEventListener('sup-data',sendMarks);
 addEventListener('message',e=>{
   if(!window.opener||e.source!==window.opener||!/^(null|file:\/\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(e.origin)||e.data?.sup!=='marked'||!Array.isArray(e.data.marks))return;
@@ -422,7 +422,7 @@ function applyUi(){
   $$('[data-need],[data-feature]').forEach(e=>e.hidden=e.dataset.need==='data'&&!D||e.dataset.need==='time'&&!M.time||!!e.dataset.feature&&!ui[e.dataset.feature]);
   document.querySelector('.today-live-grid').style.gridTemplateColumns=ui.planner&&ui.studyTime?'':'1fr';heroFit();$('weekBar').hidden=cur!=='overview'||!M.time||!ui.studyTime;
 }
-function got(){if(!D)return;const t=Date.parse(D.at),k=new Date(t+KST).toISOString();$('gotAt').textContent='저장됨 '+(dayNo(t)===today()?'':md(dayNo(t))+' ')+k.slice(11,16);}
+function got(){const at=store.get('sup-data',null)?.at||D?.at;if(!at)return;const t=Date.parse(at),k=new Date(t+KST).toISOString();$('gotAt').textContent='저장됨 '+(dayNo(t)===today()?'':md(dayNo(t))+' ')+k.slice(11,16)+(window.LIVE?.failed()?' · 새로 못 받음':'');}
 function refresh(top){read();nav();got();applyUi();route(top);}
 
 document.addEventListener('click',e=>{
@@ -451,5 +451,5 @@ addEventListener('sup-data',()=>{clearTimeout(later);const wait=D?playing-perfor
 /* 장에서 「← 목차」로 돌아오면 홈이 아니라 한장목차 */
 if(!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){let from='';try{const u=new URL(document.referrer);if(u.origin===location.origin)from=u.pathname.split('/').pop();}catch{}if(/^(?:u\w+|tree|ex)\.html$/.test(from))history.replaceState(null,'',/^u[js]\./.test(from)?'#lessons':'#toc');}
 if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){read();nav();got();applyUi();still(()=>route(false));}else{play();refresh(false);}
-return {go,num:numOf};
+return {go,num:numOf,got,toast};
 })();

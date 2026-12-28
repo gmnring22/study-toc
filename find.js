@@ -70,16 +70,21 @@
   /* 부스터에서 연 탭이면 공부 기록을 받아 둠(이 브라우저의 localStorage 'sup-data' 한 벌 · 저장소나 서버에는 안 감). 연 창이 보낸 것, 그것도 부스터가 있는 자리(내 컴퓨터의 파일)일 때만 받음. */
   (function(){
     var up=window.opener; if(!up) return;
-    var ask=function(){ if(!document.hidden) try{ up.postMessage({sup:'hello'},'*'); }catch(e){} };
+    /* kit = 로그인에 쓰는 한 벌(서버 주소 · 이메일 · 기출 글). 가진 것의 도장을 같이 보내 바뀌었을 때만 받음 */
+    var have=function(){ try{ return (JSON.parse(localStorage.getItem('sup-kit')||'null')||{}).id||''; }catch(e){ return ''; } };
+    var ask=function(){ if(!document.hidden) try{ up.postMessage({sup:'hello',kit:have()},'*'); }catch(e){} };
     addEventListener('message',function(e){
       if(e.source!==up||!/^(null|file:\/\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(e.origin)) return;
       var d=e.data; if(!d||d.sup!=='data'||!d.data||d.data.v!==1) return;
+      try{ if(d.kit&&d.kit.v===1) localStorage.setItem('sup-kit',JSON.stringify(d.kit)); }catch(x){}
+      /* 로그인해 있으면 서버 기록이 기준(live.js): 부스터 것은 옆에 두기만 */
+      try{ if(localStorage.getItem('sup-auth')){ localStorage.setItem('sup-boost',JSON.stringify(d.data)); dispatchEvent(new Event('sup-boost')); return; } }catch(x){}
       /* a = AI가 쓴 길라잡이 글. 부스터가 아직 안 읽었으면(undefined) 받아 둔 것을 그대로 */
       try{ if(d.data.a===undefined) d.data.a=(JSON.parse(localStorage.getItem('sup-data')||'null')||{}).a||null; }catch(x){}
       /* n = AI가 쓴 복습노트. 같은 꼴 */
       try{ if(d.data.n===undefined) d.data.n=(JSON.parse(localStorage.getItem('sup-data')||'null')||{}).n||null; }catch(x){}
       try{ localStorage.setItem('sup-data',JSON.stringify(d.data)); }catch(x){ return; }
-      dispatchEvent(new Event('sup-data'));
+      dispatchEvent(new Event('sup-data')); dispatchEvent(new Event('sup-boost'));
     });
     document.addEventListener('visibilitychange',ask); addEventListener('focus',ask); ask();
   })();
