@@ -3,7 +3,7 @@
    받는 것 = {v:1, at,
      g:{min, start, n 오늘 푼 수, left, late, total, log:[[시각, 문제 id, 고른 보기(0부터 · 모르면 -1), 맞음 1/0], …], p:{id:{t,s,c,a,w,f,k,u,toc,src}} 푼 문제만, meta:[[대학, 연도, 장 파일], …]},
      s:{total, log:[[시각, 문장 id, easy·know·unsure·unknown·look], …], p:{id:{en,ko,why,toc,file}}},
-     n:{id, day 되돌아보는 날, at, by, items:[{from:ask·miss·lec·add·again, h 제목, k 기준, e 예문, toc, q 문제, ask, o:[보기], a 정답 자리}, …], marks:[[칸, 고른 보기, 시각], …]} 복습노트 또는 없음,
+     n:{id, day 되돌아보는 날, at, by, items:[{from:ask·miss·lec·add·again, h 제목, k 기준, e 예문, toc, q 문제, ask, o:[보기], a 정답 자리, nid · ni 추가로 붙은 노트의 번호와 자리}, …], marks:[[칸, 고른 보기, 시각], …]} 복습노트 또는 없음,
      t:{at, segs:[[날짜, 과목 id, 시작 ms, 끝 ms, 공부 아님 1/0], …], subs:{id:[이름, 색]}, week:폰 week.plan.v1} 또는 없음} */
 window.SITE=(()=>{
 const $=id=>document.getElementById(id),$$=q=>[...document.querySelectorAll(q)];
@@ -326,10 +326,10 @@ function planner(){
   $('pva').innerHTML=days.map((n,i)=>{const p=planOf(n),d=timeOf(n);return `<div><span>${W[i]}</span><b>${p?hm(p):'계획 없음'} → ${n>M.t?'–':hm(d)}</b><i style="--p:${Math.min(100,p?pct(d,p):d?100:0)}%"></i></div>`;}).join('');
 }
 
-/* ---- 복습노트: 어제 만난 것을 문제로 먼저 떠올리고, 다 풀면 필기노트로 바뀜. 글 = 아침에 AI가 씀(D.n).
+/* ---- 복습노트: 어제 만난 것을 문제로 먼저 떠올리고(고르면 맞든 틀리든 정답과 기준을 보이고, 「다음」을 눌러야 넘어감), 다 풀면 필기노트로 바뀜. 글 = 아침에 AI가 씀(D.n).
    고른 답은 이 브라우저(sup-note)에 두고, 부스터가 서버에 적었다고 할 때까지 sup-marks에 모아 둠(부스터가 닫혀 있어도 안 잃음) ---- */
 const NOTE='sup-note',MARKS='sup-marks',FROM={miss:['틀렸던 것','--nMiss'],ask:['물어본 것','--c3t'],lec:['수업에서 짚은 것','--nLec'],add:['내가 추가한 것','--c2t'],again:['며칠 전 틀린 것','--gdFg']};
-let from='',resume=false,run=null,open=new Set(),noteTimer=0;   // run = 지금 푸는 한 바퀴 {ids, at, pick:{칸:답}, some 틀린 것만, first 첫 바퀴} · 없으면 필기노트
+let from='',resume=false,run=null,open=new Set();   // run = 지금 푸는 한 바퀴 {ids, at, pick:{칸:답}, some 틀린 것만, first 첫 바퀴} · 없으면 필기노트
 function readNote(){
   const n=D?.n,s=v=>typeof v==='string'&&v.trim();M.note=null;if(!n||!(n.id>0)||!Array.isArray(n.items)||!/^\d{4}-\d\d-\d\d$/.test(n.day))return;
   const items=n.items.map((x,i)=>x&&s(x.h)&&s(x.k)?{...x,i,q:s(x.q)&&Array.isArray(x.o)&&x.o.length>1&&x.o[x.a]!==undefined?x.q:''}:null).filter(Boolean);if(!items.length)return;
@@ -358,7 +358,7 @@ addEventListener('message',e=>{
 const noteOpen=()=>{run=null;open=new Set(badQ().map(x=>x.i));if(!M.note.st.seen){M.note.st.seen=true;keepNote();}};
 const noteRun=(l,some)=>{open.clear();run={id:M.note.id,ids:l.map(x=>x.i),at:0,pick:{},some};};
 function noteEnter(){
-  const n=M.note,left=leftQ();clearTimeout(noteTimer);
+  const n=M.note,left=leftQ();
   if(!left.length||n.st.seen&&!resume)noteOpen();
   else{noteRun(n.qs);run.first=true;for(const x of n.qs)if(pickOf(x.i)!==undefined)run.pick[x.i]=pickOf(x.i);run.at=run.ids.indexOf(left[0].i);}
   resume=false;
@@ -369,7 +369,7 @@ function noteQuiz(){
   return `<section class="rn-quiz"><div class="rn-top"><b>${run.some?'틀린 것만 다시 ':''}${run.at+1} / ${run.ids.length}</b><div class="rn-segs">${run.ids.map((i,k)=>`<i class="${run.pick[i]!==undefined?run.pick[i]===itemOf(i).a?'ok':'no':k===run.at?'now':''}"></i>`).join('')}</div></div>
   <div class="rn-one"><div><h2 class="rn-q" tabindex="-1" lang="en">${esc(x.q).replace(/_{2,}(?:\s*([.,!?;:]))?/g,(m,c='')=>`<span class="gap"><u></u>${c}</span>`)}</h2>${x.ask?`<p class="rn-ask">${esc(x.ask)}</p>`:''}</div>
   <div class="rn-ops">${x.o.map((o,j)=>`<button type="button" class="rn-op ${d?j===x.a?'ok':j===g?'no':'':''}" data-rn="pick" data-j="${j}" ${d?'disabled':''}><kbd>${j+1}</kbd><span>${esc(o)}</span>${d&&j===x.a?'<em>정답</em>':d&&j===g?'<em>내 답</em>':''}</button>`).join('')}</div></div>
-  <div class="rn-foot"><p role="status">${no?esc(x.k):''}</p>${d?`<button type="button" class="rn-btn main" data-rn="next">${last?'필기노트 보기':'다음 문제'}</button>`:'<button type="button" class="rn-btn quiet" data-rn="early">여기까지 풀고 노트 보기</button>'}</div></section>`;
+  <div class="rn-foot"><div class="rn-why" role="status">${d?`<b class="${no?'no':'ok'}">${no?'틀림':'맞음'}</b><p>정답 <strong lang="en">${esc(x.o[x.a])}</strong></p><p>${esc(x.k)}</p>`:''}</div>${d?`<button type="button" class="rn-btn main" data-rn="next">${last?'필기노트 보기':'다음'}</button>`:'<button type="button" class="rn-btn quiet" data-rn="early">여기까지 풀고 노트 보기</button>'}</div></section>`;
 }
 function noteRow(x){
   const g=pickOf(x.i),d=x.q&&g!==undefined,no=d&&g!==x.a,to=placeOf(x.toc),o=open.has(x.i);
@@ -384,18 +384,19 @@ function noteBook(){
 function notes(){
   if(!M.note){run=null;notes.h='';$('notes').innerHTML=`<div class="empty"><b>아직 노트가 없어요</b><span>${D?'물어본 것이나 틀린 것이 있으면 다음 날 아침 여기에 나와요':'부스터에서 서포터를 열면 받아 와요'}</span></div>`;return;}
   if(from!=='notes'||run&&run.id!==M.note.id||notes.id!==M.note.id||run?.first&&run.ids.some(i=>run.pick[i]===undefined&&pickOf(i)!==undefined))noteEnter();notes.id=M.note.id;
+  if(run?.first)for(const x of M.note.qs)if(!run.ids.includes(x.i))run.ids.push(x.i);   // 푸는 사이에 문제가 추가됨
   const h=run?noteQuiz():noteBook();if(h!==notes.h)$('notes').innerHTML=notes.h=h;   // 같은 화면이면 그대로(누르던 자리가 안 풀리게)
 }
 const noteDraw=()=>{if(cur!=='notes')return;from='notes';notes();$('notes').querySelector('h2')?.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});};
-function noteNext(){clearTimeout(noteTimer);if(!run)return;const i=run.ids.findIndex((x,k)=>k>run.at&&run.pick[x]===undefined),j=i<0?run.ids.findIndex(x=>run.pick[x]===undefined):i;if(j<0)noteOpen();else run.at=j;noteDraw();}
+function noteNext(){if(!run)return;const i=run.ids.findIndex((x,k)=>k>run.at&&run.pick[x]===undefined),j=i<0?run.ids.findIndex(x=>run.pick[x]===undefined):i;if(j<0)noteOpen();else run.at=j;noteDraw();}
 function notePick(j){
   const x=run&&itemOf(run.ids[run.at]);if(!x||run.pick[x.i]!==undefined||x.o[j]===undefined)return;
-  const at=new Date(now()).toISOString();run.pick[x.i]=j;M.note.st.m.push([x.i,j,at]);keepNote();store.set(MARKS,[...store.get(MARKS,[]),[M.note.id,x.i,j,at]].slice(-500));sendMarks();
-  from='notes';notes();$('notes').querySelector('[data-rn=next]').focus({preventScroll:true});if(j===x.a)noteTimer=setTimeout(noteNext,900);
+  const at=new Date(now()).toISOString();run.pick[x.i]=j;M.note.st.m.push([x.i,j,at]);keepNote();store.set(MARKS,[...store.get(MARKS,[]),[x.nid||M.note.id,x.ni??x.i,j,at]].slice(-500));sendMarks();
+  from='notes';notes();$('notes').querySelector('[data-rn=next]').focus({preventScroll:true});
 }
 function noteClick(b){
   const k=b.dataset.rn,n=M.note;if(!n)return;
-  if(k==='pick')notePick(+b.dataset.j);else if(k==='next')noteNext();else if(k==='early'){clearTimeout(noteTimer);noteOpen();noteDraw();}
+  if(k==='pick')notePick(+b.dataset.j);else if(k==='next')noteNext();else if(k==='early'){noteOpen();noteDraw();}
   else if(k==='rest'){resume=true;noteEnter();noteDraw();}else if(k==='again'){noteRun(n.qs);noteDraw();}else if(k==='wrong'){noteRun(badQ(),true);noteDraw();}
   else{const all=k==='all',o=all?open.size!==n.items.length:!open.has(+b.dataset.i);
     for(const x of all?$$('#notes .rn-row>button'):[b]){const i=+x.dataset.i;o?open.add(i):open.delete(i);x.parentElement.classList.toggle('open',o);x.setAttribute('aria-expanded',o);}

@@ -40,10 +40,17 @@ async function events(l,tk){
   const q='&or='+encodeURIComponent('(op_id.like.*gram-exam-*,op_id.like.*gram-syn-*,body->calendar->>scope.eq."setting:gichul")')+'&order=seq.asc&limit=1000';
   for(;;){const rows=await ask('/rest/v1/word_events?select=seq,body&seq=gt.'+l.seq+q,{token:tk});if(!Array.isArray(rows))throw Error('shape');take(l,rows);if(rows.length<1000)return;}
 }
+/* 같은 날 쓴 노트가 여럿이고 제목이 하나도 안 겹치면 = 뒤에 추가한 것 → 앞 노트에 이어 붙임(칸마다 제 노트 nid · 제 자리 ni). 겹치면 = 새로 쓴 것 → 마지막 것만 */
+function note(rows){
+  const x=rows[0];if(!x)return null;const list=[],seen=new Set(),same=r=>r.day===x.day&&dayOf(Date.parse(r.created_at))===dayOf(Date.parse(x.created_at));
+  for(const r of rows){const h=(Array.isArray(r.items)?r.items:[]).map(i=>i?.h);if(!same(r)||h.some(t=>seen.has(t)))break;h.forEach(t=>seen.add(t));list.unshift(r);}
+  const items=[],marks=[];for(const r of list){const from=items.length;(r.items||[]).forEach((it,i)=>items.push({...it,nid:r.id,ni:i}));for(const m of r.study_note_marks||[])marks.push([from+m.item,m.pick,m.at]);}
+  return {id:list[0].id,day:x.day,at:x.created_at,by:x.source,items,marks};
+}
 async function rest(l,tk){
   const g=p=>ask('/rest/v1/'+p,{token:tk}),jobs=[
     g('study_guides?select=source,body,created_at&order=id.desc&limit=1').then(r=>{const x=r[0];l.a=x?{...x.body,at:x.created_at,by:x.source}:null;}),
-    g('study_notes?select=id,day,source,items,created_at,study_note_marks(item,pick,at)&order=id.desc&limit=1').then(r=>{const x=r[0];l.n=x?{id:x.id,day:x.day,at:x.created_at,by:x.source,items:x.items,marks:(x.study_note_marks||[]).map(m=>[m.item,m.pick,m.at])}:null;})];
+    g('study_notes?select=id,day,source,items,created_at,study_note_marks(item,pick,at)&order=id.desc&limit=5').then(r=>{l.n=note(r);})];
   if(Date.now()-l.tAt>=6e4){const n=Math.floor((Date.now()+KST)/DAY),key=i=>new Date(i*DAY).toISOString().slice(0,10);
     jobs.push(Promise.all([ask('/rest/v1/rpc/study_segments_v1',{token:tk,body:{p_from:key(n-(n+3)%7-28),p_to:key(n)}}),g('subject_catalog?select=id,name,color'),g('week_schedules?select=body&limit=1')]).then(([segs,subs,week])=>{
       l.t={at:new Date().toISOString(),segs:segs.map(x=>[x.study_day,x.subject_id,Date.parse(x.started_at),Date.parse(x.ended_at),x.kind==='other'?1:0]),subs:Object.fromEntries((subs||[]).map(x=>[x.id,[x.name,x.color]])),week:week?.[0]?.body||null};l.tAt=Date.now();}));}
@@ -70,7 +77,7 @@ function plan(log,set){
 const extra=(have,log,at)=>{const seen=new Set(have.map(x=>x[1]+' '+Date.parse(x[0])));return (log||[]).filter(x=>Date.parse(x[0])>at-3e4&&!seen.has(x[1]+' '+Date.parse(x[0])));};
 async function build(){
   const k=kit(),l=mine(),b=get('sup-boost'),bAt=Date.parse(b?.at)||0,old=get('sup-data');if(!l.at&&!b)return;
-  if(!l.at||fail&&bAt>l.at)return write({...b,a:b.a===undefined?old?.a??l.a:b.a,n:b.n===undefined?old?.n??l.n:b.n,t:b.t||l.t});   // 서버를 못 읽는 동안 부스터가 더 새로우면 그것
+  if(!l.at||fail&&bAt>l.at)return write({...b,a:b.a===undefined?old?.a??l.a:b.a,n:l.n||b.n||null,t:b.t||l.t});   // 서버를 못 읽는 동안 부스터가 더 새로우면 그것
   if(!syn)syn=await fetch('syntax.json').then(r=>r.json()).then(f=>new Map(f.rows.map(r=>[r.id,r]))).catch(()=>null);
   const set=bAt>l.at&&b.g?{min:b.g.min,mins:b.g.mins||[]}:l.set||k.set||{min:10,mins:[]},p={},sp={};
   const g=l.g.map(([at,id,pick,ok])=>[at,id,k.p[id]?k.p[id].o.indexOf(pick-1):-1,ok]).concat(extra(l.g,b?.g?.log,l.at)),s=l.s.map(x=>x.slice(0,3)).concat(extra(l.s,b?.s?.log,l.at));
